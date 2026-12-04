@@ -6,17 +6,21 @@
  *     terms?:     { unit, units, unitShort }  ορολογία του μαθήματος (προεπιλογή: «Ενότητα», Δ5)
  *     units:      [{ id, order, label, title, kind, legacy?: { route } }]
  *     topics:     [{ id, unit, legacySlug?, title?, lesson? }]  προαιρετικό περιεχόμενο topic
- *     lesson?:    { intro, sections, focusAreas, keywords, sourceNote, sourcePage, categoryId, flashcards, lessonQuizIds, progressChecklist, traps, memoryHackLines, examQuestions, pptRange, accent }
+ *     study:      { categories, unitCategories: { [unitId]: category[] }, flashcards, quizQuestions,
  *                   getCategoryLabel, examQuestions: { [unitId]: () => examQuestion[] } }
- *     docs:       [{ id, unit, kind, path }]  path σχετικό με το public/
+ *     lesson?:    { intro, sections, focusAreas, keywords, sourceNote, sourcePage, categoryId,
+ *                   flashcards, lessonQuizIds, progressChecklist, traps, memoryHackLines,
+ *                   examQuestions, pptRange, accent }
+ *     docs:       [{ id, unit, kind, path, provenance }]  path σχετικό με το public/
  *     slides?:    { decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }
  *     provenance: { origin: 'original', license: 'own', author }
  *               | { origin: 'licensed', source, license | permission, attribution }
  *               | { origin: 'legacy', reviewed: boolean }
  *   }
  *
- * Τα legacy πεδία (`legacy.route`, `legacySlug`) είναι προαιρετικά: μόνο για μαθήματα με παλιές διαδρομές.
- * Το `lesson` είναι προαιρετικό και προέρχεται από το ίδιο manifest· οι αναφορές του σε cards / quiz IDs ελέγχονται έναντι του `study`.
+ * Τα legacy πεδία (legacy.route, legacySlug) είναι προαιρετικά: μόνο για μαθήματα με παλιές διαδρομές.
+ * Το lesson είναι προαιρετικό και προέρχεται από το ίδιο manifest· οι αναφορές του σε cards / quiz IDs
+ * ελέγχονται έναντι του study του ίδιου μαθήματος.
  */
 
 export const MANIFEST_KEYS = Object.freeze(['id', 'terms', 'units', 'topics', 'study', 'docs', 'slides', 'provenance'])
