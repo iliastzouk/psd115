@@ -28,6 +28,7 @@ export default function Week4TopicPage({ slug }) {
       accent="violet"
       checklistIdPrefix={`w4-${topic.slug}`}
       slideSectionTitle="Διάλεξη (K4 · PPT)"
+      slideSectionBody={`Οι διαφάνειες της ενότητας εμφανίζονται πάνω από αυτή τη σελίδα. ${topic.pptRange}.`}
     />
   )
 }
