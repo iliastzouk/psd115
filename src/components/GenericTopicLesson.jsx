@@ -39,7 +39,7 @@ const ACCENTS = {
   violet: { panel: 'from-violet-50 border-violet-100 dark:from-violet-950/35 dark:border-violet-900', label: 'text-violet-700 dark:text-violet-300' },
 }
 
-export default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlashSeen, categoryLabel, quizQuestions, unitLabel, accent = 'sky', checklistIdPrefix, slideSectionTitle = 'Διάλεξη & διαφάνειες' }) {
+export default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlashSeen, categoryLabel, quizQuestions, unitLabel, accent = 'sky', checklistIdPrefix, slideSectionTitle = 'Διάλεξη & διαφάνειες', slideSectionBody }) {
   const checklistItems = topic.progressChecklist ?? []
   const accentClasses = ACCENTS[accent] ?? ACCENTS.sky
   const [checklist, setChecklist] = useTopicChecklist(checklistItems.length)
@@ -76,7 +76,7 @@ export default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlash
       </div>
 
       {topic.intro ? <SectionCard title="Εισαγωγή"><p className="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">{topic.intro}</p></SectionCard> : null}
-      <SectionCard title={slideSectionTitle}><p className="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-line leading-relaxed font-medium">Οι διαφάνειες της ενότητας εμφανίζονται πάνω από αυτή τη σελίδα, δίπλα στο κείμενο και τις ασκήσεις.</p></SectionCard>
+      <SectionCard title={slideSectionTitle}><p className="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-line leading-relaxed font-medium">{slideSectionBody ?? 'Οι διαφάνειες της ενότητας εμφανίζονται πάνω από αυτή τη σελίδα, δίπλα στο κείμενο και τις ασκήσεις.'}</p></SectionCard>
       {topic.sections?.map((section, index) => (
         <SectionCard key={section.id ?? section.title ?? index} title={section.title}>
           <p className="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-line leading-relaxed">{section.body}</p>
@@ -91,7 +91,7 @@ export default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlash
 
       {lessonQuizItems.length ? <SectionCard title="Μίνι κουίζ ενότητας"><div className="space-y-4">{lessonQuizItems.map((question) => <LessonQuizItem key={question.id} question={question} />)}</div></SectionCard> : null}
 
-      {checklistItems.length ? <SectionCard title="Έλεγχος μελέτης"><ul className="space-y-2">{checklistItems.map((line, index) => <li key={index} className="flex gap-3 items-start"><input id={`${checklistIdPrefix ?? `topic-${topic.slug ?? topic.id}`}-chk-${index}`} type="checkbox" checked={!!checklist[index]} onChange={() => toggleChecklist(index)} className="mt-1 size-4 rounded border-slate-300 dark:border-slate-600" /><label htmlFor={`topic-${topic.slug ?? topic.id}-chk-${index}`} className="text-sm text-slate-800 dark:text-slate-100 cursor-pointer">{line}</label></li>)}</ul></SectionCard> : null}
+      {checklistItems.length ? <SectionCard title="Έλεγχος μελέτης"><ul className="space-y-2">{checklistItems.map((line, index) => <li key={index} className="flex gap-3 items-start"><input id={`${checklistIdPrefix ?? `topic-${topic.slug ?? topic.id}`}-chk-${index}`} type="checkbox" checked={!!checklist[index]} onChange={() => toggleChecklist(index)} className="mt-1 size-4 rounded border-slate-300 dark:border-slate-600" /><label htmlFor={`${checklistIdPrefix ?? `topic-${topic.slug ?? topic.id}`}-chk-${index}`} className="text-sm text-slate-800 dark:text-slate-100 cursor-pointer">{line}</label></li>)}</ul></SectionCard> : null}
 
       {topic.examQuestions?.length ? <SectionCard title="Ερωτήσεις ανάπτυξης (εξέταση)"><ul className="space-y-3">{topic.examQuestions.map((question, index) => { const open = !!openExam[index]; return <li key={question.id} className="rounded-xl border border-slate-200 dark:border-slate-600 overflow-hidden"><button type="button" onClick={() => setOpenExam((previous) => ({ ...previous, [index]: !previous[index] }))} className="w-full text-left px-4 py-3 text-sm font-medium bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 transition">{open ? '▼' : '▶'} {question.question}</button>{open ? <p className="text-sm text-slate-700 dark:text-slate-200 px-4 py-3 border-t border-slate-200 dark:border-slate-600 whitespace-pre-line leading-relaxed">{question.idealAnswer}</p> : null}</li> })}</ul></SectionCard> : null}
     </div>
