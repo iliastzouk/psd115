@@ -26,6 +26,8 @@ export default function Week2TopicPage({ slug }) {
       quizQuestions={quizQuestions}
       unitLabel="Εβδομάδα 2 · Μέθοδος"
       accent="sky"
+      checklistIdPrefix={`w2-${topic.slug}`}
+      slideSectionTitle="Διάλεξη & διαφάνειες"
     />
   )
 }
