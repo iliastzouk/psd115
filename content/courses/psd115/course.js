@@ -8,6 +8,7 @@
  */
 export const course = {
   id: 'psd115',
+  terms: { unit: 'Εβδομάδα', units: 'Εβδομάδες', unitShort: 'Εβδ.' },
   units: [
     { id: 'k1', order: 1, kind: 'lecture', label: 'Εβδομάδα 1', title: 'Η εξέλιξη μιας επιστήμης', route: '/week/1', deck: 'week1' },
     { id: 'k2', order: 2, kind: 'lecture', label: 'Εβδομάδα 2', title: 'Ερευνητικές μέθοδοι', route: '/week/2', deck: 'week2' },
