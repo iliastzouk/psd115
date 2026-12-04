@@ -155,11 +155,11 @@ describe('διαφάνειες ανά topicId', () => {
   })
   test('τα layouts βρίσκουν τις διαφάνειες με το topicId, όχι με το legacy κλειδί', () => {
     const week1 = read('src/pages/Week1Layout.jsx')
-    assert.match(week1, /getTopicSlides\('psd115', id\\.topicId\)/, 'Week1Layout (custom)')
+    assert.ok(week1.includes("getTopicSlides('psd115', id.topicId)"), 'Week1Layout (custom)')
     assert.doesNotMatch(week1, /PPT_SLIDES_BY_ROUTE|useLegacyRouteKey|legacyKey/)
 
     const shared = read('src/components/GenericUnitLayout.jsx')
-    assert.match(shared, /getTopicSlides\(courseId, id\\.topicId\)/, 'GenericUnitLayout')
+    assert.ok(shared.includes('getTopicSlides(courseId, id.topicId)'), 'GenericUnitLayout')
     for (const n of [2, 3, 4]) {
       const code = read(`src/pages/Week${n}Layout.jsx`)
       assert.match(code, /GenericUnitLayout/, `Week${n}Layout uses shared layout`)
