@@ -24,7 +24,7 @@ export default function Week4TopicPage({ slug }) {
       onMarkFlashSeen={markFlashSeen}
       categoryLabel={getCategoryLabel}
       quizQuestions={quizQuestions}
-      unitLabel="Εβδομάδα 4 · Αίσθηση και αντίληψη"
+      unitLabel="Εβδομάδα 4 · Αίσθηση & αντίληψη"
       accent="violet"
       checklistIdPrefix={`w4-${topic.slug}`}
       slideSectionTitle="Διάλεξη (K4 · PPT)"
