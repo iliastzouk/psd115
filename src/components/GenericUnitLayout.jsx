@@ -8,7 +8,7 @@ import UnitSubNav from './UnitSubNav.jsx'
 import Progress from './Progress.jsx'
 import { progressScopeFor } from './progressDisplay.js'
 import LessonPrevNextNav from './LessonPrevNextNav.jsx'
-import WeekNextPrevNav from './WeekNextPrevNav.jsx'
+import UnitNextPrevNav from './UnitNextPrevNav.jsx'
 
 /** Σε Εξέταση / Λάθη το μπλοκ «Πρόοδος» αποσπά· η ροή είναι μόνο το εργαλείο. */
 const HIDE_PROGRESS_TOOLS = new Set(['exam', 'review'])
@@ -53,7 +53,7 @@ export default function GenericUnitLayout({ courseId, unitId, slideRenderer }) {
       {slideNumbers?.length && slideRenderer ? slideRenderer({ slideNumbers, routeKey: id.topicId }) : null}
       <Outlet context={ctx} />
       <LessonPrevNextNav />
-      <WeekNextPrevNav courseId={courseId} unitId={unitId} />
+      <UnitNextPrevNav courseId={courseId} unitId={unitId} />
     </div>
   )
 }
