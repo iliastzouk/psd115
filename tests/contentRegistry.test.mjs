@@ -68,7 +68,7 @@ describe('content/courses/index.js: μόνο πραγματικά μαθήματ
     assert.ok(psd115.units.every((u) => typeof u.legacy?.route === 'string'))
     assert.ok(psd115.topics.every((t) => typeof t.legacySlug === 'string'))
     assert.deepEqual(psd115.provenance, { origin: 'legacy', reviewed: false })
-    assert.equal(psd115.terms, undefined, 'η ορολογία του PSD115 μένει στην παρουσίαση μέχρι τη Φάση 6d-β')
+    assert.deepEqual(psd115.terms, { unit: 'Εβδομάδα', units: 'Εβδομάδες', unitShort: 'Εβδ.' })
   })
 })
 
@@ -124,6 +124,15 @@ describe('ισοδυναμία: STUDY_CONTENT', () => {
 
 describe('γενικό: οποιοδήποτε μάθημα ως παράμετρος', () => {
   const both = [psd115, demoChapters]
+  test('ο κατάλογος διατηρεί τους όρους της unit και εφαρμόζει defaults όταν λείπουν', () => {
+    assert.deepEqual(catalog.psd115.course.terms, { unit: 'Εβδομάδα', units: 'Εβδομάδες', unitShort: 'Εβδ.' })
+    assert.deepEqual(deriveCatalog([{ ...demoChapters, terms: undefined }])['demo-chapters'].course.terms, {
+      unit: 'Ενότητα', units: 'Ενότητες', unitShort: 'Ενότ.',
+    })
+    assert.deepEqual(deriveCatalog([demoChapters])['demo-chapters'].course.terms, {
+      unit: 'Κεφάλαιο', units: 'Κεφάλαια', unitShort: 'Κεφ.',
+    })
+  })
   test('demo-chapters: κατάλογος χωρίς legacy διαδρομές και decks, με τη σειρά του manifest', () => {
     const c = deriveCatalog(both)
     assert.deepEqual(Object.keys(c), ['psd115', 'demo-chapters'])
