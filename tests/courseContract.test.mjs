@@ -326,8 +326,13 @@ describe('code-review #2–#5 · legacy διαδρομές και paths', () => 
         assert.doesNotThrow(() => buildLegacyRoutes(deriveCatalog(set)))
       }
     })
-    test('το validate:content ελέγχει όλα τα manifests μαζί', () => {
-      assert.match(read('scripts/validate-content.mjs'), /checkCoursesTogether\(COURSES\)/)
+    test('το validate:content ελέγχει όλα τα manifests μαζί χωρίς εξάρτηση από PSD115', () => {
+      const validator = read('scripts/validate-course-manifests.mjs')
+      const scripts = JSON.parse(read('package.json')).scripts
+      assert.match(validator, /checkCoursesTogether\(COURSES\)/)
+      assert.doesNotMatch(validator, /content\/courses\/psd115/)
+      assert.equal(scripts['validate:content'], 'node scripts/validate-course-manifests.mjs')
+      assert.equal(scripts['validate:psd115'], 'node scripts/validate-content.mjs')
     })
   })
 })
