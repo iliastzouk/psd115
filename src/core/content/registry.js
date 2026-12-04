@@ -1,4 +1,4 @@
-import { courseTerms } from './courseContract.js'
+import { courseTerms } from './terms.js'
 
 /**
  * Ενιαίο registry περιεχομένου (Φάση 6d-α): από τα manifests μαθημάτων (συμβόλαιο: courseContract.js) στον κατάλογο του
