@@ -26,6 +26,8 @@ export default function Week3TopicPage({ slug }) {
       quizQuestions={quizQuestions}
       unitLabel="Εβδομάδα 3 · Νευροβιολογία"
       accent="emerald"
+      checklistIdPrefix={`w3-${topic.slug}`}
+      slideSectionTitle="Διάλεξη (K3 · PPT)"
     />
   )
 }
