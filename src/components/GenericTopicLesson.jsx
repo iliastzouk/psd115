@@ -33,7 +33,7 @@ function LessonQuizItem({ question: original }) {
  * Generic lesson renderer for manifest-backed topics.
  * Content is supplied by the course manifest; this component contains no course/week-specific data.
  */
-export default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlashSeen, categoryLabel, quizQuestions, unitLabel, accent = 'sky' }) {
+const ACCENTS = { sky: 'from-sky-50 border-sky-100 text-sky-700 dark:from-sky-950/40 dark:border-sky-900 dark:text-sky-300', emerald: 'from-emerald-50 border-emerald-100 text-emerald-700 dark:from-emerald-950/35 dark:border-emerald-900 dark:text-emerald-300', violet: 'from-violet-50 border-violet-100 text-violet-700 dark:from-violet-950/35 dark:border-violet-900 dark:text-violet-300' }\n\nexport default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlashSeen, categoryLabel, quizQuestions, unitLabel, accent = 'sky' }) {
   const checklistItems = topic.progressChecklist ?? []
   const [checklist, setChecklist] = useTopicChecklist(checklistItems.length)
   const [flashcardIndex, setFlashcardIndex] = useState(0)
