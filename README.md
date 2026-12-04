@@ -32,13 +32,14 @@ npm.cmd run dev
 
 | Εντολή | Τι κάνει |
 |--------|----------|
-| `npm run validate:content` | Ελέγχει το περιεχόμενο (διπλά IDs, άκυρα `correctIndex`/τύποι, αναφορές σε ανύπαρκτες ερωτήσεις/κατηγορίες/διαφάνειες). Τρέχει αυτόματα πριν από κάθε `npm run build` — αν αποτύχει, αποτυγχάνει και το build (και στο Vercel). |
+| `npm run validate:content` | Γενικός έλεγχος όλων των course manifests, provenance και διαδρομών εγγράφων — χωρίς εξάρτηση από συγκεκριμένο μάθημα. |
+| `npm run validate:psd115` | Εξειδικευμένοι έλεγχοι περιεχομένου, ερωτήσεων, slides, routing και ιστορικού ID ledger του PSD115. |
 | `npm run validate:progress -- <αρχείο.json>` | Ελέγχει ένα αρχείο «Εξαγωγή προόδου» χωρίς να γράψει τίποτα. |
 | `npm run smoke` | Μετά από `npm run build`: ανοίγει όλες τις διαδρομές σε headless Chromium και ελέγχει τον κύκλο εξαγωγή → εισαγωγή → επαναφορά, και ότι με τις ανακατεμένες επιλογές η σωστή απάντηση μετράει σωστά (κύριο κουίζ και mini κουίζ μαθημάτων). Χρειάζεται Chromium του Playwright (`npx playwright install chromium`) ή `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. |
 | `npm run snapshot:pages` | Μετά από `npm run build`: ντετερμινιστικό snapshot 81 σελίδων του PSD115 (τίτλοι, links, checkboxes, κείμενα) έναντι του `tests/fixtures/psd115-pages.snapshot.json`· `--write` γράφει baseline μόνο αν δύο εκτελέσεις είναι ίδιες. |
 | `npm test` | Unit tests (ενσωματωμένο `node --test`): περιεχόμενο, routing, μελέτη και η υποδομή προόδου (`src/core/progress/`, ενεργή πηγή της εφαρμογής)· αρχιτεκτονική στο `docs/progress.md`. |
 
-Το CI (`.github/workflows/ci.yml`) τρέχει `validate:content`, `validate:progress` (δείγμα), `npm test`, `build`, `smoke`, `smoke:progress` και `snapshot:pages` σε κάθε push/PR.
+Το `npm run build` εκτελεί και τους δύο validators πριν από το Vite build. Το CI (`.github/workflows/ci.yml`) τρέχει επιπλέον `validate:content`, `validate:progress` (δείγμα), `npm test`, `smoke`, `smoke:progress` και `snapshot:pages` σε κάθε push/PR.
 
 **Πρόοδος:** αποθηκεύεται στο `study-progress-events-v1` / `study-progress-state-v1` του localStorage, ανά μάθημα (`docs/progress.md`). Στο footer υπάρχουν «Εξαγωγή προόδου (JSON)» (μορφή `study-progress`) και «Εισαγωγή προόδου…». Η εισαγωγή ελέγχει το αρχείο, δείχνει προεπισκόπηση ανά στοιχείο, ζητά επιβεβαίωση όταν κάτι τοπικό χάνεται ή αλλάζει, και πριν από την εφαρμογή κρατά επαληθευμένο αντίγραφο ασφαλείας (λήψη αρχείου και τα 3 τελευταία στο localStorage ως `study-progress-backup-*`). Η «Επαναφορά προόδου» μηδενίζει μόνο το τρέχον μάθημα, πάλι μετά από αντίγραφο ασφαλείας. Αρχεία της παλιάς μορφής (`psd115-progress-export`) απορρίπτονται.
 
