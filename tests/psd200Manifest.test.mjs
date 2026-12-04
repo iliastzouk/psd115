@@ -7,6 +7,7 @@ import { psd200 } from '../content/courses/psd200/index.js'
 import { COURSES } from '../content/courses/index.js'
 import { checkCourseContent } from '../src/core/content/courseContract.js'
 import { deriveCatalog, deriveStudyContent } from '../src/core/content/registry.js'
+import { studyGuideOutline } from '../content/courses/psd200/studyGuideOutline.js'
 
 describe('PSD200 · δομικό manifest (χωρίς ενεργοποίηση)', () => {
   test('περνά το γενικό συμβόλαιο περιεχομένου', () => {
@@ -28,6 +29,18 @@ describe('PSD200 · δομικό manifest (χωρίς ενεργοποίηση)'
 
   test('η 14η εβδομάδα δεν καταχωρίζεται ως μονάδα ύλης', () => {
     assert.ok(!psd200.units.some((unit) => unit.order === 14))
+  })
+
+  test('ο study-guide outline καλύπτει τις 13 εβδομάδες και αντιστοιχεί ένα προς ένα στα canonical units', () => {
+    assert.equal(studyGuideOutline.length, 13)
+    assert.deepEqual(studyGuideOutline.map((entry) => entry.unit), psd200.units.map((unit) => unit.id))
+    assert.ok(studyGuideOutline.every((entry) => Number.isInteger(entry.sourcePage) && entry.sourcePage >= 10))
+    assert.ok(studyGuideOutline.every((entry) => entry.summary.length > 80 && entry.focus.length > 0 && entry.keywords.length > 0))
+  })
+
+  test('οι αποκλίσεις των πηγών για εβδομάδες 2 και 7 παραμένουν ορατές', () => {
+    assert.match(studyGuideOutline.find((entry) => entry.unit === 'w02').sourceNote, /πέντε.*τέσσερις/)
+    assert.match(studyGuideOutline.find((entry) => entry.unit === 'w07').sourceNote, /βρεφική ηλικία/)
   })
 
   test('δεν υπάρχουν fabricated cards / quiz / exam answers', () => {
