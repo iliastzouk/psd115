@@ -39,7 +39,7 @@ const ACCENTS = {
   violet: { panel: 'from-violet-50 border-violet-100 dark:from-violet-950/35 dark:border-violet-900', label: 'text-violet-700 dark:text-violet-300' },
 }
 
-export default function GenericTopicLesson({ topic, topicFlashcards = [], onMarkFlashSeen, categoryLabel = (id) => id, quizQuestions = [], unitLabel, accent = 'sky', checklistIdPrefix, slideSectionTitle = 'Διάλεξη & διαφάνειες', slideSectionBody }) {
+export default function GenericTopicLesson({ topic, topicFlashcards = [], onMarkFlashSeen, categoryLabel = (id) => id, quizQuestions = [], unitLabel, accent = 'sky', checklistIdPrefix, slideSectionTitle = 'Διάλεξη & διαφάνειες', slideSectionBody, showFlashcards = true }) {
   const checklistItems = topic.progressChecklist ?? []
   const accentClasses = ACCENTS[accent] ?? ACCENTS.sky
   const [checklist, setChecklist] = useTopicChecklist(checklistItems.length)
@@ -89,7 +89,7 @@ export default function GenericTopicLesson({ topic, topicFlashcards = [], onMark
       {topic.traps?.length ? <SectionCard title="Παγίδες εξέτασης"><ul className="space-y-3">{topic.traps.map((trap, index) => <li key={trap.id ?? index} className="text-sm rounded-xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/60 dark:bg-amber-950/20 p-4"><p className="font-medium text-rose-800 dark:text-rose-300">ΛΑΘΟΣ: {trap.wrong}</p><p className="mt-2 text-emerald-900 dark:text-emerald-200">ΣΩΣΤΟ: {trap.correct}</p></li>)}</ul></SectionCard> : null}
       {topic.memoryHackLines?.length ? <MemoryHack title="Μνημονικό trick" lines={topic.memoryHackLines} /> : null}
 
-      {topic.flashcards?.length ? <SectionCard title="Κάρτες ενότητας">
+      {showFlashcards ? <SectionCard title="Κάρτες ενότητας">
         {currentCard ? <Flashcard card={currentCard} categoryLabel={categoryLabel(topic.categoryId)} hasNext={flashcardIndex < orderedCards.length - 1} onNext={nextFlashcard} onRestart={() => setFlashcardIndex(0)} onMarkSeen={onMarkFlashSeen} /> : <p className="text-sm text-slate-600 dark:text-slate-300">Δεν βρέθηκαν κάρτες για αυτή την ενότητα.</p>}
       </SectionCard> : null}
 
