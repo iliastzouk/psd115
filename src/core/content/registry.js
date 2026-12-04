@@ -1,3 +1,5 @@
+import { courseTerms } from './courseContract.js'
+
 /**
  * Ενιαίο registry περιεχομένου (Φάση 6d-α): από τα manifests μαθημάτων (συμβόλαιο: courseContract.js) στον κατάλογο του
  * routing και στο περιεχόμενο μελέτης. Pure: τα manifests περνούν ως παράμετρος· κανένα μάθημα στον κώδικα.
@@ -33,7 +35,7 @@ export function deriveCatalog(manifests) {
     Object.fromEntries(
       indexById(manifests).map((m) => [
         m.id,
-        { course: { id: m.id, units: byOrder(m.units).map((u) => catalogUnit(m, u)), provenance: m.provenance }, topics: m.topics, docs: m.docs },
+        { course: { id: m.id, terms: courseTerms(m), units: byOrder(m.units).map((u) => catalogUnit(m, u)), provenance: m.provenance }, topics: m.topics, docs: m.docs },
       ]),
     ),
   )
