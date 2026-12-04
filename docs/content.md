@@ -29,7 +29,7 @@ src/core/content/index.js               το ΕΝΑ σημείο καταχώρ�
 | `units` | `{ id, order, label, title, kind, legacy?: { route } }` |
 | `topics` | `{ id, unit, legacySlug? }` — η σειρά του πίνακα είναι η σειρά πλοήγησης |
 | `study` | `{ categories, unitCategories, flashcards, quizQuestions, getCategoryLabel, examQuestions }` (`unitCategories` και `examQuestions` ανά unit) |
-| `docs` | `{ id, unit, kind, path }` — `path` σχετικό με το `public/` |
+| `docs` | `{ id, unit, kind, path, provenance }` — `path` σχετικό με το `public/`, provenance ανά έγγραφο |
 | `slides?` | `{ decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }` |
 | `provenance` | `original` (`license: 'own'`, `author`) · `licensed` (`source`, `license` ή `permission`, `attribution`) · `legacy` (`reviewed`) |
 
@@ -48,7 +48,7 @@ src/core/content/index.js               το ΕΝΑ σημείο καταχώρ�
   «?», «#», ούτε encoded «.» / «..» (`%2e`, `.%2e` …)· τα legacy routes επιπλέον ήδη στην κανονική μορφή του browser (όχι encoded «.» / «..» όπως `%2e`)·
 - id που είναι και κάρτα και ερώτηση·
 - κανόνες επιλογών κουίζ·
-- provenance.
+- provenance μαθήματος και ανά έγγραφο.
 
 Τρέχει στο `npm run validate:content` για κάθε μάθημα του `COURSES` και στα tests. Το `checkCoursesTogether(COURSES)`
 ελέγχει όλα τα μαθήματα μαζί, γιατί το routing χτίζει έναν πίνακα για όλα: διπλό courseId και legacy διαδρομές που
