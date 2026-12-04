@@ -26,6 +26,8 @@ export default function Week4TopicPage({ slug }) {
       quizQuestions={quizQuestions}
       unitLabel="Εβδομάδα 4 · Αίσθηση και αντίληψη"
       accent="violet"
+      checklistIdPrefix={`w4-${topic.slug}`}
+      slideSectionTitle="Διάλεξη (K4 · PPT)"
     />
   )
 }
