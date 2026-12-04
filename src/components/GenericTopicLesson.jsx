@@ -33,10 +33,15 @@ function LessonQuizItem({ question: original }) {
  * Generic lesson renderer for manifest-backed topics.
  * Content is supplied by the course manifest; this component contains no course/week-specific data.
  */
-const ACCENTS = { sky: 'from-sky-50 border-sky-100 text-sky-700 dark:from-sky-950/40 dark:border-sky-900 dark:text-sky-300', emerald: 'from-emerald-50 border-emerald-100 text-emerald-700 dark:from-emerald-950/35 dark:border-emerald-900 dark:text-emerald-300', violet: 'from-violet-50 border-violet-100 text-violet-700 dark:from-violet-950/35 dark:border-violet-900 dark:text-violet-300' }
+const ACCENTS = {
+  sky: { panel: 'from-sky-50 border-sky-100 dark:from-sky-950/40 dark:border-sky-900', label: 'text-sky-700 dark:text-sky-300' },
+  emerald: { panel: 'from-emerald-50 border-emerald-100 dark:from-emerald-950/35 dark:border-emerald-900', label: 'text-emerald-700 dark:text-emerald-300' },
+  violet: { panel: 'from-violet-50 border-violet-100 dark:from-violet-950/35 dark:border-violet-900', label: 'text-violet-700 dark:text-violet-300' },
+}
 
 export default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlashSeen, categoryLabel, quizQuestions, unitLabel, accent = 'sky' }) {
   const checklistItems = topic.progressChecklist ?? []
+  const accentClasses = ACCENTS[accent] ?? ACCENTS.sky
   const [checklist, setChecklist] = useTopicChecklist(checklistItems.length)
   const [flashcardIndex, setFlashcardIndex] = useState(0)
   const [openExam, setOpenExam] = useState({})
@@ -64,11 +69,11 @@ export default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlash
 
   return (
     <div className="space-y-5 animate-[fadeIn_0.4s_ease-out]">
-      <header className={`text-center py-6 px-4 rounded-2xl bg-gradient-to-b from-${accent}-50 to-stone-50 dark:from-${accent}-950/40 dark:to-slate-900 border border-${accent}-100 dark:border-${accent}-900`}>
-        <p className={`text-xs font-semibold text-${accent}-700 dark:text-${accent}-300 uppercase tracking-widest`}>{unitLabel}</p>
+      <div className={`text-center py-6 px-4 rounded-2xl bg-gradient-to-b ${accentClasses.panel} to-stone-50 dark:to-slate-900 border`}>
+        <p className={`text-xs font-semibold ${accentClasses.label} uppercase tracking-widest`}>{unitLabel}</p>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-50 mt-2 text-balance">{topic.title}</h1>
         {topic.pptRange ? <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">{topic.pptRange}</p> : null}
-      </header>
+      </div>
 
       {topic.intro ? <SectionCard title="Εισαγωγή"><p className="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">{topic.intro}</p></SectionCard> : null}
       {topic.sections?.map((section, index) => (
