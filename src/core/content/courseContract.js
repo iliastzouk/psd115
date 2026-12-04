@@ -1,12 +1,12 @@
 /**
- * Συμβόλαιο περιεχομένου μαθήματος (Φάση 6d-α): ένα manifest ανά μάθημα, pure έλεγχος, κανένα μάθημα στον κώδικα.
+ * Συμβόλαιο περιεχομένου μαθήματος (Φάση 6d): ένα manifest ανά μάθημα, pure έλεγχος, κανένα μάθημα στον κώδικα.
  *
  *   {
  *     id:         courseId (ίδιο με το academic registry)
  *     terms?:     { unit, units, unitShort }  ορολογία του μαθήματος (προεπιλογή: «Ενότητα», Δ5)
  *     units:      [{ id, order, label, title, kind, legacy?: { route } }]
- *     topics:     [{ id, unit, legacySlug? }]  η σειρά του πίνακα είναι η σειρά πλοήγησης
- *     study:      { categories, unitCategories: { [unitId]: category[] }, flashcards, quizQuestions,
+ *     topics:     [{ id, unit, legacySlug?, title?, lesson? }]  προαιρετικό περιεχόμενο topic
+ *     lesson?:    { intro, sections, focusAreas, keywords, sourceNote, sourcePage, categoryId, flashcards, lessonQuizIds, progressChecklist, traps, memoryHackLines, examQuestions, pptRange, accent }
  *                   getCategoryLabel, examQuestions: { [unitId]: () => examQuestion[] } }
  *     docs:       [{ id, unit, kind, path }]  path σχετικό με το public/
  *     slides?:    { decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }
@@ -16,7 +16,7 @@
  *   }
  *
  * Τα legacy πεδία (`legacy.route`, `legacySlug`) είναι προαιρετικά: μόνο για μαθήματα με παλιές διαδρομές.
- * Το περιεχόμενο των θεμάτων (κείμενα, ενότητες) προστίθεται στο συμβόλαιο στη Φάση 6d-β.
+ * Το `lesson` είναι προαιρετικό και προέρχεται από το ίδιο manifest· οι αναφορές του σε cards / quiz IDs ελέγχονται έναντι του `study`.
  */
 
 export const MANIFEST_KEYS = Object.freeze(['id', 'terms', 'units', 'topics', 'study', 'docs', 'slides', 'provenance'])
