@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run validate:content && vite build",
-    "validate:content": "node scripts/validate-content.mjs",
+    "validate:content": "node scripts/validate-course-manifests.mjs && node scripts/validate-content.mjs",
     "validate:progress": "node scripts/validate-progress-export.mjs",
     "content:ledger": "node scripts/id-ledger.mjs",
     "smoke": "node scripts/smoke-routes.mjs",
