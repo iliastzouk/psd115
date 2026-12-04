@@ -154,10 +154,17 @@ describe('διαφάνειες ανά topicId', () => {
     assert.ok(Object.isFrozen(deriveTopicSlides([psd115])) && Object.isFrozen(deriveTopicSlides([psd115]).psd115))
   })
   test('τα layouts βρίσκουν τις διαφάνειες με το topicId, όχι με το legacy κλειδί', () => {
-    for (const n of [1, 2, 3, 4]) {
+    const week1 = read('src/pages/Week1Layout.jsx')
+    assert.match(week1, /getTopicSlides\\('psd115', id\\.topicId\\)/, 'Week1Layout (custom)')
+    assert.doesNotMatch(week1, /PPT_SLIDES_BY_ROUTE|useLegacyRouteKey|legacyKey/)
+
+    const shared = read('src/components/GenericUnitLayout.jsx')
+    assert.match(shared, /getTopicSlides\\(courseId, id\\.topicId\\)/, 'GenericUnitLayout')
+    for (const n of [2, 3, 4]) {
       const code = read(`src/pages/Week${n}Layout.jsx`)
+      assert.match(code, /GenericUnitLayout/, `Week${n}Layout uses shared layout`)
+      assert.ok(code.includes(`deckId="week${n}"`), `Week${n}Layout keeps its own deck adapter`)
       assert.doesNotMatch(code, /PPT_SLIDES_BY_ROUTE|useLegacyRouteKey|legacyKey/, `Week${n}Layout`)
-      assert.match(code, /getTopicSlides\('psd115', id\.topicId\)/, `Week${n}Layout`)
     }
   })
   test('κανείς στο src/ δεν διαβάζει πια διαφάνειες με legacy κλειδί· το useLegacyRouteKey αφαιρέθηκε', () => {
