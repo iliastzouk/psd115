@@ -14,6 +14,9 @@ import ExamMode from '../ExamMode.jsx'
 import ReviewPage from '../ReviewPage.jsx'
 import NotFound from './NotFound.jsx'
 import { UI_BY_COURSE } from './psd115Ui.jsx'
+import GenericUnitLayout from '../../components/GenericUnitLayout.jsx'
+import GenericUnitHome from '../../components/GenericUnitHome.jsx'
+import GenericManifestTopicPage from '../../components/GenericManifestTopicPage.jsx'
 
 const TOOL_LABELS = { quiz: 'Κουίζ', flashcards: 'Κάρτες', exam: 'Εξέταση', review: 'Λάθη', today: 'Σήμερα' }
 const TOOL_PAGES = { quiz: QuizPage, flashcards: FlashcardsPage, exam: ExamMode, review: ReviewPage }
@@ -27,12 +30,16 @@ function notFoundFor(id) {
 export function UnitFrame() {
   const id = useRouteIdentity()
   const Layout = id.kind === 'unit' ? UI_BY_COURSE[id.courseId]?.layouts[id.unitId] : null
-  return Layout ? <Layout /> : notFoundFor(id)
+  if (Layout) return <Layout />
+  return id.kind === 'unit' && getContentCourse(id.courseId)
+    ? <GenericUnitLayout courseId={id.courseId} unitId={id.unitId} />
+    : notFoundFor(id)
 }
 export function UnitHome() {
   const id = useRouteIdentity()
   const Home = UI_BY_COURSE[id.courseId]?.homes[id.unitId]
-  return Home ? <Home /> : null
+  if (Home) return <Home />
+  return id.kind === 'unit' && getContentCourse(id.courseId) ? <GenericUnitHome /> : null
 }
 
 // ---- Topic: /:courseId/topics/:topicId ----
@@ -40,11 +47,16 @@ export function TopicFrame() {
   const id = useRouteIdentity()
   const ui = id.kind === 'topic' ? UI_BY_COURSE[id.courseId] : null
   const Layout = ui?.layouts[id.unitId]
-  return Layout && ui.topicElement(id.unitId, id.legacySlug) ? <Layout /> : notFoundFor(id)
+  if (Layout && ui.topicElement(id.unitId, id.legacySlug)) return <Layout />
+  return id.kind === 'topic' && getContentCourse(id.courseId)
+    ? <GenericUnitLayout courseId={id.courseId} unitId={id.unitId} />
+    : notFoundFor(id)
 }
 export function TopicContent() {
   const id = useRouteIdentity()
-  return UI_BY_COURSE[id.courseId]?.topicElement(id.unitId, id.legacySlug) ?? null
+  const customTopic = UI_BY_COURSE[id.courseId]?.topicElement(id.unitId, id.legacySlug)
+  if (customTopic) return customTopic
+  return id.kind === 'topic' && getContentCourse(id.courseId) ? <GenericManifestTopicPage /> : null
 }
 
 // ---- Study: /study/:tool?scope=... ----
@@ -89,6 +101,7 @@ export function StudyFrame() {
   if (id.scope.kind === 'unit' && LEGACY_TOOLS.includes(id.tool)) {
     const Layout = UI_BY_COURSE[id.courseId]?.layouts[id.unitId]
     if (Layout) return <Layout />
+    if (getUnit(id.courseId, id.unitId)) return <GenericUnitLayout courseId={id.courseId} unitId={id.unitId} />
   }
   if (id.scope.kind === 'course') return <ScopeChooser tool={id.tool} courseId={id.courseId} />
   return <NotFound message="Αυτό το εργαλείο δεν υποστηρίζει ακόμα αυτό το scope." />
