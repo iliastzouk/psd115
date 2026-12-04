@@ -34,6 +34,7 @@ export default function GenericManifestTopicPage() {
       accent={lesson.accent ?? 'sky'}
       checklistIdPrefix={`manifest-${identity.courseId}-${topic.id}`}
       slideSectionBody={null}
+      showFlashcards={Boolean(lesson.flashcards?.length)}
     />
   )
 }
