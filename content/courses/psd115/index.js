@@ -27,6 +27,7 @@ const byTopic = Object.fromEntries(
 
 export const psd115 = {
   id: course.id,
+  terms: course.terms,
   units: course.units.map(({ id, order, kind, label, title, route }) => ({ id, order, kind, label, title, legacy: { route } })),
   topics,
   study: {
