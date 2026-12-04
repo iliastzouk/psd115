@@ -33,7 +33,7 @@ src/core/content/index.js               το ΕΝΑ σημείο καταχώρ�
 | `slides?` | `{ decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }` |
 | `provenance` | `original` (`license: 'own'`, `author`) · `licensed` (`source`, `license` ή `permission`, `attribution`) · `legacy` (`reviewed`) |
 
-Το περιεχόμενο των θεμάτων (κείμενα, ενότητες) μπαίνει στο συμβόλαιο στη Φάση 6d-β.
+Το περιεχόμενο των θεμάτων (κείμενα, ενότητες) μπαίνει στο συμβόλαιο στη Φάση 6d-β. Η εμφάνιση μιας unit χρησιμοποιεί το `GenericUnitLayout` και το pure `getUnitStudyView(study, unitId)` για κατηγορίες / πλήθος κουίζ, χωρίς σταθερές ανά εβδομάδα.
 
 `checkCourseContent(manifest)` (pure) επιστρέφει όλα τα σφάλματα:
 - άγνωστα ή υποχρεωτικά πεδία·
@@ -50,10 +50,13 @@ src/core/content/index.js               το ΕΝΑ σημείο καταχώρ�
 - κανόνες επιλογών κουίζ·
 - provenance μαθήματος και ανά έγγραφο.
 
-Τρέχει στο `npm run validate:content` για κάθε μάθημα του `COURSES` και στα tests. Το `checkCoursesTogether(COURSES)`
+Τρέχει στο `npm run validate:content` για κάθε μάθημα του `COURSES` και στα tests. Τα ειδικά checks του παλιού περιεχομένου PSD115 παραμένουν ξεχωριστά στο `npm run validate:psd115`. Το `checkCoursesTogether(COURSES)`
 ελέγχει όλα τα μαθήματα μαζί, γιατί το routing χτίζει έναν πίνακα για όλα: διπλό courseId και legacy διαδρομές που
 συγκρούονται ανάμεσα σε μαθήματα. Η εφαρμογή δεν εισάγει το συμβόλαιο:
 κανένας έλεγχος στο runtime.
+
+
+Το `npm run build` εκτελεί επίσης `npm run smoke:generic`: το συνθετικό `demo-chapters` περνά από το συμβόλαιο, το registry και το `getUnitStudyView` (3 κεφάλαια, 6 θέματα, categories / quiz totals). Παραμένει μόνο σε `tests/fixtures/` και δεν καταχωρίζεται στο runtime `COURSES`.
 
 ## Παλιές διαδρομές (προαιρετικές)
 
