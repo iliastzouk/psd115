@@ -38,8 +38,9 @@ describe('PSD200 · δομικό manifest (χωρίς ενεργοποίηση)'
     assert.ok(studyGuideOutline.every((entry) => entry.summary.length > 80 && entry.focus.length > 0 && entry.keywords.length > 0))
   })
 
-  test('οι αποκλίσεις των πηγών για εβδομάδες 2 και 7 παραμένουν ορατές', () => {
+  test('η ταξινόμηση θεωριών της εβδομάδας 2 και η ασυμφωνία στόχου της εβδομάδας 7 τεκμηριώνονται', () => {
     assert.match(studyGuideOutline.find((entry) => entry.unit === 'w02').sourceNote, /πέντε.*τέσσερις/)
+    assert.match(studyGuideOutline.find((entry) => entry.unit === 'w02').sourceNote, /δύο επίπεδα ταξινόμησης/)
     assert.match(studyGuideOutline.find((entry) => entry.unit === 'w07').sourceNote, /βρεφική ηλικία/)
   })
 
