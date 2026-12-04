@@ -35,6 +35,7 @@ npm.cmd run dev
 | `npm run validate:content` | Γενικός έλεγχος όλων των course manifests, provenance και διαδρομών εγγράφων — χωρίς εξάρτηση από συγκεκριμένο μάθημα. |
 | `npm run validate:psd115` | Εξειδικευμένοι έλεγχοι περιεχομένου, ερωτήσεων, slides, routing και ιστορικού ID ledger του PSD115. |
 | `npm run validate:progress -- <αρχείο.json>` | Ελέγχει ένα αρχείο «Εξαγωγή προόδου» χωρίς να γράψει τίποτα. |
+| `npm run smoke:generic` | Build-time smoke με το συνθετικό `demo-chapters`: catalog, study view, categories / πλήθος κουίζ ανά κεφάλαιο — χωρίς runtime registration. Εκτελείται αυτόματα από το `npm run build`. |
 | `npm run smoke` | Μετά από `npm run build`: ανοίγει όλες τις διαδρομές σε headless Chromium και ελέγχει τον κύκλο εξαγωγή → εισαγωγή → επαναφορά, και ότι με τις ανακατεμένες επιλογές η σωστή απάντηση μετράει σωστά (κύριο κουίζ και mini κουίζ μαθημάτων). Χρειάζεται Chromium του Playwright (`npx playwright install chromium`) ή `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. |
 | `npm run snapshot:pages` | Μετά από `npm run build`: ντετερμινιστικό snapshot 81 σελίδων του PSD115 (τίτλοι, links, checkboxes, κείμενα) έναντι του `tests/fixtures/psd115-pages.snapshot.json`· `--write` γράφει baseline μόνο αν δύο εκτελέσεις είναι ίδιες. |
 | `npm test` | Unit tests (ενσωματωμένο `node --test`): περιεχόμενο, routing, μελέτη και η υποδομή προόδου (`src/core/progress/`, ενεργή πηγή της εφαρμογής)· αρχιτεκτονική στο `docs/progress.md`. |
