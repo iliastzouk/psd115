@@ -28,6 +28,7 @@ export default function Week3TopicPage({ slug }) {
       accent="emerald"
       checklistIdPrefix={`w3-${topic.slug}`}
       slideSectionTitle="Διάλεξη (K3 · PPT)"
+      slideSectionBody={`Οι διαφάνειες της ενότητας εμφανίζονται πάνω από αυτή τη σελίδα. ${topic.pptRange}.`}
     />
   )
 }
