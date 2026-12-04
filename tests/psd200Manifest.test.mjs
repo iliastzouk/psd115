@@ -43,6 +43,30 @@ describe('PSD200 · δομικό manifest (χωρίς ενεργοποίηση)'
     assert.match(studyGuideOutline.find((entry) => entry.unit === 'w07').sourceNote, /βρεφική ηλικία/)
   })
 
+  test('κάθε topic έχει τίτλο και source-backed manifest lesson outline', () => {
+    assert.ok(psd200.topics.every((topic) => typeof topic.title === 'string' && topic.title.length > 0))
+    assert.ok(psd200.topics.every((topic) => topic.lesson?.intro && topic.lesson?.focusAreas?.length && topic.lesson?.keywords?.length))
+    assert.deepEqual(psd200.topics.map((topic) => topic.lesson.sourcePage), studyGuideOutline.map((entry) => entry.sourcePage))
+  })
+
+  test('ο lesson validator απορρίπτει λανθασμένη σελίδα πηγής ή άγνωστα ids quiz', () => {
+    const badPage = {
+      ...psd200,
+      topics: psd200.topics.map((topic, index) => index === 0
+        ? { ...topic, lesson: { ...topic.lesson, sourcePage: 0 } }
+        : topic),
+    }
+    assert.match(checkCourseContent(badPage).join('\\n'), /sourcePage πρέπει να είναι θετικός ακέραιος/)
+
+    const badQuizRef = {
+      ...psd200,
+      topics: psd200.topics.map((topic, index) => index === 0
+        ? { ...topic, lesson: { ...topic.lesson, lessonQuizIds: ['missing-question'] } }
+        : topic),
+    }
+    assert.match(checkCourseContent(badQuizRef).join('\\n'), /άγνωστη ερώτηση κουίζ «missing-question»/)
+  })
+
   test('δεν υπάρχουν fabricated cards / quiz / exam answers', () => {
     assert.deepEqual(psd200.study.categories, [])
     assert.deepEqual(psd200.study.flashcards, [])
