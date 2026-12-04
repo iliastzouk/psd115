@@ -29,7 +29,7 @@ export default function GenericUnitLayout({ courseId, unitId, slideRenderer }) {
   const categories = unitStudyView?.categories ?? EMPTY_CATEGORIES
   const totalQuiz = unitStudyView?.totalQuiz ?? 0
   const progressScope = useMemo(
-    () => (unitStudyView ? progressScopeFor(courseId, unitId) : null),
+    () => (unitStudyView?.categories?.length ? progressScopeFor(courseId, unitId) : null),
     [courseId, unitId, unitStudyView],
   )
   const onUnitHome = id.kind === 'unit'
