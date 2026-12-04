@@ -167,6 +167,14 @@ describe('διαφάνειες ανά topicId', () => {
       assert.doesNotMatch(code, /PPT_SLIDES_BY_ROUTE|useLegacyRouteKey|legacyKey/, `Week${n}Layout`)
     }
   })
+  test('το generic unit footer χρησιμοποιεί τους terms του course manifest', () => {
+    const shared = read('src/components/GenericUnitLayout.jsx')
+    const footer = read('src/components/UnitNextPrevNav.jsx')
+    assert.match(shared, /UnitNextPrevNav/)
+    assert.match(footer, /getContentCourse\(courseId\).*course\.terms/)
+    assert.match(footer, /terms\.unit\.toLocaleLowerCase/)
+    assert.match(footer, /\{terms\.units\}/)
+  })
   test('κανείς στο src/ δεν διαβάζει πια διαφάνειες με legacy κλειδί· το useLegacyRouteKey αφαιρέθηκε', () => {
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]))
     for (const f of walk(path.join(root, 'src'))) assert.doesNotMatch(readText(f), /PPT_SLIDES_BY_ROUTE|useLegacyRouteKey/, relPosix(root, f))
