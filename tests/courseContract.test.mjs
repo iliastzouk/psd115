@@ -391,7 +391,8 @@ describe('το συμβόλαιο είναι γενικό', () => {
   test('το module δεν περιέχει κανένα μάθημα και δεν διαβάζει storage ή περιεχόμενο', () => {
     const code = read('src/core/content/courseContract.js')
     assert.doesNotMatch(code, /psd\d{3}|PSD\d{3}|demo-chapters/)
-    assert.doesNotMatch(code, /localStorage|sessionStorage|content\/courses|^import /m)
+    assert.doesNotMatch(code, /localStorage|sessionStorage|content\/courses/)
+    assert.deepEqual([...code.matchAll(/^import .+ from ['\"](.+)['\"]/gm)].map((match) => match[1]), ['./terms.js'])
   })
   test('η εφαρμογή δεν εισάγει το συμβόλαιο: ο έλεγχος γίνεται μόνο στο validate:content και στα tests', () => {
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]))
