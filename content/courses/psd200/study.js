@@ -4,7 +4,9 @@
  * Δεν προστίθενται ενδεικτικές/φανταστικές κάρτες, ερωτήσεις ή απαντήσεις.
  * Το manifest παραμένει εκτός του ενεργού COURSES registry όσο αυτό το dataset είναι κενό.
  */
-const unitIds = Array.from({ length: 13 }, (_, index) => `w${String(index + 1).padStart(2, '0')}`)
+import { course } from './course.js'
+
+const unitIds = course.units.map((unit) => unit.id)
 
 export const study = {
   categories: [],
