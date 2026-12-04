@@ -27,13 +27,13 @@ src/core/content/index.js               το ΕΝΑ σημείο καταχώρ�
 | `id` | courseId |
 | `terms?` | `{ unit, units, unitShort }` — ορολογία του μαθήματος· προεπιλογή «Ενότητα» / «Ενότητες» / «Ενότ.» (`courseTerms`) |
 | `units` | `{ id, order, label, title, kind, legacy?: { route } }` |
-| `topics` | `{ id, unit, legacySlug? }` — η σειρά του πίνακα είναι η σειρά πλοήγησης |
+| `topics` | `{ id, unit, legacySlug?, title?, lesson? }` — η σειρά του πίνακα είναι η σειρά πλοήγησης· `title` και `lesson` προαιρετικά |
 | `study` | `{ categories, unitCategories, flashcards, quizQuestions, getCategoryLabel, examQuestions }` (`unitCategories` και `examQuestions` ανά unit) |
 | `docs` | `{ id, unit, kind, path, provenance }` — `path` σχετικό με το `public/`, provenance ανά έγγραφο |
 | `slides?` | `{ decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }` |
 | `provenance` | `original` (`license: 'own'`, `author`) · `licensed` (`source`, `license` ή `permission`, `attribution`) · `legacy` (`reviewed`) |
 
-Το περιεχόμενο των θεμάτων (κείμενα, ενότητες) μπαίνει στο συμβόλαιο στη Φάση 6d-β. Η εμφάνιση μιας unit χρησιμοποιεί το `GenericUnitLayout` και το pure `getUnitStudyView(study, unitId)` για κατηγορίες / πλήθος κουίζ, χωρίς σταθερές ανά εβδομάδα.
+Το προαιρετικό `lesson` ενός topic μπορεί να περιλαμβάνει `intro`, `sections`, `focusAreas`, `keywords`, `sourceNote`, `sourcePage`, `categoryId`, αναφορές `flashcards` / `lessonQuizIds`, `progressChecklist`, `traps`, `memoryHackLines`, `examQuestions`, `pptRange` και `accent`. Οι αναφορές σε κάρτες / ερωτήσεις ελέγχονται έναντι του `study` του ίδιου μαθήματος. Η εμφάνιση χρησιμοποιεί το `GenericUnitLayout`, `GenericUnitHome`, `GenericManifestTopicPage` και `GenericTopicLesson`, ενώ το pure `getUnitStudyView(study, unitId)` δίνει κατηγορίες / πλήθος κουίζ χωρίς σταθερές ανά εβδομάδα. Courses με custom UI (π.χ. PSD115) κρατούν τους adapters τους· όπου δεν υπάρχει custom UI χρησιμοποιείται το generic fallback.
 
 `checkCourseContent(manifest)` (pure) επιστρέφει όλα τα σφάλματα:
 - άγνωστα ή υποχρεωτικά πεδία·
@@ -75,8 +75,7 @@ src/core/content/index.js               το ΕΝΑ σημείο καταχώρ�
 `questions.js`, `units/k1–k4`) χωρίς να αλλάζει κανένα αρχείο περιεχομένου.
 - `slides.byTopic` προκύπτει από τους πίνακες ανά legacy διαδρομή (`K{n}_PPT_SLIDES_BY_ROUTE`).
 - Τα layouts βρίσκουν τις διαφάνειες με το `topicId`.
-- Η εμφάνιση (layouts, σελίδες θεμάτων, `psd115Ui.jsx`) μένει ειδική για το PSD115 μέχρι τη Φάση 6d-β. Η Εβδομάδα 1
-  μένει custom (Δ2).
+- Οι Εβδομάδες 2–4 χρησιμοποιούν το κοινό `GenericUnitLayout` / `GenericTopicLesson` με τους ίδιους τίτλους, κείμενα, checklist IDs και slide references. Η Εβδομάδα 1 μένει custom (Δ2). Το `psd115Ui.jsx` παραμένει adapter του PSD115· άλλα manifests χωρίς custom UI μπορούν να χρησιμοποιούν τα generic route fallbacks.
 
 ## Δοκιμαστικό μάθημα (demo-chapters)
 
