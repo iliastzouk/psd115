@@ -14,7 +14,8 @@ const component = read('src/components/GenericTopicLesson.jsx')
 
 describe('GenericTopicLesson · κοινό contract', () => {
   test('δεν εξαρτάται από συγκεκριμένο μάθημα, εβδομάδα ή deck', () => {
-    assert.doesNotMatch(component, /psd\\d{3}|PPT_SLIDES_BY_ROUTE|pptDeckRegistry|WEEK[1-4]_/)
+    assert.ok(!component.includes('psd115'), 'no PSD115 reference')
+    assert.doesNotMatch(component, /PPT_SLIDES_BY_ROUTE|pptDeckRegistry|WEEK[1-4]_/)
     assert.match(component, /Generic lesson renderer for manifest-backed topics/)
     assert.match(component, /ACCENTS =/)
   })
@@ -52,7 +53,8 @@ describe('GenericTopicLesson · κοινό contract', () => {
       const adapter = read(`src/pages/Week${week}TopicPage.jsx`)
       assert.match(adapter, /import GenericTopicLesson from/)
       assert.match(adapter, /<GenericTopicLesson/)
-      for (const prop of ['topic={topic}', 'topicFlashcards={topicFlashcards}', 'onMarkFlashSeen={markFlashSeen}', 'categoryLabel={getCategoryLabel}', 'quizQuestions={quizQuestions}', `accent="${accent}"`, `checklistIdPrefix={`w${week}-${topic.slug}`}`]) {
+      const checklistPrefix = 'checklistIdPrefix={`w' + week + '-${topic.slug}`}'
+      for (const prop of ['topic={topic}', 'topicFlashcards={topicFlashcards}', 'onMarkFlashSeen={markFlashSeen}', 'categoryLabel={getCategoryLabel}', 'quizQuestions={quizQuestions}', `accent="${accent}"`, checklistPrefix]) {
         assert.ok(adapter.includes(prop), `Week${week}: ${prop}`)
       }
       assert.ok(adapter.includes('slideSectionTitle='))
