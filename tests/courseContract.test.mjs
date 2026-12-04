@@ -182,7 +182,7 @@ describe('checkCourseContent · αρνητικές παραλλαγές του d
     const m = variant((x) => {
       x.units[1].legacy = { route: '/old/2' }
       x.topics.filter((t) => t.unit === 'ch2').forEach((t, i) => (t.legacySlug = `s${i}`))
-      x.docs = [{ id: 'ch1-notes', unit: 'ch1', kind: 'notes', path: 'demo/ch1.pdf' }]
+      x.docs = [{ id: 'ch1-notes', unit: 'ch1', kind: 'notes', path: 'demo/ch1.pdf', provenance: { origin: 'licensed', source: 'Demo source', license: 'CC-BY-4.0', attribution: 'Demo attribution' } }]
       x.slides = { decks: { ch1: 'demo-deck' }, byTopic: { overview: [1, 2] } }
     })
     assert.deepEqual(checkCourseContent(m), [])
