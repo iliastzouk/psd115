@@ -56,6 +56,8 @@ src/core/content/index.js               το ΕΝΑ σημείο καταχώρ�
 κανένας έλεγχος στο runtime.
 
 
+Η ορολογία `terms` περνά στον κατάλογο ως `course.terms` (`courseTerms` με defaults) και το `UnitNextPrevNav` τη χρησιμοποιεί για τίτλο και συνδέσμους πλοήγησης· έτσι ένα μάθημα με κεφάλαια δεν εμφανίζει «Εβδομάδες».
+
 Το `npm run build` εκτελεί επίσης `npm run smoke:generic`: το συνθετικό `demo-chapters` περνά από το συμβόλαιο, το registry και το `getUnitStudyView` (3 κεφάλαια, 6 θέματα, categories / quiz totals). Παραμένει μόνο σε `tests/fixtures/` και δεν καταχωρίζεται στο runtime `COURSES`.
 
 ## Παλιές διαδρομές (προαιρετικές)
