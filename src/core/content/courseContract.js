@@ -22,9 +22,13 @@
 export const MANIFEST_KEYS = Object.freeze(['id', 'terms', 'units', 'topics', 'study', 'docs', 'slides', 'provenance'])
 const REQUIRED = ['id', 'units', 'topics', 'study', 'docs', 'provenance']
 const UNIT_KEYS = ['id', 'order', 'label', 'title', 'kind', 'legacy']
-const TOPIC_KEYS = ['id', 'unit', 'legacySlug']
+const TOPIC_KEYS = ['id', 'unit', 'legacySlug', 'title', 'lesson']
 const STUDY_KEYS = ['categories', 'unitCategories', 'flashcards', 'quizQuestions', 'getCategoryLabel', 'examQuestions']
 const DOC_KEYS = ['id', 'unit', 'kind', 'path', 'provenance']
+const LESSON_KEYS = ['intro', 'sections', 'focusAreas', 'keywords', 'sourceNote', 'sourcePage', 'categoryId', 'flashcards', 'lessonQuizIds', 'progressChecklist', 'traps', 'memoryHackLines', 'examQuestions', 'pptRange', 'accent']
+const LESSON_SECTION_KEYS = ['id', 'title', 'body']
+const LESSON_TRAP_KEYS = ['id', 'wrong', 'correct']
+const LESSON_EXAM_KEYS = ['id', 'question', 'idealAnswer']
 const TERM_KEYS = ['unit', 'units', 'unitShort']
 const QUESTION_TYPES = new Set(['mcq', 'tf'])
 
@@ -142,6 +146,11 @@ export function checkCourseContent(m) {
       continue
     }
     unknownKeys(t, TOPIC_KEYS, w)
+    if ('title' in t && !isText(t.title)) err(`${w}: το title πρέπει να είναι μη κενό κείμενο`)
+    if ('lesson' in t) {
+      if (!isText(t.title)) err(`${w}: απαιτείται title όταν δηλώνεται lesson`)
+      checkTopicLesson(t.lesson, w, m.study, err, unknownKeys, texts)
+    }
     if (typeof t.id !== 'string' || !SLUG_RE.test(t.id)) err(`${w}: άκυρο id`)
     else if (topicIds.has(t.id)) err(`topics: διπλό topic id «${t.id}»`)
     topicIds.add(t.id)
@@ -214,6 +223,82 @@ export function checkCourseContent(m) {
   return errors
 }
 
+function checkTopicLesson(lesson, where, study, err, unknownKeys, texts) {
+  if (!isObj(lesson)) {
+    err(where + ' lesson: αναμενόταν αντικείμενο')
+    return
+  }
+  unknownKeys(lesson, LESSON_KEYS, where + ' lesson')
+  if ('intro' in lesson && !isText(lesson.intro)) err(where + ' lesson: το intro πρέπει να είναι μη κενό κείμενο')
+  if ('pptRange' in lesson && typeof lesson.pptRange !== 'string') err(where + ' lesson: το pptRange πρέπει να είναι κείμενο')
+  if ('accent' in lesson && !['sky', 'emerald', 'violet'].includes(lesson.accent)) err(where + ' lesson: άκυρο accent')
+  if ('sourcePage' in lesson && (!Number.isInteger(lesson.sourcePage) || lesson.sourcePage < 1)) err(where + ' lesson: το sourcePage πρέπει να είναι θετικός ακέραιος')
+  if ('categoryId' in lesson && !list(study?.categories).some((item) => item?.id === lesson.categoryId)) err(where + ' lesson: άγνωστη κατηγορία «' + lesson.categoryId + '»')
+
+  for (const field of ['focusAreas', 'keywords', 'progressChecklist', 'memoryHackLines']) {
+    if (!(field in lesson)) continue
+    if (!Array.isArray(lesson[field]) || lesson[field].some((item) => !isText(item))) err(where + ' lesson.' + field + ': αναμενόταν πίνακας μη κενών κειμένων')
+  }
+  if ('sourceNote' in lesson && !isText(lesson.sourceNote)) err(where + ' lesson: το sourceNote πρέπει να είναι μη κενό κείμενο')
+
+  if ('sections' in lesson) {
+    if (!Array.isArray(lesson.sections)) err(where + ' lesson.sections: αναμενόταν πίνακας')
+    else {
+      const ids = new Set()
+      for (const [index, section] of lesson.sections.entries()) {
+        const label = where + ' lesson section ' + (index + 1)
+        if (!isObj(section)) { err(label + ': αναμενόταν αντικείμενο'); continue }
+        unknownKeys(section, LESSON_SECTION_KEYS, label)
+        texts(section, ['title', 'body'], label)
+        if ('id' in section) {
+          if (!isText(section.id)) err(label + ': το id πρέπει να είναι μη κενό κείμενο')
+          else if (ids.has(section.id)) err(where + ' lesson.sections: διπλό id «' + section.id + '»')
+          ids.add(section.id)
+        }
+      }
+    }
+  }
+
+  const checkReferences = (field, knownIds, label) => {
+    if (!(field in lesson)) return
+    if (!Array.isArray(lesson[field])) { err(where + ' lesson.' + field + ': αναμενόταν πίνακας'); return }
+    const ids = new Set()
+    for (const id of lesson[field]) {
+      if (!isText(id)) { err(where + ' lesson.' + field + ': απαιτούνται ids μη κενού κειμένου'); continue }
+      if (!knownIds.has(id)) err(where + ' lesson.' + field + ': άγνωστη ' + label + ' «' + id + '»')
+      if (ids.has(id)) err(where + ' lesson.' + field + ': διπλό id «' + id + '»')
+      ids.add(id)
+    }
+  }
+  checkReferences('flashcards', new Set(list(study?.flashcards).map((item) => item?.id)), 'κάρτα')
+  checkReferences('lessonQuizIds', new Set(list(study?.quizQuestions).map((item) => item?.id)), 'ερώτηση κουίζ')
+
+  if ('traps' in lesson) {
+    if (!Array.isArray(lesson.traps)) err(where + ' lesson.traps: αναμενόταν πίνακας')
+    else for (const [index, trap] of lesson.traps.entries()) {
+      const label = where + ' lesson trap ' + (index + 1)
+      if (!isObj(trap)) { err(label + ': αναμενόταν αντικείμενο'); continue }
+      unknownKeys(trap, LESSON_TRAP_KEYS, label)
+      texts(trap, ['wrong', 'correct'], label)
+      if ('id' in trap && !isText(trap.id)) err(label + ': το id πρέπει να είναι μη κενό κείμενο')
+    }
+  }
+
+  if ('examQuestions' in lesson) {
+    if (!Array.isArray(lesson.examQuestions)) err(where + ' lesson.examQuestions: αναμενόταν πίνακας')
+    else {
+      const ids = new Set()
+      for (const [index, question] of lesson.examQuestions.entries()) {
+        const label = where + ' lesson exam question ' + (index + 1)
+        if (!isObj(question)) { err(label + ': αναμενόταν αντικείμενο'); continue }
+        unknownKeys(question, LESSON_EXAM_KEYS, label)
+        texts(question, ['id', 'question', 'idealAnswer'], label)
+        if (ids.has(question.id)) err(where + ' lesson.examQuestions: διπλό id «' + question.id + '»')
+        ids.add(question.id)
+      }
+    }
+  }
+}
 function checkProvenance(p, where, err) {
   if (!isObj(p) || !['original', 'licensed', 'legacy'].includes(p.origin)) {
     err(`${where}: άκυρο origin (original | licensed | legacy)`)
