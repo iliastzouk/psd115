@@ -56,6 +56,7 @@ export function unitTopics(courseId, unitId) {
       courseId,
       unitId,
       topicId: t.id,
+      title: t.title,
       legacySlug: t.legacySlug,
       legacyKey: legacyKeyForTopic(courseId, t),
       path: topicPath(courseId, t.id),
