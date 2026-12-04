@@ -52,4 +52,4 @@ export const COURSE_PRESENTATION = {
 
 export const presentationFor = (courseId) => COURSE_PRESENTATION[courseId] ?? null
 export const unitPresentation = (courseId, unitId) => presentationFor(courseId)?.units[unitId] ?? null
-export const topicTitle = (topic) => presentationFor(topic.courseId)?.topicTitle(topic) ?? topic.topicId
+export const topicTitle = (topic) => topic.title ?? presentationFor(topic.courseId)?.topicTitle(topic) ?? topic.topicId
