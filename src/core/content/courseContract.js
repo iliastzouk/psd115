@@ -34,10 +34,8 @@ const QUESTION_TYPES = new Set(['mcq', 'tf'])
  */
 export const RESERVED_LEGACY_SLUGS = Object.freeze(['flashcards', 'quiz', 'exam', 'review'])
 
-export const DEFAULT_TERMS = Object.freeze({ unit: 'Ενότητα', units: 'Ενότητες', unitShort: 'Ενότ.' })
-
-/** Ορολογία του μαθήματος, με τα κενά από την προεπιλογή. */
-export const courseTerms = (manifest) => Object.freeze({ ...DEFAULT_TERMS, ...(manifest?.terms ?? {}) })
+import { DEFAULT_TERMS, courseTerms } from './terms.js'
+export { DEFAULT_TERMS, courseTerms } from './terms.js'
 
 // Ίδιοι κανόνες με τα courseId / localId του ακαδημαϊκού καταλόγου (ids.js)· εδώ χωρίς import: το module μένει αυτόνομο.
 const COURSE_ID_RE = /^[a-z][a-z0-9-]*$/
