@@ -3,6 +3,7 @@ import { Outlet, useOutletContext } from 'react-router-dom'
 import { useRouteIdentity } from '../core/routing/hooks.js'
 import { getTopicSlides } from '../core/routing/catalog.js'
 import { STUDY_CONTENT } from '../core/study/content.js'
+import { getUnitStudyView } from '../core/content/unitStudyView.js'
 import UnitSubNav from './UnitSubNav.jsx'
 import Progress from './Progress.jsx'
 import { progressScopeFor } from './progressDisplay.js'
@@ -11,6 +12,7 @@ import WeekNextPrevNav from './WeekNextPrevNav.jsx'
 
 /** Σε Εξέταση / Λάθη το μπλοκ «Πρόοδος» αποσπά· η ροή είναι μόνο το εργαλείο. */
 const HIDE_PROGRESS_TOOLS = new Set(['exam', 'review'])
+const EMPTY_CATEGORIES = Object.freeze([])
 
 /**
  * Κοινό layout για manifest-backed units.
@@ -20,14 +22,15 @@ const HIDE_PROGRESS_TOOLS = new Set(['exam', 'review'])
 export default function GenericUnitLayout({ courseId, unitId, slideRenderer }) {
   const ctx = useOutletContext()
   const id = useRouteIdentity()
-  const study = STUDY_CONTENT[courseId]
-  const unitStudy = study?.units?.[unitId]
-  const categories = unitStudy?.categories ?? []
-  const categoryIds = useMemo(() => new Set(categories.map((category) => category.id)), [categories])
-  const totalQuiz = (study?.quizQuestions ?? []).filter((question) => categoryIds.has(question.categoryId)).length
+  const unitStudyView = useMemo(
+    () => getUnitStudyView(STUDY_CONTENT[courseId], unitId),
+    [courseId, unitId],
+  )
+  const categories = unitStudyView?.categories ?? EMPTY_CATEGORIES
+  const totalQuiz = unitStudyView?.totalQuiz ?? 0
   const progressScope = useMemo(
-    () => (unitStudy ? progressScopeFor(courseId, unitId) : null),
-    [courseId, unitId, unitStudy],
+    () => (unitStudyView ? progressScopeFor(courseId, unitId) : null),
+    [courseId, unitId, unitStudyView],
   )
   const onUnitHome = id.kind === 'unit'
   const onToolPage = id.kind === 'study'
