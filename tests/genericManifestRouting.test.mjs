@@ -45,7 +45,8 @@ describe('generic manifest routing', () => {
     assert.match(renderer, /topic\.keywords\?\.length/)
     assert.match(renderer, /topic\.sourceNote/)
     assert.match(renderer, /topic\.sourcePage/)
-    assert.match(renderer, /showFlashcards = true/)\n    assert.match(topicPage, /showFlashcards=\\{Boolean\\(lesson\\.flashcards\\?\\.length\\)\\}/)
+    assert.match(renderer, /showFlashcards = true/)
+    assert.match(topicPage, /showFlashcards=\{Boolean\(lesson\.flashcards\?\.length\)\}/)
     assert.match(renderer, /slideSectionBody \?/)
   })
 
