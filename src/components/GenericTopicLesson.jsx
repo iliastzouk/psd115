@@ -39,7 +39,7 @@ const ACCENTS = {
   violet: { panel: 'from-violet-50 border-violet-100 dark:from-violet-950/35 dark:border-violet-900', label: 'text-violet-700 dark:text-violet-300' },
 }
 
-export default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlashSeen, categoryLabel, quizQuestions, unitLabel, accent = 'sky', checklistIdPrefix, slideSectionTitle = 'Διάλεξη & διαφάνειες', slideSectionBody }) {
+export default function GenericTopicLesson({ topic, topicFlashcards = [], onMarkFlashSeen, categoryLabel = (id) => id, quizQuestions = [], unitLabel, accent = 'sky', checklistIdPrefix, slideSectionTitle = 'Διάλεξη & διαφάνειες', slideSectionBody }) {
   const checklistItems = topic.progressChecklist ?? []
   const accentClasses = ACCENTS[accent] ?? ACCENTS.sky
   const [checklist, setChecklist] = useTopicChecklist(checklistItems.length)
@@ -73,21 +73,25 @@ export default function GenericTopicLesson({ topic, topicFlashcards, onMarkFlash
         <p className={`text-xs font-semibold ${accentClasses.label} uppercase tracking-widest`}>{unitLabel}</p>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-50 mt-2 text-balance">{topic.title}</h1>
         {topic.pptRange ? <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">{topic.pptRange}</p> : null}
+        {topic.sourcePage ? <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Οδηγός Μελέτης · σελ. {topic.sourcePage}</p> : null}
       </div>
 
       {topic.intro ? <SectionCard title="Εισαγωγή"><p className="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">{topic.intro}</p></SectionCard> : null}
-      <SectionCard title={slideSectionTitle}><p className="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-line leading-relaxed font-medium">{slideSectionBody ?? 'Οι διαφάνειες της ενότητας εμφανίζονται πάνω από αυτή τη σελίδα, δίπλα στο κείμενο και τις ασκήσεις.'}</p></SectionCard>
+      {slideSectionBody ? <SectionCard title={slideSectionTitle}><p className="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-line leading-relaxed font-medium">{slideSectionBody}</p></SectionCard> : null}
       {topic.sections?.map((section, index) => (
         <SectionCard key={section.id ?? section.title ?? index} title={section.title}>
           <p className="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-line leading-relaxed">{section.body}</p>
         </SectionCard>
       ))}
+      {topic.focusAreas?.length ? <SectionCard title="Πεδίο μελέτης"><ul className="list-disc pl-5 space-y-2 text-sm text-slate-800 dark:text-slate-100">{topic.focusAreas.map((item, index) => <li key={index}>{item}</li>)}</ul></SectionCard> : null}
+      {topic.keywords?.length ? <SectionCard title="Λέξεις-κλειδιά"><div className="flex flex-wrap gap-2">{topic.keywords.map((word, index) => <span key={index} className="rounded-full border border-slate-200 dark:border-slate-600 px-2.5 py-1 text-xs text-slate-700 dark:text-slate-200">{word}</span>)}</div></SectionCard> : null}
+      {topic.sourceNote ? <div role="note" className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/60 dark:bg-amber-950/20 p-3 text-sm text-amber-950 dark:text-amber-100">{topic.sourceNote}</div> : null}
       {topic.traps?.length ? <SectionCard title="Παγίδες εξέτασης"><ul className="space-y-3">{topic.traps.map((trap, index) => <li key={trap.id ?? index} className="text-sm rounded-xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/60 dark:bg-amber-950/20 p-4"><p className="font-medium text-rose-800 dark:text-rose-300">ΛΑΘΟΣ: {trap.wrong}</p><p className="mt-2 text-emerald-900 dark:text-emerald-200">ΣΩΣΤΟ: {trap.correct}</p></li>)}</ul></SectionCard> : null}
       {topic.memoryHackLines?.length ? <MemoryHack title="Μνημονικό trick" lines={topic.memoryHackLines} /> : null}
 
-      <SectionCard title="Κάρτες ενότητας">
+      {topic.flashcards?.length ? <SectionCard title="Κάρτες ενότητας">
         {currentCard ? <Flashcard card={currentCard} categoryLabel={categoryLabel(topic.categoryId)} hasNext={flashcardIndex < orderedCards.length - 1} onNext={nextFlashcard} onRestart={() => setFlashcardIndex(0)} onMarkSeen={onMarkFlashSeen} /> : <p className="text-sm text-slate-600 dark:text-slate-300">Δεν βρέθηκαν κάρτες για αυτή την ενότητα.</p>}
-      </SectionCard>
+      </SectionCard> : null}
 
       {lessonQuizItems.length ? <SectionCard title="Μίνι κουίζ ενότητας"><div className="space-y-4">{lessonQuizItems.map((question) => <LessonQuizItem key={question.id} question={question} />)}</div></SectionCard> : null}
 
