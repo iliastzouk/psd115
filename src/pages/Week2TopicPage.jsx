@@ -28,6 +28,7 @@ export default function Week2TopicPage({ slug }) {
       accent="sky"
       checklistIdPrefix={`w2-${topic.slug}`}
       slideSectionTitle="Διάλεξη & διαφάνειες"
+      slideSectionBody="Οι διαφάνειες της ενότητας εμφανίζονται πάνω από αυτή τη σελίδα, δίπλα στο κείμενο και τις ασκήσεις."
     />
   )
 }
