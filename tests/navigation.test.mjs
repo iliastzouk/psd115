@@ -128,8 +128,8 @@ describe('γείτονες και εργαλεία', () => {
 
 describe('psd200 (13-week manifest και Week 1 lesson)', () => {
   test('ταυτότητα, units και topics προέρχονται από το manifest', () => {
-    assert.deepEqual(courseIdentity('psd200'), { courseId: 'psd200', code: 'PSD200', title: 'Αναπτυξιακή Ψυχολογία Ι', hasContent: true })
-    assert.deepEqual(courseUnits('psd200').map((u) => u.unitId), psd200Course.units.map((u) => u.id))
+    assert.deepEqual(courseIdentity('psd110'), { courseId: 'psd200', code: 'PSD200', title: 'Αναπτυξιακή Ψυχολογία Ι', hasContent: true })
+    assert.deepEqual(courseUnits('psd110').map((u) => u.unitId), psd200Course.units.map((u) => u.id))
     assert.deepEqual(unitTopics('psd200', 'w01').map((t) => t.topicId), psd200Topics.filter((t) => t.unit === 'w01').map((t) => t.id))
     assert.equal(unitTopics('psd200', 'w01')[0].path, '/psd200/topics/developmental-psychology-intro')
     assert.equal(unitTools('psd200', 'w01').length, LEGACY_TOOLS.length)
@@ -137,10 +137,10 @@ describe('psd200 (13-week manifest και Week 1 lesson)', () => {
     assert.deepEqual(unitNeighbors('psd200', 'w13').next, null)
   })
   test('η 1η εβδομάδα επιλύεται· άγνωστες ενότητες και μη διαθέσιμα έγγραφα όχι', () => {
-    assert.equal(resolveLocation('/psd200').kind, 'course')
+    assert.equal(resolveLocation('/psd110').kind, 'course')
     assert.equal(resolveLocation('/psd200/units/w01').kind, 'unit')
     assert.equal(resolveLocation('/psd200/topics/developmental-psychology-intro').kind, 'topic')
-    for (const p of ['/psd200/units/k1', '/psd200/topics/pavlov', '/psd200/docs/k1-slides']) {
+    for (const p of ['/psd110/units/k1', '/psd110/topics/pavlov', '/psd110/docs/k1-slides']) {
       assert.equal(resolveLocation(p).kind, 'notFound', p)
     }
   })
@@ -148,7 +148,7 @@ describe('psd200 (13-week manifest και Week 1 lesson)', () => {
 
 describe('ενεργό μάθημα (header)', () => {
   test('από την ταυτότητα της διαδρομής', () => {
-    assert.equal(activeCourseId(resolveLocation('/psd200')), 'psd200')
+    assert.equal(activeCourseId(resolveLocation('/psd110')), 'psd200')
     assert.equal(activeCourseId(resolveLocation('/psd200/units/w01')), 'psd200')
     assert.equal(activeCourseId(resolveLocation('/psd115/topics/pavlov')), 'psd115')
     assert.equal(activeCourseId(resolveLocation('/study/quiz', '?scope=unit:psd115/k2')), 'psd115')
