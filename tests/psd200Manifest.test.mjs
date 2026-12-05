@@ -77,7 +77,7 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     const catalog = deriveCatalog([psd200]).psd200
     const slides = deriveTopicSlides([psd200]).psd200
     assert.equal(catalog.course.units.find((unit) => unit.id === 'w01').deck, 'psd200Week1')
-    assert.deepEqual(slides['developmental-science'], [10, 11])
+    assert.deepEqual(slides['developmental-psychology-intro'], [10, 11])
     assert.deepEqual(slides['development-periods-domains'], [12, 13, 14, 15])
     assert.deepEqual(slides['victor-aveyron'], [5, 6, 7])
     assert.deepEqual(slides['history-childhood-study'], [17, 18, 19, 20, 21, 22, 23, 24])
