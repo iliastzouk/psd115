@@ -14,7 +14,7 @@ import { WEEK1_LESSON_NAV } from '../content/courses/psd115/units/k1/index.js'
 import { WEEK2_LESSON_NAV } from '../content/courses/psd115/units/k2/index.js'
 import { WEEK3_LESSON_NAV } from '../content/courses/psd115/units/k3/index.js'
 import { WEEK4_LESSON_NAV } from '../content/courses/psd115/units/k4/index.js'
-import { LEGACY_ROUTES, toCanonical } from '../src/core/routing/legacy.js'
+import { LEGACY_ROUTES, LEGACY_TOOLS, toCanonical } from '../src/core/routing/legacy.js'
 import {
   activeCourseId,
   courseHomePath,
