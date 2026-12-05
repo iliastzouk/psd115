@@ -57,8 +57,8 @@ describe('adapter από το STUDY_CONTENT', () => {
     assert.deepEqual([a.hasGroup('g-with'), a.hasGroup('g-empty'), a.hasGroup('g-stray')], [true, true, false])
     assert.equal(a.groupOf('q2'), 'g-stray')
   })
-  test('ένας adapter ανά μάθημα του STUDY_CONTENT (μόνο psd115 σήμερα)', () => {
-    assert.deepEqual(Object.keys(studyContentAdapters()), ['psd115'])
+  test('ένας adapter ανά manifest με study content', () => {
+    assert.deepEqual(Object.keys(studyContentAdapters()), ['psd115', 'psd200'])
   })
 })
 
