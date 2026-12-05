@@ -62,6 +62,17 @@ export default function PptSlideDeck({ slideNumbers, routeKey, deckId = 'week1' 
 
   if (!nums.length || at == null) return null
 
+  if (cfg.assetsAvailable === false) {
+    return (
+      <section aria-label={cfg.ariaLabel} className="rounded-xl border border-dashed border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/20 px-4 py-3">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{cfg.headerTitle}</h2>
+        <p className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+          Η αντιστοίχιση των {cfg.totalSlides} διαφανειών έχει καταχωριστεί. Τα αρχεία PDF και εικόνων δεν έχουν δημοσιευθεί ακόμη, εν αναμονή επιβεβαίωσης δικαιωμάτων διάθεσης.
+        </p>
+      </section>
+    )
+  }
+
   const pdfPage = cfg.deckToPdfPage(at)
   const alt = `Διαφάνεια ${at} από ${cfg.totalSlides} (${cfg.codeLabel})`
 
