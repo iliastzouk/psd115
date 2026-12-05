@@ -90,10 +90,10 @@ describe('Φάση 5 I1 — καταστάσεις μαθήματος', () => {
   })
 
   test('PSD200 με περιεχόμενο αλλά χωρίς service → no-progress και οι κάρτες του ίδιου μαθήματος', () => {
-    const c = session.studyCourse('psd110', 'psd115')
+    const c = session.studyCourse('psd200', 'psd115')
     assert.equal(c.status, 'no-progress')
     assert.equal(c.canRecord, false)
-    assert.equal(c.courseId, 'psd110')
+    assert.equal(c.courseId, 'psd200')
     assert.deepEqual([c.content.flashcards.length, c.content.quizQuestions.length, c.content.categories.length], [42, 24, 6])
     assert.equal(c.content.flashcards[0].id, 'w01-fc-01')
     assert.notEqual(c.content.getCategoryLabel('w01-overview'), 'Εβδ.1 — Βασικές έννοιες')
@@ -119,7 +119,7 @@ describe('Φάση 5 I1 — καταστάσεις μαθήματος', () => {
 
   test('ειδοποίηση: μόνο στο no-progress, ότι η πρόοδος ΔΕΝ αποθηκεύεται', () => {
     assert.equal(session.studyCourseNotice(session.studyCourse('psd115', 'psd115')), null)
-    assert.match(session.studyCourseNotice(session.studyCourse('psd110', 'psd115')), /δεν αποθηκεύεται/)
+    assert.match(session.studyCourseNotice(session.studyCourse('psd200', 'psd115')), /δεν αποθηκεύεται/)
     const msg = session.studyCourseNotice(session.studyCourse('demo', 'psd115', DEMO))
     assert.match(msg, /δεν αποθηκεύεται/)
     assert.doesNotMatch(msg, /αποθηκεύτηκε/)
@@ -166,20 +166,20 @@ describe('Φάση 5 I1 — ενέργειες της συνεδρίας', () =>
     assert.deepEqual([p.quizAnswered, p.wrongBook], [2, []])
   })
 
-  test('ready (psd110): πρόοδος 1ης εβδομάδας αποθηκεύεται χωριστά από το PSD115', () => {
+  test('ready (psd200): πρόοδος 1ης εβδομάδας αποθηκεύεται χωριστά από το PSD115', () => {
     const s = storage()
     const log = []
     const svc = serviceOn(s)
     const before = svc.getSnapshot()
-    const actions = session.createStudyActions({ course: session.studyCourse('psd110', svc.supports), service: spied(svc, log) })
+    const actions = session.createStudyActions({ course: session.studyCourse('psd200', svc.supports), service: spied(svc, log) })
     assert.equal(actions.markCardSeen('w01-fc-01'), true)
     assert.equal(actions.answer({ questionId: 'w01-q-01', ok: true }), true)
-    assert.deepEqual(log.map((x) => x.slice(0, 2)), [['markCardSeen', 'psd110'], ['answerQuestion', 'psd110']])
+    assert.deepEqual(log.map((x) => x.slice(0, 2)), [['markCardSeen', 'psd200'], ['answerQuestion', 'psd200']])
     const after = svc.getSnapshot()
-    assert.ok(after.courses.psd110.flashcardSeenIds.includes('psd110/w01-fc-01'))
-    assert.deepEqual([after.courses.psd110.quizAnswered, after.courses.psd110.quizCorrect], [1, 1])
+    assert.ok(after.courses.psd200.flashcardSeenIds.includes('psd200/w01-fc-01'))
+    assert.deepEqual([after.courses.psd200.quizAnswered, after.courses.psd200.quizCorrect], [1, 1])
     assert.deepEqual(after.courses.psd115, before.courses.psd115, 'το PSD115 μένει αμετάβλητο')
-    assert.ok(s.dump()[EVENTS_KEY].includes('psd110/w01-fc-01'))
+    assert.ok(s.dump()[EVENTS_KEY].includes('psd200/w01-fc-01'))
   })
 
   test('no-progress (ids που υπάρχουν στο PSD115): καμία εγγραφή, καμία αλλαγή στο PSD115', () => {
@@ -261,7 +261,7 @@ describe('Φάση 5 I2 / I5 — περιεχόμενο από το STUDY_CONTEN
     const demo = display.progressPageView({ kind: 'progress', scope: { kind: 'course', courseId: 'demo' }, courseId: 'demo' }, demoCourse)
     assert.equal(demo.kind, 'unsupported')
     // Ασυμφωνία διαδρομής / μαθήματος συνεδρίας → επίσης unsupported (ποτέ πρόοδος άλλου μαθήματος).
-    const mismatch = display.progressPageView({ kind: 'progress', scope: { kind: 'course', courseId: 'psd115' }, courseId: 'psd115' }, session.studyCourse('psd110', 'psd115'))
+    const mismatch = display.progressPageView({ kind: 'progress', scope: { kind: 'course', courseId: 'psd115' }, courseId: 'psd115' }, session.studyCourse('psd200', 'psd115'))
     assert.equal(mismatch.kind, 'unsupported')
   })
 })
