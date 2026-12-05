@@ -274,7 +274,7 @@ const BOOT_CASES = [
   [SAMPLE, '/progress?scope=psd115', { text: [/ακρίβεια 0% \(0\/1\)/, /μελετήθηκαν 21\/198/] }],
   // Η ετικέτα του λάθους από το STUDY_CONTENT (κεφαλαία μέσω CSS → χωρίς διάκριση πεζών).
   [SAMPLE, '/study/review?scope=unit:psd115/k2', { text: [WRONG_RE, /Εβδ\.2 — Μεταβλητ/iu] }],
-  [SAMPLE, '/study/review?scope=psd200', { text: [/Δεν υπάρχει ακόμα περιεχόμενο μελέτης/], notText: [WRONG_RE, /Καθαρισμός λίστας/] }],
+  // Course-scope review is a chooser because PSD200 now has study content and thirteen units.\n  [SAMPLE, '/study/review?scope=psd200', { text: [/Διάλεξε εβδομάδα/, /13η Εβδομάδα — Ειδικά Θέματα/], notText: [WRONG_RE, /Καθαρισμός λίστας/] }],
   [SAMPLE, '/psd115/topics/research-methods-overview', { checks: (n) => pad([true, true, false], n) }],
   // Καθαρή αρχή: κανένα κλειδί προόδου → 0, και καμία εγγραφή (κανένα namespace δεν δημιουργείται).
   [EMPTY, '/psd115/topics/pavlov', { text: [/Κάρτες 0\/94/] }],
