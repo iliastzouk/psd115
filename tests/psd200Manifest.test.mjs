@@ -1,5 +1,5 @@
 /**
- * PSD200 structural manifest: sourced 13-week curriculum, deliberately not active until lesson material is ready.
+ * PSD200 structural manifest and sourced Week 1 study content.
  */
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
@@ -9,7 +9,7 @@ import { checkCourseContent } from '../src/core/content/courseContract.js'
 import { deriveCatalog, deriveStudyContent } from '../src/core/content/registry.js'
 import { studyGuideOutline } from '../content/courses/psd200/studyGuideOutline.js'
 
-describe('PSD200 · δομικό manifest (χωρίς ενεργοποίηση)', () => {
+describe('PSD200 · δομικό manifest και περιεχόμενο 1ης εβδομάδας', () => {
   test('περνά το γενικό συμβόλαιο περιεχομένου', () => {
     assert.deepEqual(checkCourseContent(psd200), [])
   })
@@ -50,6 +50,24 @@ describe('PSD200 · δομικό manifest (χωρίς ενεργοποίηση)'
     assert.deepEqual(psd200.topics.map((topic) => topic.lesson.sourcePage), studyGuideOutline.map((entry) => entry.sourcePage))
   })
 
+  test('η 1η εβδομάδα έχει πλήρες μάθημα και υλικό μελέτης με συνεπείς αναφορές IDs', () => {
+    const topic = psd200.topics.find((item) => item.unit === 'w01')
+    assert.equal(topic.lesson.sections.length, 9)
+    assert.equal(topic.lesson.flashcards.length, 42)
+    assert.equal(topic.lesson.lessonQuizIds.length, 24)
+    assert.equal(topic.lesson.examQuestions.length, 9)
+    assert.ok(topic.lesson.sections.every((section) => section.title && section.body))
+    assert.ok(topic.lesson.flashcards.every((id) => psd200.study.flashcards.some((card) => card.id === id)))
+    assert.ok(topic.lesson.lessonQuizIds.every((id) => psd200.study.quizQuestions.some((question) => question.id === id)))
+  })
+
+  test('οι υπόλοιπες εβδομάδες διατηρούν outline χωρίς να προσποιούνται ότι έχουν έτοιμο υλικό', () => {
+    for (const id of psd200.units.map((unit) => unit.id).filter((id) => id !== 'w01')) {
+      assert.deepEqual(psd200.study.unitCategories[id], [])
+      assert.deepEqual(psd200.study.examQuestions[id](), [])
+    }
+  })
+
   test('ο lesson validator απορρίπτει λανθασμένη σελίδα πηγής ή άγνωστα ids quiz', () => {
     const badPage = {
       ...psd200,
@@ -68,14 +86,7 @@ describe('PSD200 · δομικό manifest (χωρίς ενεργοποίηση)'
     assert.match(checkCourseContent(badQuizRef).join('\\n'), /άγνωστη ερώτηση κουίζ «missing-question»/)
   })
 
-  test('δεν υπάρχουν fabricated cards / quiz / exam answers', () => {
-    assert.deepEqual(psd200.study.categories, [])
-    assert.deepEqual(psd200.study.flashcards, [])
-    assert.deepEqual(psd200.study.quizQuestions, [])
-    for (const getQuestions of Object.values(psd200.study.examQuestions)) assert.deepEqual(getQuestions(), [])
-  })
-
-  test('η δομή μπορεί να παραχθεί από registry, αλλά το PSD200 δεν είναι ακόμη στο runtime COURSES', () => {
+  test('η δομή μπορεί να παραχθεί από registry, αλλά το PSD200 δεν είναι ακόμη στο production runtime registry', () => {
     const catalog = deriveCatalog([psd200]).psd200
     const study = deriveStudyContent([psd200]).psd200
     assert.equal(catalog.course.units.length, 13)
