@@ -107,7 +107,7 @@ for (const t of topics) {
 for (const d of sources) routes.push({ group: 'canonical', path: P.documentPath('psd115', d.id), link: `/${d.path}` })
 routes.push({ group: 'canonical', path: P.termPath('2026F'), testid: 'term-page', link: '/psd200', appHeader: true })
 routes.push({ group: 'canonical', path: P.termPath('2026S'), testid: 'term-page', appHeader: true })
-routes.push({ group: 'canonical', path: '/psd200', text: 'Το περιεχόμενο μελέτης δεν έχει προστεθεί ακόμα', link: '/terms/2026F', header: 'psd200' })
+routes.push({ group: 'canonical', path: '/psd200', title: 'Exam Prep System', link: '/terms/2026F', header: 'psd200' })
 routes.push({ group: 'negative', path: '/psd200/units/k1', notFound: true, header: 'psd200' })
 routes.push({ group: 'negative', path: '/psd200/topics/pavlov', notFound: true, header: 'psd200' })
 routes.push({ group: 'canonical', path: P.studyPath('today', 'term:2026F'), testid: 'study-today' })
