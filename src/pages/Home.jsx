@@ -3,6 +3,7 @@ import { courseIdentity, courseUnits } from '../core/routing/navigation.js'
 import { unitPresentation } from './routing/coursePresentation.js'
 import { getContentCourse } from '../core/routing/catalog.js'
 import { APP_NAME } from '../layouts/courseNav.js'
+import { termPath } from '../core/routing/paths.js'
 
 /** Αρχική μαθήματος με περιεχόμενο (`/:courseId`): οι units προέρχονται από την ακαδημαϊκή δομή (course.js). */
 export default function Home({ courseId }) {
@@ -22,6 +23,14 @@ export default function Home({ courseId }) {
           {APP_NAME} · όχι επίσημο υλικό ιδρύματος, προσωπική μελέτη.
         </p>
       </div>
+
+      {courseId === 'psd200' ? (
+        <div className="flex justify-center">
+          <Link to={termPath('2026F')} className="inline-flex items-center rounded-full border border-teal-200 dark:border-teal-800 px-4 py-2 text-sm font-medium text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/30">
+            Fall 2026 · Ημερολόγιο εξαμήνου
+          </Link>
+        </div>
+      ) : null}
 
       <section>
         <h2 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-3">{unitTerm}</h2>
