@@ -52,7 +52,7 @@ export default function GenericTopicLesson({ topic, topicFlashcards = [], onMark
   }, [quizQuestions, topic.lessonQuizIds])
 
   const orderedCards = useMemo(() => {
-    const order = (topic.flashcards ?? []).map((card) => card.id)
+    const order = (topic.flashcards ?? []).map((card) => typeof card === 'string' ? card : card.id)
     const byId = Object.fromEntries(topicFlashcards.map((card) => [card.id, card]))
     return order.map((id) => byId[id]).filter(Boolean)
   }, [topic.flashcards, topicFlashcards])
