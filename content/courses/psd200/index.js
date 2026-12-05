@@ -19,7 +19,7 @@ const ids = (prefix, from, to) => Array.from(
 
 const week1TopicConfig = {
   'developmental-psychology-intro': {
-    section: 0, slides: [10, 11], flashcards: ids('w01-fc-', 1, 4), quiz: ['w01-q-01'],
+    section: 0, slides: [1, 2, 3, 4, 8, 9, 10, 11], flashcards: ids('w01-fc-', 1, 4), quiz: ['w01-q-01'],
     exam: ['w01-exam-01'], checklist: [0],
   },
   'development-periods-domains': {
@@ -27,19 +27,19 @@ const week1TopicConfig = {
     exam: ['w01-exam-02'], checklist: [1, 2],
   },
   'victor-aveyron': {
-    section: 2, slides: [5, 6, 7], flashcards: ids('w01-fc-', 16, 17), quiz: ['w01-q-08'],
+    section: 2, slides: [5, 6, 7, 40], flashcards: ids('w01-fc-', 16, 17), quiz: ['w01-q-08'],
     exam: ['w01-exam-03', 'w01-exam-09'], checklist: [3],
   },
   'history-childhood-study': {
-    section: 3, slides: [17, 18, 19, 20, 21, 22, 23, 24], flashcards: ids('w01-fc-', 9, 15), quiz: ids('w01-q-', 5, 7),
+    section: 3, slides: [16, 17, 18, 19, 20, 21, 22, 23, 24], flashcards: ids('w01-fc-', 9, 15), quiz: ids('w01-q-', 5, 7),
   },
   'four-developmental-issues': {
-    section: 4, slides: [26, 27, 28, 29, 30], flashcards: ids('w01-fc-', 18, 25), quiz: ids('w01-q-', 9, 12),
+    section: 4, slides: [25, 26, 27, 28, 29, 30], flashcards: ids('w01-fc-', 18, 25), quiz: ids('w01-q-', 9, 12),
     exam: ['w01-exam-04'], checklist: [4], memoryHackLines: week1Lesson.memoryHackLines,
     traps: ['w01-trap-development', 'w01-trap-domains', 'w01-trap-periods'],
   },
   'research-aims-quality': {
-    section: 5, slides: [32, 33], flashcards: ids('w01-fc-', 30, 34), quiz: ['w01-q-14', 'w01-q-15'],
+    section: 5, slides: [31, 32, 33], flashcards: ids('w01-fc-', 30, 34), quiz: ['w01-q-14', 'w01-q-15'],
     traps: ['w01-trap-criteria'],
   },
   'research-methods-experiment': {
@@ -53,9 +53,21 @@ const week1TopicConfig = {
     checklist: [6], traps: ['w01-trap-correlation', 'w01-trap-designs'],
   },
   'developmental-research-ethics': {
-    section: 8, slides: [38], flashcards: ['w01-fc-42'], quiz: ['w01-q-24'],
+    section: 8, slides: [38, 39, 41], flashcards: ['w01-fc-42'], quiz: ['w01-q-24'],
     exam: ['w01-exam-08'],
   },
+}
+
+function formatSlideRange(slides) {
+  const ranges = []
+  for (const slide of slides) {
+    const previous = ranges[ranges.length - 1]
+    if (previous && slide === previous[1] + 1) previous[1] = slide
+    else ranges.push([slide, slide])
+  }
+  return ranges
+    .map(([start, end]) => start === end ? String(start) : `${start}–${end}`)
+    .join(', ')
 }
 
 const byId = (items) => new Map(items.map((item) => [item.id, item]))
@@ -75,7 +87,7 @@ export const topics = Object.freeze(topicIdentities.map((topic) => {
     const section = week1Lesson.sections[config.section]
     const lesson = {
       sections: [section],
-      pptRange: `Διαφάνειες ${config.slides[0]}–${config.slides[config.slides.length - 1]}`,
+      pptRange: `Διαφάνειες ${formatSlideRange(config.slides)}`,
       accent: ['sky', 'emerald', 'violet'][config.section % 3],
       flashcards: config.flashcards.filter((id) => cardsById.has(id)),
       lessonQuizIds: config.quiz.filter((id) => questionsById.has(id)),
