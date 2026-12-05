@@ -6,7 +6,7 @@ import GenericTopicLesson from './GenericTopicLesson.jsx'
 
 /**
  * Adapter for topics whose lesson data is held directly in the course manifest.
- * Existing course-specific UI remains free to provide its own adapter.
+ * Manifest lesson.flashcards contains canonical IDs; the renderer receives { id } references.
  */
 export default function GenericManifestTopicPage() {
   const identity = useRouteIdentity()
@@ -14,9 +14,13 @@ export default function GenericManifestTopicPage() {
   const topic = getTopic(identity.courseId, identity.topicId)
   const unit = getUnit(identity.courseId, identity.unitId)
   const lesson = topic?.lesson ?? {}
-  const topicForRenderer = useMemo(() => ({ ...topic, ...lesson }), [topic, lesson])
+  const topicForRenderer = useMemo(() => ({
+    ...topic,
+    ...lesson,
+    flashcards: (lesson.flashcards ?? []).map((id) => ({ id })),
+  }), [topic, lesson])
   const topicFlashcards = useMemo(() => {
-    const ids = new Set((lesson.flashcards ?? []).map((card) => typeof card === 'string' ? card : card.id))
+    const ids = new Set(lesson.flashcards ?? [])
     return (context.flashcards ?? []).filter((card) => ids.has(card.id))
   }, [context.flashcards, lesson.flashcards])
 
