@@ -133,7 +133,7 @@ describe('selectStudyMaterial(scope) και adapter', () => {
     const w01 = selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: 'w01' })
     assert.deepEqual([w01.categories.length, w01.flashcards.length, w01.quizQuestions.length, w01.examQuestions.length], [6, 42, 24, 9])
     for (const unit of psd200Course.units.filter((u) => u.id !== 'w01')) {
-      assert.equal(selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: unit.id }), EMPTY_MATERIAL, unit.id)
+      assert.ok(isEmpty(selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: unit.id })), unit.id)
     }
     assert.equal(selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: 'unknown' }), EMPTY_MATERIAL)
     assert.deepEqual(studyScope(resolveUrl('/study/quiz?scope=psd200')), { kind: 'course', courseId: 'psd200' })
