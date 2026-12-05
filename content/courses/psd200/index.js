@@ -15,7 +15,7 @@ const unitById = new Map(course.units.map((unit) => [unit.id, unit]))
 export const topics = Object.freeze(topicIdentities.map((topic) => {
   const outline = outlineByUnit.get(topic.unit)
   const unit = unitById.get(topic.unit)
-  if (!outline || !unit) throw new Error(\`PSD200: λείπει outline ή unit για «\${topic.unit}»\`)
+  if (!outline || !unit) throw new Error(`PSD200: λείπει outline ή unit για «${topic.unit}»`)
 
   const lesson = {
     intro: outline.summary,
