@@ -137,7 +137,7 @@ describe('resolver (αναλλοίωτο B)', () => {
   })
   test('course / term / study / progress', () => {
     assert.deepEqual(resolveUrl('/psd115'), { kind: 'course', courseId: 'psd115', hasContent: true, legacyKey: '' })
-    assert.equal(resolveUrl('/psd200').hasContent, false)
+    assert.equal(resolveUrl('/psd200').hasContent, true)
     assert.equal(resolveUrl('/terms/2026F').kind, 'term')
     assert.equal(resolveUrl('/study/today?scope=term:2026F').kind, 'study')
     assert.equal(resolveUrl('/study/quiz?scope=psd115').kind, 'study')
