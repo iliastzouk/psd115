@@ -131,7 +131,7 @@ describe('psd200 (13-week manifest και Week 1 lesson)', () => {
     assert.deepEqual(courseIdentity('psd200'), { courseId: 'psd200', code: 'PSD200', title: 'Αναπτυξιακή Ψυχολογία Ι', hasContent: true })
     assert.deepEqual(courseUnits('psd200').map((u) => u.unitId), psd200Course.units.map((u) => u.id))
     assert.deepEqual(unitTopics('psd200', 'w01').map((t) => t.topicId), psd200Topics.filter((t) => t.unit === 'w01').map((t) => t.id))
-    assert.equal(unitTopics('psd200', 'w01')[0].path, '/psd200/topics/developmental-psychology-intro')
+    assert.equal(unitTopics('psd200', 'w01')[0].path, '/psd200/topics/developmental-science')
     assert.equal(unitTools('psd200', 'w01').length, LEGACY_TOOLS.length)
     assert.equal(unitNeighbors('psd200', 'w01').next.unitId, 'w02')
     assert.deepEqual(unitNeighbors('psd200', 'w13').next, null)
@@ -139,7 +139,7 @@ describe('psd200 (13-week manifest και Week 1 lesson)', () => {
   test('η 1η εβδομάδα επιλύεται· άγνωστες ενότητες και μη διαθέσιμα έγγραφα όχι', () => {
     assert.equal(resolveLocation('/psd200').kind, 'course')
     assert.equal(resolveLocation('/psd200/units/w01').kind, 'unit')
-    assert.equal(resolveLocation('/psd200/topics/developmental-psychology-intro').kind, 'topic')
+    assert.equal(resolveLocation('/psd200/topics/developmental-science').kind, 'topic')
     for (const p of ['/psd200/units/k1', '/psd200/topics/pavlov', '/psd200/docs/k1-slides']) {
       assert.equal(resolveLocation(p).kind, 'notFound', p)
     }
