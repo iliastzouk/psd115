@@ -16,7 +16,7 @@ export default function GenericManifestTopicPage() {
   const lesson = topic?.lesson ?? {}
   const topicForRenderer = useMemo(() => ({ ...topic, ...lesson }), [topic, lesson])
   const topicFlashcards = useMemo(() => {
-    const ids = new Set((lesson.flashcards ?? []).map((card) => card.id))
+    const ids = new Set((lesson.flashcards ?? []).map((card) => typeof card === 'string' ? card : card.id))
     return (context.flashcards ?? []).filter((card) => ids.has(card.id))
   }, [context.flashcards, lesson.flashcards])
 
