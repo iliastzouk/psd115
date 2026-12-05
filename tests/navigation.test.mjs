@@ -148,7 +148,7 @@ describe('psd200 (13-week manifest και Week 1 lesson)', () => {
 
 describe('ενεργό μάθημα (header)', () => {
   test('από την ταυτότητα της διαδρομής', () => {
-    assert.equal(activeCourseId(resolveLocation('/psd110')), 'psd200')
+    assert.equal(activeCourseId(resolveLocation('/psd200')), 'psd200')
     assert.equal(activeCourseId(resolveLocation('/psd200/units/w01')), 'psd200')
     assert.equal(activeCourseId(resolveLocation('/psd115/topics/pavlov')), 'psd115')
     assert.equal(activeCourseId(resolveLocation('/study/quiz', '?scope=unit:psd115/k2')), 'psd115')
