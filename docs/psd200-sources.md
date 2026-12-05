@@ -31,4 +31,4 @@
 
 ## Κατάσταση ενεργοποίησης
 
-Το manifest `content/courses/psd200/index.js` περιλαμβάνει canonical δομή 13 εβδομάδων και 13 source-backed study-guide outlines. Δεν εισάγεται στο `content/courses/index.js`, άρα το PSD200 δεν ενεργοποιείται ακόμη στην εφαρμογή· το study dataset με κάρτες, κουίζ και ερωτήσεις ανάπτυξης παραμένει σκόπιμα κενό.
+Το manifest `content/courses/psd200/index.js` περιλαμβάνει canonical δομή 13 εβδομάδων και 13 source-backed study-guide outlines. Η 1η εβδομάδα έχει πλέον πλήρες lesson, κάρτες, κουίζ και ερωτήσεις ανάπτυξης βασισμένες στις διαφάνειες 1–41. Το PSD200 έχει προστεθεί στο `content/courses/index.js` για έλεγχο στο preview branch. Οι υπόλοιπες εβδομάδες παραμένουν outlines και δεν εμφανίζονται ως ολοκληρωμένο lesson content. Η ενεργοποίηση αυτή δεν έχει περάσει στην παραγωγική έκδοση, καθώς το branch παραμένει σε draft PR.
