@@ -1,0 +1,270 @@
+{
+  "courseId": "psd200",
+  "version": 1,
+  "ids": {
+    "w01-fc-01": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-02": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-03": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-04": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-05": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-06": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-07": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-08": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-09": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-10": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-11": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-12": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-13": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-14": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-15": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-16": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-17": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-18": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-19": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-20": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-21": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-22": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-23": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-24": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-25": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-26": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-27": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-28": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-29": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-30": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-31": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-32": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-33": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-34": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-35": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-36": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-37": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-38": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-39": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-40": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-41": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-fc-42": {
+      "type": "card",
+      "status": "active"
+    },
+    "w01-q-01": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-02": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-03": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-04": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-05": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-06": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-07": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-08": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-09": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-10": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-11": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-12": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-13": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-14": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-15": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-16": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-17": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-18": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-19": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-20": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-21": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-22": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-23": {
+      "type": "question",
+      "status": "active"
+    },
+    "w01-q-24": {
+      "type": "question",
+      "status": "active"
+    }
+  }
+}
