@@ -31,7 +31,7 @@ const week1TopicConfig = {
     exam: ['w01-exam-03', 'w01-exam-09'], checklist: [3],
   },
   'history-childhood-study': {
-    section: 3, slides: ids('', 17, 24), flashcards: ids('w01-fc-', 9, 15), quiz: ids('w01-q-', 5, 7),
+    section: 3, slides: [17, 18, 19, 20, 21, 22, 23, 24], flashcards: ids('w01-fc-', 9, 15), quiz: ids('w01-q-', 5, 7),
   },
   'four-developmental-issues': {
     section: 4, slides: [26, 27, 28, 29, 30], flashcards: ids('w01-fc-', 18, 25), quiz: ids('w01-q-', 9, 12),
