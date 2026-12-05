@@ -182,6 +182,7 @@ export default function PptSlideDeck(props) {
           <Psd200PrivateSlideDeck slideNumbers={props.slideNumbers} />
         </Suspense>
       </Psd200AccessGate>
+    )
   }
   return <PptSlideDeckContent {...props} />
 }
