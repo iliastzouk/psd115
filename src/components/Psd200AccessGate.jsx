@@ -7,56 +7,54 @@ export default function Psd200AccessGate({ children }) {
   const buttonRef = useRef(null)
   const [status, setStatus] = useState('loading')
   const [message, setMessage] = useState('')
-  const [credential, setCredential] = useState('')
+
+  const checkSession = useCallback(async () => {
+    try {
+      const response = await fetch('/api/psd200-auth', { credentials: 'same-origin', cache: 'no-store' })
+      const data = await response.json().catch(() => ({}))
+      if (response.ok && data.email === ALLOWED_EMAIL) {
+        setStatus('authorized')
+        setMessage('')
+      } else {
+        setStatus('login')
+      }
+    } catch {
+      setStatus('login')
+      setMessage('Δεν ήταν δυνατός ο έλεγχος σύνδεσης. Δοκίμασε ξανά.')
+    }
+  }, [])
 
   const verify = useCallback(async (idToken) => {
-    const response = await fetch('/api/psd200-auth', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ idToken }),
-    })
-    const data = await response.json().catch(() => ({}))
-    if (!response.ok || data.email !== ALLOWED_EMAIL) {
-      setCredential('')
+    try {
+      const response = await fetch('/api/psd200-auth', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || data.email !== ALLOWED_EMAIL) {
+        setStatus('denied')
+        setMessage(data.error || 'Δεν επιτρέπεται η πρόσβαση με αυτόν τον λογαριασμό.')
+        return
+      }
+      setStatus('authorized')
+      setMessage('')
+    } catch {
       setStatus('denied')
-      setMessage(data.error || 'Δεν επιτρέπεται η πρόσβαση με αυτόν τον λογαριασμό.')
-      return false
+      setMessage('Δεν ήταν δυνατή η επαλήθευση του λογαριασμού.')
     }
-    setCredential(idToken)
-    setStatus('authorized')
-    setMessage('')
-    return true
   }, [])
 
   useEffect(() => {
-    let cancelled = false
-    if (credential) {
-      fetch('/api/psd200-auth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken: credential }),
-      }).then(async (r) => {
-        const data = await r.json().catch(() => ({}))
-        if (cancelled) return
-        if (r.ok && data.email === ALLOWED_EMAIL) setStatus('authorized')
-        else {
-          setCredential('')
-          setStatus('login')
-          setMessage('Η σύνδεση έληξε. Συνδέσου ξανά με τον επιτρεπόμενο λογαριασμό.')
-        }
-      }).catch(() => {
-        if (!cancelled) { setStatus('login'); setMessage('Δεν ήταν δυνατός ο έλεγχος σύνδεσης.') }
-      })
-      return () => { cancelled = true }
-    }
-    setStatus('login')
-  }, [credential])
+    checkSession()
+  }, [checkSession])
 
   useEffect(() => {
     if (status !== 'login' && status !== 'denied') return
     const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
     if (!clientId) {
-      setMessage('Η σύνδεση Google δεν έχει ρυθμιστεί ακόμη για την παραγωγική εφαρμογή.')
+      setMessage('Η σύνδεση Google δεν έχει ρυθμιστεί ακόμη για την εφαρμογή.')
       return
     }
     let cancelled = false
@@ -84,6 +82,7 @@ export default function Psd200AccessGate({ children }) {
         script.defer = true
         script.dataset.googleIdentity = 'true'
         script.onload = render
+        script.onerror = () => setMessage('Δεν ήταν δυνατή η φόρτωση της σύνδεσης Google.')
         document.head.appendChild(script)
       }
     }
