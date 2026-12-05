@@ -21,9 +21,10 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     assert.deepEqual(psd200.units.map((unit) => unit.id), Array.from({ length: 13 }, (_, i) => `w${String(i + 1).padStart(2, '0')}`))
   })
 
-  test('κάθε εβδομάδα έχει ένα canonical topic και δεν χρησιμοποιεί legacy routes/slugs', () => {
-    assert.equal(psd200.topics.length, 13)
-    assert.deepEqual(psd200.topics.map((topic) => topic.unit), psd200.units.map((unit) => unit.id))
+  test('κάθε εβδομάδα έχει τουλάχιστον ένα canonical topic και η 1η εβδομάδα χωρίζεται σε εννέα θέματα', () => {
+    assert.equal(psd200.topics.length, 21)
+    assert.equal(psd200.topics.filter((topic) => topic.unit === 'w01').length, 9)
+    assert.deepEqual([...new Set(psd200.topics.map((topic) => topic.unit))], psd200.units.map((unit) => unit.id))
     assert.ok(psd200.units.every((unit) => !unit.legacy))
     assert.ok(psd200.topics.every((topic) => !('legacySlug' in topic)))
   })
@@ -47,19 +48,22 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
 
   test('κάθε topic έχει τίτλο και source-backed manifest lesson outline', () => {
     assert.ok(psd200.topics.every((topic) => typeof topic.title === 'string' && topic.title.length > 0))
-    assert.ok(psd200.topics.every((topic) => topic.lesson?.intro && topic.lesson?.focusAreas?.length && topic.lesson?.keywords?.length))
-    assert.deepEqual(psd200.topics.map((topic) => topic.lesson.sourcePage), studyGuideOutline.map((entry) => entry.sourcePage))
+    assert.ok(psd200.topics.filter((topic) => topic.unit !== 'w01').every((topic) => topic.lesson?.intro && topic.lesson?.focusAreas?.length && topic.lesson?.keywords?.length))
+    assert.deepEqual(psd200.topics.filter((topic) => topic.unit !== 'w01').map((topic) => topic.lesson.sourcePage), studyGuideOutline.slice(1).map((entry) => entry.sourcePage))
   })
 
-  test('η 1η εβδομάδα έχει πλήρες μάθημα και υλικό μελέτης με συνεπείς αναφορές IDs', () => {
-    const topic = psd200.topics.find((item) => item.unit === 'w01')
-    assert.equal(topic.lesson.sections.length, 9)
-    assert.equal(topic.lesson.flashcards.length, 42)
-    assert.equal(topic.lesson.lessonQuizIds.length, 24)
-    assert.equal(topic.lesson.examQuestions.length, 9)
-    assert.ok(topic.lesson.sections.every((section) => section.title && section.body))
-    assert.ok(topic.lesson.flashcards.every((id) => psd200.study.flashcards.some((card) => card.id === id)))
-    assert.ok(topic.lesson.lessonQuizIds.every((id) => psd200.study.quizQuestions.some((question) => question.id === id)))
+  test('η 1η εβδομάδα έχει εννέα αυτοτελή μαθήματα και όλο το υλικό μελέτης κατανέμεται χωρίς απώλειες', () => {
+    const week1 = psd200.topics.filter((item) => item.unit === 'w01')
+    assert.equal(week1.length, 9)
+    assert.ok(week1.every((topic) => topic.lesson.sections.length === 1))
+    assert.equal(week1.reduce((sum, topic) => sum + topic.lesson.flashcards.length, 0), 42)
+    assert.equal(week1.reduce((sum, topic) => sum + topic.lesson.lessonQuizIds.length, 0), 24)
+    assert.equal(week1.reduce((sum, topic) => sum + (topic.lesson.examQuestions?.length ?? 0), 0), 9)
+    assert.equal(new Set(week1.flatMap((topic) => topic.lesson.flashcards)).size, 42)
+    assert.equal(new Set(week1.flatMap((topic) => topic.lesson.lessonQuizIds)).size, 24)
+    assert.ok(week1.every((topic) => topic.lesson.sections[0].title && topic.lesson.sections[0].body))
+    assert.ok(week1.flatMap((topic) => topic.lesson.flashcards).every((id) => psd200.study.flashcards.some((card) => card.id === id)))
+    assert.ok(week1.flatMap((topic) => topic.lesson.lessonQuizIds).every((id) => psd200.study.quizQuestions.some((question) => question.id === id)))
   })
 
   test('οι υπόλοιπες εβδομάδες διατηρούν outline χωρίς να προσποιούνται ότι έχουν έτοιμο υλικό', () => {
@@ -69,12 +73,16 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     }
   })
 
-  test('η 1η εβδομάδα δηλώνει deck 41 διαφανειών και το runtime registry το εκθέτει', () => {
-    const topicId = 'developmental-psychology-intro'
+  test('η 1η εβδομάδα αντιστοιχίζει κάθε θεματική στις αντίστοιχες διαφάνειες του ίδιου deck', () => {
     const catalog = deriveCatalog([psd200]).psd200
     const slides = deriveTopicSlides([psd200]).psd200
     assert.equal(catalog.course.units.find((unit) => unit.id === 'w01').deck, 'psd200Week1')
-    assert.deepEqual(slides[topicId], Array.from({ length: 41 }, (_, index) => index + 1))
+    assert.deepEqual(slides['developmental-psychology-intro'], [10, 11])
+    assert.deepEqual(slides['development-periods-domains'], [12, 13, 14, 15])
+    assert.deepEqual(slides['victor-aveyron'], [5, 6, 7])
+    assert.deepEqual(slides['history-childhood-study'], [17, 18, 19, 20, 21, 22, 23, 24])
+    assert.deepEqual(slides['correlation-research-designs'], [36, 37])
+    assert.equal(Object.keys(slides).length, 9)
     assert.equal(PPT_DECK_REGISTRY.psd200Week1.totalSlides, 41)
     assert.equal(PPT_DECK_REGISTRY.psd200Week1.assetsAvailable, false)
   })

@@ -1,7 +1,7 @@
 /**
  * PSD200 manifest — 13 εβδομάδες.
- * Η 1η εβδομάδα έχει πλέον επιμελημένο περιεχόμενο από τις διαθέσιμες διαφάνειες·
- * οι υπόλοιπες εβδομάδες παραμένουν ως outline μέχρι να δοθεί και να ελεγχθεί το υλικό τους.
+ * Η 1η εβδομάδα διαθέτει εννέα αυτοτελείς θεματικές σελίδες με αντίστοιχες διαφάνειες.
+ * Οι υπόλοιπες εβδομάδες παραμένουν ως outline μέχρι να δοθεί και να ελεγχθεί το υλικό τους.
  */
 import { course } from './course.js'
 import { topics as topicIdentities } from './topics.js'
@@ -12,10 +12,80 @@ import { week1Lesson } from './units/w01.js'
 const outlineByUnit = new Map(studyGuideOutline.map((entry) => [entry.unit, entry]))
 const unitById = new Map(course.units.map((unit) => [unit.id, unit]))
 
+const ids = (prefix, from, to) => Array.from(
+  { length: to - from + 1 },
+  (_, index) => `${prefix}${String(from + index).padStart(2, '0')}`,
+)
+
+const week1TopicConfig = {
+  'developmental-psychology-intro': {
+    section: 0, slides: [10, 11], flashcards: ids('w01-fc-', 1, 4), quiz: ['w01-q-01'],
+    exam: ['w01-exam-01'], checklist: [0],
+  },
+  'development-periods-domains': {
+    section: 1, slides: [12, 13, 14, 15], flashcards: ids('w01-fc-', 5, 8), quiz: ids('w01-q-', 2, 4),
+    exam: ['w01-exam-02'], checklist: [1, 2],
+  },
+  'victor-aveyron': {
+    section: 2, slides: [5, 6, 7], flashcards: ids('w01-fc-', 16, 17), quiz: ['w01-q-08'],
+    exam: ['w01-exam-03', 'w01-exam-09'], checklist: [3],
+  },
+  'history-childhood-study': {
+    section: 3, slides: [17, 18, 19, 20, 21, 22, 23, 24], flashcards: ids('w01-fc-', 9, 15), quiz: ids('w01-q-', 5, 7),
+  },
+  'four-developmental-issues': {
+    section: 4, slides: [26, 27, 28, 29, 30], flashcards: ids('w01-fc-', 18, 25), quiz: ids('w01-q-', 9, 12),
+    exam: ['w01-exam-04'], checklist: [4], memoryHackLines: week1Lesson.memoryHackLines,
+    traps: ['w01-trap-development', 'w01-trap-domains', 'w01-trap-periods'],
+  },
+  'research-aims-quality': {
+    section: 5, slides: [32, 33], flashcards: ids('w01-fc-', 30, 34), quiz: ['w01-q-14', 'w01-q-15'],
+    traps: ['w01-trap-criteria'],
+  },
+  'research-methods-experiment': {
+    section: 6, slides: [34, 35], flashcards: [...ids('w01-fc-', 26, 29), ...ids('w01-fc-', 35, 37)],
+    quiz: ['w01-q-13', 'w01-q-16', 'w01-q-17', 'w01-q-18'], exam: ['w01-exam-05'],
+    checklist: [5],
+  },
+  'correlation-research-designs': {
+    section: 7, slides: [36, 37], flashcards: ids('w01-fc-', 38, 41),
+    quiz: ids('w01-q-', 19, 23), exam: ['w01-exam-06', 'w01-exam-07'],
+    checklist: [6], traps: ['w01-trap-correlation', 'w01-trap-designs'],
+  },
+  'developmental-research-ethics': {
+    section: 8, slides: [38], flashcards: ['w01-fc-42'], quiz: ['w01-q-24'],
+    exam: ['w01-exam-08'],
+  },
+}
+
+const byId = (items) => new Map(items.map((item) => [item.id, item]))
+const cardsById = byId(study.flashcards)
+const questionsById = byId(study.quizQuestions)
+const examById = byId(week1Lesson.examQuestions)
+const trapsById = byId(week1Lesson.traps)
+
 export const topics = Object.freeze(topicIdentities.map((topic) => {
   const outline = outlineByUnit.get(topic.unit)
   const unit = unitById.get(topic.unit)
   if (!outline || !unit) throw new Error(`PSD200: λείπει outline ή unit για «${topic.unit}»`)
+
+  if (topic.unit === 'w01') {
+    const config = week1TopicConfig[topic.id]
+    if (!config) throw new Error(`PSD200: λείπει η θεματική διαμόρφωση για «${topic.id}»`)
+    const section = week1Lesson.sections[config.section]
+    const lesson = {
+      sections: [section],
+      pptRange: `Διαφάνειες ${config.slides[0]}–${config.slides[config.slides.length - 1]}`,
+      accent: ['sky', 'emerald', 'violet'][config.section % 3],
+      flashcards: config.flashcards.filter((id) => cardsById.has(id)),
+      lessonQuizIds: config.quiz.filter((id) => questionsById.has(id)),
+      ...(config.exam ? { examQuestions: config.exam.map((id) => examById.get(id)).filter(Boolean) } : {}),
+      ...(config.checklist ? { progressChecklist: config.checklist.map((index) => week1Lesson.progressChecklist[index]) } : {}),
+      ...(config.memoryHackLines ? { memoryHackLines: config.memoryHackLines } : {}),
+      ...(config.traps ? { traps: config.traps.map((id) => trapsById.get(id)).filter(Boolean) } : {}),
+    }
+    return Object.freeze({ ...topic, lesson: Object.freeze(lesson) })
+  }
 
   const lesson = {
     intro: outline.summary,
@@ -23,10 +93,8 @@ export const topics = Object.freeze(topicIdentities.map((topic) => {
     keywords: outline.keywords,
     sourcePage: outline.sourcePage,
     accent: ['sky', 'emerald', 'violet'][(unit.order - 1) % 3],
-    ...(topic.unit === 'w01' ? week1Lesson : {}),
   }
   if (outline.sourceNote) lesson.sourceNote = outline.sourceNote
-
   return Object.freeze({ ...topic, title: unit.title, lesson: Object.freeze(lesson) })
 }))
 
@@ -39,10 +107,9 @@ export const psd200 = {
   docs: [],
   slides: {
     decks: { w01: 'psd200Week1' },
-    // Η 1η εβδομάδα αποτελεί ενιαία θεματική ενότητα· οι αριθμοί αντιστοιχούν στις 41 σελίδες του tagged PDF.
-    byTopic: {
-      'developmental-psychology-intro': Array.from({ length: 41 }, (_, index) => index + 1),
-    },
+    byTopic: Object.fromEntries(
+      Object.entries(week1TopicConfig).map(([topicId, config]) => [topicId, config.slides]),
+    ),
   },
   provenance: course.provenance,
 }

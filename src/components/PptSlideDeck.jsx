@@ -185,6 +185,10 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
   const current = slides[index] ?? slides[0] ?? 1
 
   useEffect(() => {
+    setIndex(0)
+  }, [slides.join(',')])
+
+  useEffect(() => {
     let cancelled = false
     fetch('/api/psd200-slide', { method: 'HEAD', credentials: 'same-origin', cache: 'no-store' })
       .then((response) => {
