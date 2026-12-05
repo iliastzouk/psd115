@@ -37,5 +37,12 @@ export const psd200 = {
   topics,
   study,
   docs: [],
+  slides: {
+    decks: { w01: 'psd200Week1' },
+    // Η 1η εβδομάδα αποτελεί ενιαία θεματική ενότητα· οι αριθμοί αντιστοιχούν στις 41 σελίδες του tagged PDF.
+    byTopic: {
+      'developmental-psychology-intro': Array.from({ length: 41 }, (_, index) => index + 1),
+    },
+  },
   provenance: course.provenance,
 }
