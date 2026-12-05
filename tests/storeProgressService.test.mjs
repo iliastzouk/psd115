@@ -20,7 +20,7 @@ describe('εκκίνηση: καμία εγγραφή', () => {
     const svc = service(s)
     const st = svc.getSnapshot()
     assert.equal(st.status, 'ready')
-    assert.deepEqual(Object.keys(st.courses).sort(), ['demo-a', 'demo-b', 'psd115'])
+    assert.deepEqual(Object.keys(st.courses).sort(), ['demo-a', 'demo-b', 'psd115', 'psd200'])
     for (const c of Object.values(st.courses)) assert.deepEqual([c.quizAnswered, c.flashcardSeenIds, c.wrongBook, c.checklists], [0, [], [], {}])
     assert.deepEqual(s.writes, [])
     assert.deepEqual(s.dump(), {})
