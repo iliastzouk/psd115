@@ -7,9 +7,7 @@ export default function Psd200AccessGate({ children }) {
   const buttonRef = useRef(null)
   const [status, setStatus] = useState('loading')
   const [message, setMessage] = useState('')
-  const [credential, setCredential] = useState(() => {
-    try { return sessionStorage.getItem('psd200_google_id_token') || '' } catch { return '' }
-  })
+  const [credential, setCredential] = useState('')
 
   const verify = useCallback(async (idToken) => {
     const response = await fetch('/api/psd200-auth', {
@@ -19,13 +17,11 @@ export default function Psd200AccessGate({ children }) {
     })
     const data = await response.json().catch(() => ({}))
     if (!response.ok || data.email !== ALLOWED_EMAIL) {
-      try { sessionStorage.removeItem('psd200_google_id_token') } catch {}
       setCredential('')
       setStatus('denied')
       setMessage(data.error || 'Δεν επιτρέπεται η πρόσβαση με αυτόν τον λογαριασμό.')
       return false
     }
-    try { sessionStorage.setItem('psd200_google_id_token', idToken) } catch {}
     setCredential(idToken)
     setStatus('authorized')
     setMessage('')
@@ -44,7 +40,6 @@ export default function Psd200AccessGate({ children }) {
         if (cancelled) return
         if (r.ok && data.email === ALLOWED_EMAIL) setStatus('authorized')
         else {
-          try { sessionStorage.removeItem('psd200_google_id_token') } catch {}
           setCredential('')
           setStatus('login')
           setMessage('Η σύνδεση έληξε. Συνδέσου ξανά με τον επιτρεπόμενο λογαριασμό.')
