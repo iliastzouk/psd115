@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { PPT_DECK_REGISTRY } from '../../content/courses/slideDeckRegistry.js'
+import Psd200AccessGate from './Psd200AccessGate.jsx'
 
 function withBaseUrl(relPath) {
   const base = import.meta.env.BASE_URL || '/'
@@ -7,7 +8,7 @@ function withBaseUrl(relPath) {
 }
 
 /** @param {'week1' | 'week2' | 'week3' | 'week4'} deckId */
-export default function PptSlideDeck({ slideNumbers, routeKey, deckId = 'week1' }) {
+function PptSlideDeckContent({ slideNumbers, routeKey, deckId = 'week1' }) {
   const cfg = PPT_DECK_REGISTRY[deckId] ?? PPT_DECK_REGISTRY.week1
 
   const pdfUrlForDeckSlide = useCallback(
@@ -167,4 +168,12 @@ export default function PptSlideDeck({ slideNumbers, routeKey, deckId = 'week1' 
       </p>
     </section>
   )
+}
+
+
+export default function PptSlideDeck(props) {
+  if (props.deckId === 'psd200Week1') {
+    return <Psd200AccessGate><PptSlideDeckContent {...props} /></Psd200AccessGate>
+  }
+  return <PptSlideDeckContent {...props} />
 }
