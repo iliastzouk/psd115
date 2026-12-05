@@ -16,7 +16,6 @@ import { COURSES } from '../content/courses/index.js'
 import { psd115 } from '../content/courses/psd115/index.js'
 import { psd200 } from '../content/courses/psd200/index.js'
 import { course as psd200Course } from '../content/courses/psd200/course.js'
-import { topics as psd200Topics } from '../content/courses/psd200/topics.js'
 import { study as psd200Study } from '../content/courses/psd200/study.js'
 import { course as psd115Course } from '../content/courses/psd115/course.js'
 import { topics as psd115Topics } from '../content/courses/psd115/topics.js'
@@ -40,7 +39,7 @@ const read = (f) => readText(path.join(root, f))
 /** Οι καταχωρίσεις πριν από τη Φάση 6d, αυτούσιες. */
 const EXPECTED_CATALOG = {
   psd115: { course: psd115Course, topics: psd115Topics, docs: psd115Sources },
-  psd200: { course: psd200Course, topics: psd200Topics, docs: [] },
+  psd200: { course: psd200Course, topics: psd200.topics, docs: [] },
 }
 const EXPECTED_STUDY = {
   psd115: {
