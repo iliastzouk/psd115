@@ -74,7 +74,7 @@ Guards:
 Μετρούν μόνο το `answer`+`quiz` (ερώτηση) και το `flip`+`flash` (κάρτα). Απόν namespace σημαίνει έγκυρη κενή
 κατάσταση, και κανένα namespace δεν δημιουργείται στην εκκίνηση.
 
-**Μητρώο IDs** (`content/courses/<c>/ids.ledger.json`, ελέγχεται στο `validate:content`):
+**Μητρώο IDs** (`content/courses/<c>/ids.ledger.json`, ελέγχεται στο `validate:psd115` για το PSD115):
 
 - κάθε νέο id καταχωρίζεται ρητά (`npm run content:ledger -- --add`);
 - αφαίρεση μόνο ως `retired`, και ένα `retired` id δεν επιστρέφει;

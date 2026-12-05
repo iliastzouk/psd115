@@ -30,6 +30,7 @@ const variant = (mutate) => {
   return m
 }
 const errorsOf = (mutate) => checkCourseContent(variant(mutate)).join('\n')
+const testDoc = (path, overrides = {}) => ({ id: 'd1', unit: 'ch1', kind: 'notes', path, provenance: { origin: 'legacy', reviewed: false }, ...overrides })
 
 describe('demo-chapters: έγκυρο, πλούσιο, συνθετικό', () => {
   test('περνά το συμβόλαιο χωρίς σφάλματα', () => assert.deepEqual(checkCourseContent(demoChapters), []))
@@ -158,9 +159,9 @@ describe('checkCourseContent · αρνητικές παραλλαγές του d
       const first = m.study.examQuestions.ch1()[0]
       m.study.examQuestions.ch2 = () => [first]
     }, /ερώτηση ανάπτυξης: διπλό id/],
-    ['έγγραφο σε ανύπαρκτη unit', (m) => (m.docs = [{ id: 'd1', unit: 'ch9', kind: 'slides', path: 'x/y.pdf' }]), /έγγραφο «d1»: άγνωστη unit «ch9»/],
-    ['έγγραφο με απόλυτο path', (m) => (m.docs = [{ id: 'd1', unit: 'ch1', kind: 'slides', path: '/x/y.pdf' }]), /έγγραφο «d1»: .*path/],
-    ['διπλό έγγραφο', (m) => (m.docs = [1, 2].map(() => ({ id: 'd1', unit: 'ch1', kind: 'slides', path: 'x/y.pdf' }))), /διπλό έγγραφο «d1»/],
+    ['έγγραφο σε ανύπαρκτη unit', (m) => (m.docs = [testDoc('x/y.pdf', { unit: 'ch9', kind: 'slides' })]), /έγγραφο «d1»: άγνωστη unit «ch9»/],
+    ['έγγραφο με απόλυτο path', (m) => (m.docs = [testDoc('/x/y.pdf', { kind: 'slides' })]), /έγγραφο «d1»: .*path/],
+    ['διπλό έγγραφο', (m) => (m.docs = [1, 2].map(() => testDoc('x/y.pdf', { kind: 'slides' }))), /διπλό έγγραφο «d1»/],
     ['slides για ανύπαρκτη unit', (m) => (m.slides = { decks: { ch9: 'deck' }, byTopic: {} }), /slides\.decks: άγνωστη unit «ch9»/],
     ['slides για ανύπαρκτο θέμα', (m) => (m.slides = { decks: {}, byTopic: { nope: [1] } }), /slides\.byTopic: άγνωστο θέμα «nope»/],
     ['slides με άκυρους αριθμούς', (m) => (m.slides = { decks: {}, byTopic: { overview: [0, 'x'] } }), /slides\.byTopic «overview»: αναμενόταν μη κενός πίνακας θετικών ακεραίων/],
@@ -182,7 +183,7 @@ describe('checkCourseContent · αρνητικές παραλλαγές του d
     const m = variant((x) => {
       x.units[1].legacy = { route: '/old/2' }
       x.topics.filter((t) => t.unit === 'ch2').forEach((t, i) => (t.legacySlug = `s${i}`))
-      x.docs = [{ id: 'ch1-notes', unit: 'ch1', kind: 'notes', path: 'demo/ch1.pdf' }]
+      x.docs = [{ id: 'ch1-notes', unit: 'ch1', kind: 'notes', path: 'demo/ch1.pdf', provenance: { origin: 'licensed', source: 'Demo source', license: 'CC-BY-4.0', attribution: 'Demo attribution' } }]
       x.slides = { decks: { ch1: 'demo-deck' }, byTopic: { overview: [1, 2] } }
     })
     assert.deepEqual(checkCourseContent(m), [])
@@ -232,9 +233,9 @@ describe('F1 · legacy διαδρομές χωρίς συγκρούσεις (δ�
 describe('F3 · paths σε στιλ Windows απορρίπτονται (το public/ και τα URLs θέλουν «/»)', () => {
   test('έγγραφο με «\\» στο path → σφάλμα· και το «..» με «\\» δεν περνά', () => {
     for (const bad of ['demo\\ch1.pdf', 'demo\\..\\..\\secret.pdf', 'C:\\x.pdf']) {
-      assert.match(errorsOf((m) => (m.docs = [{ id: 'd1', unit: 'ch1', kind: 'notes', path: bad }])), /έγγραφο «d1»: άκυρο path/, bad)
+      assert.match(errorsOf((m) => (m.docs = [testDoc(bad)])), /έγγραφο «d1»: άκυρο path/, bad)
     }
-    assert.deepEqual(checkCourseContent(variant((m) => (m.docs = [{ id: 'd1', unit: 'ch1', kind: 'notes', path: 'demo/ch1.pdf' }]))), [])
+    assert.deepEqual(checkCourseContent(variant((m) => (m.docs = [testDoc('demo/ch1.pdf')]))), [])
   })
   test('legacy.route με «\\» → σφάλμα', () => {
     for (const bad of ['/old\\1', '\\old\\1']) assert.match(errorsOf((m) => (m.units[0].legacy = { route: bad })), /unit «ch1»: άκυρο legacy\.route/, bad)
@@ -251,10 +252,10 @@ describe('code-review #2–#5 · legacy διαδρομές και paths', () => 
   })
   test('#3 path εγγράφου: όχι γράμμα δίσκου, scheme, κενά ή «.» / «..» τμήματα, query ή hash', () => {
     for (const bad of ['C:/x.pdf', 'd:/x.pdf', 'http://x/y.pdf', 'file:x.pdf', 'a//b.pdf', './a.pdf', 'a/./b.pdf', 'a/b.pdf?x=1', 'a/b.pdf#p', 'a/']) {
-      assert.match(errorsOf((m) => (m.docs = [{ id: 'd1', unit: 'ch1', kind: 'notes', path: bad }])), /έγγραφο «d1»: άκυρο path/, bad)
+      assert.match(errorsOf((m) => (m.docs = [testDoc(bad)])), /έγγραφο «d1»: άκυρο path/, bad)
     }
     for (const ok of ['week1/k1-psd115.pdf', 'demo/Σημειώσεις_1.pdf', 'x.pdf']) {
-      assert.deepEqual(checkCourseContent(variant((m) => (m.docs = [{ id: 'd1', unit: 'ch1', kind: 'notes', path: ok }]))), [], ok)
+      assert.deepEqual(checkCourseContent(variant((m) => (m.docs = [testDoc(ok)]))), [], ok)
     }
   })
   test('#5 μία σύγκρουση = ένα μήνυμα (ίδιο route σε δύο units, ίδιο slug δύο φορές)', () => {
@@ -325,8 +326,13 @@ describe('code-review #2–#5 · legacy διαδρομές και paths', () => 
         assert.doesNotThrow(() => buildLegacyRoutes(deriveCatalog(set)))
       }
     })
-    test('το validate:content ελέγχει όλα τα manifests μαζί', () => {
-      assert.match(read('scripts/validate-content.mjs'), /checkCoursesTogether\(COURSES\)/)
+    test('το validate:content ελέγχει όλα τα manifests μαζί χωρίς εξάρτηση από PSD115', () => {
+      const validator = read('scripts/validate-course-manifests.mjs')
+      const scripts = JSON.parse(read('package.json')).scripts
+      assert.match(validator, /checkCoursesTogether\(COURSES\)/)
+      assert.doesNotMatch(validator, /content\/courses\/psd115/)
+      assert.equal(scripts['validate:content'], 'node scripts/validate-course-manifests.mjs')
+      assert.equal(scripts['validate:psd115'], 'node scripts/validate-content.mjs')
     })
   })
 })
@@ -355,7 +361,7 @@ describe('legacy routes: μόνο στην κανονική μορφή του br
 })
 
 describe('paths εγγράφων: encoded «.» / «..» (Copilot review)', () => {
-  const docPath = (path) => checkCourseContent(variant((m) => (m.docs = [{ id: 'd1', unit: 'ch1', kind: 'notes', path }])))
+  const docPath = (path) => checkCourseContent(variant((m) => (m.docs = [testDoc(path)])))
   const encodedDots = ['a/%2e%2e/b.pdf', 'a/%2E%2E/b.pdf', 'a/%2e/b.pdf', 'a/%2E/b.pdf', 'a/.%2e/b.pdf', 'a/%2e./b.pdf', 'a/.%2E/b.pdf', '%2e%2e/x.pdf', 'a/%2e']
   test('encoded dot segments → σφάλμα (κάθε γραφή, πεζά / κεφαλαία)', () => {
     for (const bad of encodedDots) assert.match(docPath(bad).join('\n'), /έγγραφο «d1»: άκυρο path/, bad)
@@ -385,7 +391,8 @@ describe('το συμβόλαιο είναι γενικό', () => {
   test('το module δεν περιέχει κανένα μάθημα και δεν διαβάζει storage ή περιεχόμενο', () => {
     const code = read('src/core/content/courseContract.js')
     assert.doesNotMatch(code, /psd\d{3}|PSD\d{3}|demo-chapters/)
-    assert.doesNotMatch(code, /localStorage|sessionStorage|content\/courses|^import /m)
+    assert.doesNotMatch(code, /localStorage|sessionStorage|content\/courses/)
+    assert.deepEqual([...code.matchAll(/^import .+ from ['\"](.+)['\"]/gm)].map((match) => match[1]), ['./terms.js'])
   })
   test('η εφαρμογή δεν εισάγει το συμβόλαιο: ο έλεγχος γίνεται μόνο στο validate:content και στα tests', () => {
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]))

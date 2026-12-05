@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate:content && vite build",
-    "validate:content": "node scripts/validate-content.mjs",
+    "build": "npm run validate:content && npm run validate:psd115 && npm run smoke:generic && vite build",
+    "validate:content": "node scripts/validate-course-manifests.mjs",
+    "validate:psd115": "node scripts/validate-content.mjs",
+    "smoke:generic": "node scripts/smoke-generic-course.mjs",
     "validate:progress": "node scripts/validate-progress-export.mjs",
     "content:ledger": "node scripts/id-ledger.mjs",
     "smoke": "node scripts/smoke-routes.mjs",

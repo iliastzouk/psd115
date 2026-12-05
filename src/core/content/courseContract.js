@@ -24,7 +24,7 @@ const REQUIRED = ['id', 'units', 'topics', 'study', 'docs', 'provenance']
 const UNIT_KEYS = ['id', 'order', 'label', 'title', 'kind', 'legacy']
 const TOPIC_KEYS = ['id', 'unit', 'legacySlug']
 const STUDY_KEYS = ['categories', 'unitCategories', 'flashcards', 'quizQuestions', 'getCategoryLabel', 'examQuestions']
-const DOC_KEYS = ['id', 'unit', 'kind', 'path']
+const DOC_KEYS = ['id', 'unit', 'kind', 'path', 'provenance']
 const TERM_KEYS = ['unit', 'units', 'unitShort']
 const QUESTION_TYPES = new Set(['mcq', 'tf'])
 
@@ -34,10 +34,8 @@ const QUESTION_TYPES = new Set(['mcq', 'tf'])
  */
 export const RESERVED_LEGACY_SLUGS = Object.freeze(['flashcards', 'quiz', 'exam', 'review'])
 
-export const DEFAULT_TERMS = Object.freeze({ unit: 'Ενότητα', units: 'Ενότητες', unitShort: 'Ενότ.' })
-
-/** Ορολογία του μαθήματος, με τα κενά από την προεπιλογή. */
-export const courseTerms = (manifest) => Object.freeze({ ...DEFAULT_TERMS, ...(manifest?.terms ?? {}) })
+import { DEFAULT_TERMS, courseTerms } from './terms.js'
+export { DEFAULT_TERMS, courseTerms } from './terms.js'
 
 // Ίδιοι κανόνες με τα courseId / localId του ακαδημαϊκού καταλόγου (ids.js)· εδώ χωρίς import: το module μένει αυτόνομο.
 const COURSE_ID_RE = /^[a-z][a-z0-9-]*$/
@@ -183,6 +181,7 @@ export function checkCourseContent(m) {
     if (!unitIds.has(d.unit)) err(`${w}: άγνωστη unit «${d.unit}»`)
     texts(d, ['kind'], w)
     if (!isPublicPath(d.path)) err(`${w}: άκυρο path (σχετικό με το public/ με «/»: τμήματα μη κενά, όχι «.» / «..» ούτε encoded (%2e), χωρίς «\\», «:», «?», «#»)`)
+    checkProvenance(d.provenance, `${w} provenance`, err)
   }
 
   // --- Διαφάνειες (προαιρετικά) ---
@@ -209,19 +208,25 @@ export function checkCourseContent(m) {
     }
   }
 
-  // --- Provenance ---
-  const p = m.provenance
-  if (!isObj(p) || !['original', 'licensed', 'legacy'].includes(p.origin)) err('provenance: άκυρο origin (original | licensed | legacy)')
-  else if (p.origin === 'original') {
-    if (p.license !== 'own') err('provenance original: αναμενόταν license «own»')
-    if (!isText(p.author)) err('provenance original: λείπει το «author»')
-  } else if (p.origin === 'licensed') {
-    if (!isText(p.source)) err('provenance licensed: λείπει το «source»')
-    if (!isText(p.license) && !isText(p.permission)) err('provenance licensed: λείπει «license» ή «permission»')
-    if (!isText(p.attribution)) err('provenance licensed: λείπει το «attribution»')
-  } else if (typeof p.reviewed !== 'boolean') err('provenance legacy: αναμενόταν «reviewed» (true | false)')
+  // --- Provenance μαθήματος ---
+  checkProvenance(m.provenance, 'provenance', err)
 
   return errors
+}
+
+function checkProvenance(p, where, err) {
+  if (!isObj(p) || !['original', 'licensed', 'legacy'].includes(p.origin)) {
+    err(`${where}: άκυρο origin (original | licensed | legacy)`)
+  } else if (p.origin === 'original') {
+    if (p.license !== 'own') err(`${where} original: αναμενόταν license «own»`)
+    if (!isText(p.author)) err(`${where} original: λείπει το «author»`)
+  } else if (p.origin === 'licensed') {
+    if (!isText(p.source)) err(`${where} licensed: λείπει το «source»`)
+    if (!isText(p.license) && !isText(p.permission)) err(`${where} licensed: λείπει «license» ή «permission»`)
+    if (!isText(p.attribution)) err(`${where} licensed: λείπει το «attribution»`)
+  } else if (typeof p.reviewed !== 'boolean') {
+    err(`${where} legacy: αναμενόταν «reviewed» (true | false)`)
+  }
 }
 
 function checkStudy(s, unitIds, err, unknownKeys, texts) {
