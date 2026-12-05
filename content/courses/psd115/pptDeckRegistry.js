@@ -11,18 +11,6 @@ import { k4DeckSlideToPdfPageNum } from './units/k4/k4DeckSlideToPdfPage.js'
 
 /** @type {Record<PptDeckId, { bodies: Record<number, string>, totalSlides: number, deckToPdfPage: (n: number) => number, pdfPath: string, slidesDir: string, headerTitle: string, ariaLabel: string, codeLabel: string, buildImagesHint: string }>} */
 export const PPT_DECK_REGISTRY = {
-  psd200Week1: {
-    bodies: {},
-    totalSlides: 41,
-    deckToPdfPage: (n) => n,
-    pdfPath: 'psd200/week1/psd200-w01.pdf',
-    slidesDir: 'psd200/week1/slides',
-    headerTitle: 'Διαφάνειες εβδομάδας 1 · PSD200',
-    ariaLabel: 'Διαφάνειες διάλεξης PSD200 εβδομάδας 1',
-    codeLabel: 'PSD200 · Εβδομάδα 1',
-    buildImagesHint: 'npm run build:psd200-w01-images',
-    assetsAvailable: false,
-  },
   week1: {
     bodies: K1_PPT_SLIDE_BODIES,
     totalSlides: K1_PPT_TOTAL_SLIDES,
