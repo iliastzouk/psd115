@@ -14,6 +14,10 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { COURSES } from '../content/courses/index.js'
 import { psd115 } from '../content/courses/psd115/index.js'
+import { psd200 } from '../content/courses/psd200/index.js'
+import { course as psd200Course } from '../content/courses/psd200/course.js'
+import { topics as psd200Topics } from '../content/courses/psd200/topics.js'
+import { study as psd200Study } from '../content/courses/psd200/study.js'
 import { course as psd115Course } from '../content/courses/psd115/course.js'
 import { topics as psd115Topics } from '../content/courses/psd115/topics.js'
 import { sources as psd115Sources } from '../content/courses/psd115/sources.js'
@@ -34,7 +38,10 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (f) => readText(path.join(root, f))
 
 /** Οι καταχωρίσεις πριν από τη Φάση 6d, αυτούσιες. */
-const EXPECTED_CATALOG = { psd115: { course: psd115Course, topics: psd115Topics, docs: psd115Sources } }
+const EXPECTED_CATALOG = {
+  psd115: { course: psd115Course, topics: psd115Topics, docs: psd115Sources },
+  psd200: { course: psd200Course, topics: psd200Topics, docs: [] },
+}
 const EXPECTED_STUDY = {
   psd115: {
     flashcards: Q.flashcards,
@@ -48,15 +55,26 @@ const EXPECTED_STUDY = {
       k4: { categories: Q.WEEK4_CATEGORIES, examQuestions: getWeek4ExamQuestions },
     },
   },
+  psd200: {
+    flashcards: psd200Study.flashcards,
+    quizQuestions: psd200Study.quizQuestions,
+    categories: psd200Study.categories,
+    getCategoryLabel: psd200Study.getCategoryLabel,
+    units: Object.fromEntries(psd200Course.units.map((unit) => [unit.id, {
+      categories: psd200Study.unitCategories[unit.id],
+      examQuestions: psd200Study.examQuestions[unit.id],
+    }])),
+  },
 }
 
 const catalog = deriveCatalog(COURSES)
 const study = deriveStudyContent(COURSES)
 
 describe('content/courses/index.js: μόνο πραγματικά μαθήματα', () => {
-  test('σήμερα μόνο το PSD115· κάθε manifest περνά το συμβόλαιο', () => {
-    assert.deepEqual(COURSES.map((m) => m.id), ['psd115'])
+  test('τα ενεργά manifests περνούν το συμβόλαιο περιεχομένου', () => {
+    assert.deepEqual(COURSES.map((m) => m.id), ['psd115', 'psd200'])
     assert.equal(COURSES[0], psd115)
+    assert.equal(COURSES[1], psd200)
     for (const m of COURSES) assert.deepEqual(checkCourseContent(m), [], m.id)
   })
   test('κάθε μάθημα υπάρχει στον ακαδημαϊκό κατάλογο· κανένα δοκιμαστικό', () => {
@@ -117,7 +135,10 @@ describe('ισοδυναμία: STUDY_CONTENT', () => {
     }
   }
   test('frozen, όπως πριν', () => {
-    for (const s of [study, STUDY_CONTENT]) assert.ok(Object.isFrozen(s) && Object.isFrozen(s.psd115) && Object.isFrozen(s.psd115.units) && Object.isFrozen(s.psd115.units.k1))
+    for (const s of [study, STUDY_CONTENT]) {
+      assert.ok(Object.isFrozen(s) && Object.isFrozen(s.psd115) && Object.isFrozen(s.psd115.units) && Object.isFrozen(s.psd115.units.k1))
+      assert.ok(Object.isFrozen(s.psd200) && Object.isFrozen(s.psd200.units) && Object.isFrozen(s.psd200.units.w01))
+    }
     assert.ok(Object.isFrozen(catalog))
   })
 })
