@@ -3,7 +3,7 @@
  * Η 1η εβδομάδα χωρίζεται σε αυτοτελείς θεματικές σελίδες, όλες κάτω από την ίδια εβδομαδιαία unit.
  */
 export const topics = Object.freeze([
-  { id: 'developmental-science', unit: 'w01', title: 'Αντικείμενο και στόχοι της αναπτυξιακής επιστήμης' },
+  { id: 'developmental-psychology-intro', unit: 'w01', title: 'Αντικείμενο και στόχοι της αναπτυξιακής επιστήμης' },
   { id: 'development-periods-domains', unit: 'w01', title: 'Περίοδοι, τομείς και πλαίσια της ανάπτυξης' },
   { id: 'victor-aveyron', unit: 'w01', title: 'Η περίπτωση του Βικτόρ του Aveyron' },
   { id: 'history-childhood-study', unit: 'w01', title: 'Ιστορική εξέλιξη της μελέτης της παιδικής ηλικίας' },
