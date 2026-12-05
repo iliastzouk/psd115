@@ -27,7 +27,7 @@ const week1TopicConfig = {
     exam: ['w01-exam-02'], checklist: [1, 2],
   },
   'victor-aveyron': {
-    section: 2, slides: [5, 6, 7], flashcards: ids('w01-fc-', 16, 17), quiz: ['w01-q-08'],
+    section: 2, slides: [5, 6, 7, 40], flashcards: ids('w01-fc-', 16, 17), quiz: ['w01-q-08'],
     exam: ['w01-exam-03', 'w01-exam-09'], checklist: [3],
   },
   'history-childhood-study': {
@@ -53,7 +53,7 @@ const week1TopicConfig = {
     checklist: [6], traps: ['w01-trap-correlation', 'w01-trap-designs'],
   },
   'developmental-research-ethics': {
-    section: 8, slides: [38, 39, 40, 41], flashcards: ['w01-fc-42'], quiz: ['w01-q-24'],
+    section: 8, slides: [38, 39, 41], flashcards: ['w01-fc-42'], quiz: ['w01-q-24'],
     exam: ['w01-exam-08'],
   },
 }
