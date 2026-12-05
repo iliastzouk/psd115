@@ -58,10 +58,10 @@ describe('εκκίνηση: καμία εγγραφή', () => {
 describe('J1 · forCourse', () => {
   test('μάθημα που δεν εξυπηρετείται → σφάλμα· supports() / courseIds', () => {
     const svc = service(fakeStorage())
-    assert.throws(() => svc.forCourse('psd200'), /δεν εξυπηρετείται/)
+    assert.throws(() => svc.forCourse('psd999'), /δεν εξυπηρετείται/)
     assert.throws(() => svc.forCourse(undefined))
     assert.equal(svc.supports('demo-a'), true)
-    assert.equal(svc.supports('psd200'), false)
+    assert.equal(svc.supports('psd999'), false)
     assert.equal(svc.forCourse('demo-a'), svc.forCourse('demo-a'), 'σταθερό αντικείμενο ενεργειών')
   })
   test('id άλλου μαθήματος ή ανύπαρκτο → false, καμία εγγραφή', () => {
