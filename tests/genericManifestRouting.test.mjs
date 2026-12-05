@@ -50,6 +50,12 @@ describe('generic manifest routing', () => {
     assert.match(renderer, /slideSectionBody \?/)
   })
 
+  test('manifest flashcard IDs are resolved and passed as renderer references', () => {
+    assert.match(topicPage, /const ids = new Set\(lesson\.flashcards \?\? \[\]\)/)
+    assert.match(topicPage, /flashcards: \(lesson\.flashcards \?\? \[\]\)\.map\(\(id\) => \(\{ id \}\)\)/)
+    assert.match(renderer, /typeof card === 'string' \? card : card\.id/)
+  })
+
   test('unit layout suppresses progress when no study categories exist', () => {
     assert.match(unitLayout, /unitStudyView\?\.categories\?\.length/)
   })
