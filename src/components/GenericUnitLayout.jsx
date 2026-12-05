@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Outlet, useOutletContext } from 'react-router-dom'
 import { useRouteIdentity } from '../core/routing/hooks.js'
-import { getTopicSlides } from '../core/routing/catalog.js'
+import { getTopicSlides, getUnit } from '../core/routing/catalog.js'
 import { STUDY_CONTENT } from '../core/study/content.js'
 import { getUnitStudyView } from '../core/content/unitStudyView.js'
 import UnitSubNav from './UnitSubNav.jsx'
@@ -9,6 +9,7 @@ import Progress from './Progress.jsx'
 import { progressScopeFor } from './progressDisplay.js'
 import LessonPrevNextNav from './LessonPrevNextNav.jsx'
 import UnitNextPrevNav from './UnitNextPrevNav.jsx'
+import PptSlideDeck from './PptSlideDeck.jsx'
 
 /** Σε Εξέταση / Λάθη το μπλοκ «Πρόοδος» αποσπά· η ροή είναι μόνο το εργαλείο. */
 const HIDE_PROGRESS_TOOLS = new Set(['exam', 'review'])
@@ -37,6 +38,7 @@ export default function GenericUnitLayout({ courseId, unitId, slideRenderer }) {
   const progressExpandedByDefault = onUnitHome || onToolPage
   const showProgress = !(onToolPage && HIDE_PROGRESS_TOOLS.has(id.tool))
   const slideNumbers = id.kind === 'topic' ? getTopicSlides(courseId, id.topicId) : null
+  const deckId = getUnit(courseId, unitId)?.deck
 
   return (
     <div className="space-y-5">
@@ -50,7 +52,11 @@ export default function GenericUnitLayout({ courseId, unitId, slideRenderer }) {
           categories={categories}
         />
       )}
-      {slideNumbers?.length && slideRenderer ? slideRenderer({ slideNumbers, routeKey: id.topicId }) : null}
+      {slideNumbers?.length && deckId
+        ? (slideRenderer
+            ? slideRenderer({ slideNumbers, routeKey: id.topicId })
+            : <PptSlideDeck slideNumbers={slideNumbers} routeKey={id.topicId} deckId={deckId} />)
+        : null}
       <Outlet context={ctx} />
       <LessonPrevNextNav />
       <UnitNextPrevNav courseId={courseId} unitId={unitId} />
