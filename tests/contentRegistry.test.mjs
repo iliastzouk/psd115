@@ -39,7 +39,14 @@ const read = (f) => readText(path.join(root, f))
 /** Οι καταχωρίσεις πριν από τη Φάση 6d, αυτούσιες. */
 const EXPECTED_CATALOG = {
   psd115: { course: psd115Course, topics: psd115Topics, docs: psd115Sources },
-  psd200: { course: psd200Course, topics: psd200.topics, docs: [] },
+  psd200: {
+    course: {
+      ...psd200Course,
+      units: psd200Course.units.map((unit) => unit.id === 'w01' ? { ...unit, deck: 'psd200Week1' } : unit),
+    },
+    topics: psd200.topics,
+    docs: [],
+  },
 }
 const EXPECTED_STUDY = {
   psd115: {
