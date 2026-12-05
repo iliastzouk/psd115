@@ -18,7 +18,7 @@ const ids = (prefix, from, to) => Array.from(
 )
 
 const week1TopicConfig = {
-  'developmental-science': {
+  'developmental-psychology-intro': {
     section: 0, slides: [10, 11], flashcards: ids('w01-fc-', 1, 4), quiz: ['w01-q-01'],
     exam: ['w01-exam-01'], checklist: [0],
   },
