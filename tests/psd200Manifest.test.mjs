@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { psd200 } from '../content/courses/psd200/index.js'
 import { COURSES } from '../content/courses/index.js'
 import { checkCourseContent } from '../src/core/content/courseContract.js'
-import { deriveCatalog, deriveStudyContent } from '../src/core/content/registry.js'
+import { deriveCatalog, deriveStudyContent, deriveTopicSlides } from '../src/core/content/registry.js'
 import { studyGuideOutline } from '../content/courses/psd200/studyGuideOutline.js'
 
 describe('PSD200 · δομικό manifest και περιεχόμενο 1ης εβδομάδας', () => {
@@ -66,6 +66,14 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
       assert.deepEqual(psd200.study.unitCategories[id], [])
       assert.deepEqual(psd200.study.examQuestions[id](), [])
     }
+  })
+
+  test('η 1η εβδομάδα δηλώνει deck 41 διαφανειών και το runtime registry το εκθέτει', () => {
+    const topicId = 'developmental-psychology-intro'
+    const catalog = deriveCatalog([psd200]).psd200
+    const slides = deriveTopicSlides([psd200]).psd200
+    assert.equal(catalog.course.units.find((unit) => unit.id === 'w01').deck, 'psd200Week1')
+    assert.deepEqual(slides[topicId], Array.from({ length: 41 }, (_, index) => index + 1))
   })
 
   test('ο lesson validator απορρίπτει λανθασμένη σελίδα πηγής ή άγνωστα ids quiz', () => {
