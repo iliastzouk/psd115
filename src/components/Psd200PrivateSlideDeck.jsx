@@ -290,3 +290,5 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
     </section>
   )
 }
+
+export default Psd200PrivateSlideDeck
