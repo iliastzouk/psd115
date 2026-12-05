@@ -86,12 +86,12 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     assert.match(checkCourseContent(badQuizRef).join('\\n'), /άγνωστη ερώτηση κουίζ «missing-question»/)
   })
 
-  test('η δομή μπορεί να παραχθεί από registry, αλλά το PSD200 δεν είναι ακόμη στο production runtime registry', () => {
+  test('η δομή και το study content εκτίθενται από το ενεργό runtime registry', () => {
     const catalog = deriveCatalog([psd200]).psd200
     const study = deriveStudyContent([psd200]).psd200
     assert.equal(catalog.course.units.length, 13)
     assert.deepEqual(Object.keys(study.units), psd200.units.map((unit) => unit.id))
-    assert.ok(!COURSES.some((course) => course.id === 'psd200'))
-    assert.deepEqual(COURSES.map((course) => course.id), ['psd115'])
+    assert.ok(COURSES.some((course) => course.id === 'psd200'))
+    assert.deepEqual(COURSES.map((course) => course.id), ['psd115', 'psd200'])
   })
 })
