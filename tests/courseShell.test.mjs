@@ -49,9 +49,11 @@ describe('επικεφαλίδα (courseHeader)', () => {
     assert.deepEqual(h.nav[0], { to: '/psd115', end: true, short: 'Αρχική', long: 'Αρχική μαθήματος' })
     assert.deepEqual(h.nav.slice(1).map((n) => n.to), courseUnits('psd115').map((u) => u.path))
   })
-  test('μάθημα χωρίς περιεχόμενο: κωδικός και τίτλος από το registry, καμία εβδομάδα', () => {
+  test('PSD200: κωδικός, τίτλος και 13 εβδομάδες από το manifest', () => {
     const h = courseHeader('psd200')
-    assert.deepEqual([h.code, h.homePath, h.nav.length], ['PSD200', '/psd200', 1])
+    assert.deepEqual([h.code, h.homePath], ['PSD200', '/psd200'])
+    assert.equal(h.nav.length, 14)
+    assert.deepEqual(h.nav.slice(1).map((n) => n.to), courseUnits('psd200').map((u) => u.path))
   })
 })
 
@@ -67,7 +69,7 @@ describe('σελίδες χωρίς μάθημα: αρχική, εξάμηνα, 
   }
   test('Not Found ΜΕΣΑ σε μάθημα κρατά το μάθημα (επικεφαλίδα και εβδομάδες του)', () => {
     assert.equal(courseHeader(activeCourseId(at('/psd115/units/k9'))).code, 'PSD115')
-    assert.equal(courseHeader(activeCourseId(at('/psd200/units/k1'))).code, 'PSD200')
+    assert.equal(courseHeader(activeCourseId(at('/psd200/units/w01'))).code, 'PSD200')
   })
   test('τα παλιά redirects οδηγούν στις ίδιες διαδρομές του PSD115 (όχι στη /)', async () => {
     const { LEGACY_ROUTES } = await import('../src/core/routing/legacy.js')

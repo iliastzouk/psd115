@@ -20,7 +20,7 @@ describe('εκκίνηση: καμία εγγραφή', () => {
     const svc = service(s)
     const st = svc.getSnapshot()
     assert.equal(st.status, 'ready')
-    assert.deepEqual(Object.keys(st.courses).sort(), ['demo-a', 'demo-b', 'psd115'])
+    assert.deepEqual(Object.keys(st.courses).sort(), ['demo-a', 'demo-b', 'psd115', 'psd200'])
     for (const c of Object.values(st.courses)) assert.deepEqual([c.quizAnswered, c.flashcardSeenIds, c.wrongBook, c.checklists], [0, [], [], {}])
     assert.deepEqual(s.writes, [])
     assert.deepEqual(s.dump(), {})
@@ -58,10 +58,10 @@ describe('εκκίνηση: καμία εγγραφή', () => {
 describe('J1 · forCourse', () => {
   test('μάθημα που δεν εξυπηρετείται → σφάλμα· supports() / courseIds', () => {
     const svc = service(fakeStorage())
-    assert.throws(() => svc.forCourse('psd200'), /δεν εξυπηρετείται/)
+    assert.throws(() => svc.forCourse('psd999'), /δεν εξυπηρετείται/)
     assert.throws(() => svc.forCourse(undefined))
     assert.equal(svc.supports('demo-a'), true)
-    assert.equal(svc.supports('psd200'), false)
+    assert.equal(svc.supports('psd999'), false)
     assert.equal(svc.forCourse('demo-a'), svc.forCourse('demo-a'), 'σταθερό αντικείμενο ενεργειών')
   })
   test('id άλλου μαθήματος ή ανύπαρκτο → false, καμία εγγραφή', () => {

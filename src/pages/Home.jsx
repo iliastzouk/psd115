@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
 import { courseIdentity, courseUnits } from '../core/routing/navigation.js'
 import { unitPresentation } from './routing/coursePresentation.js'
+import { getContentCourse } from '../core/routing/catalog.js'
 import { APP_NAME } from '../layouts/courseNav.js'
+import { termPath } from '../core/routing/paths.js'
 
 /** Αρχική μαθήματος με περιεχόμενο (`/:courseId`): οι units προέρχονται από την ακαδημαϊκή δομή (course.js). */
 export default function Home({ courseId }) {
   const course = courseIdentity(courseId)
+  const unitTerm = getContentCourse(courseId)?.course.terms?.units ?? 'Ενότητες'
   return (
     <div className="space-y-8 animate-[fadeIn_0.4s_ease-out]">
       <div className="text-center py-10 px-4 rounded-2xl bg-gradient-to-b from-teal-50 to-stone-50 dark:from-teal-950/30 dark:to-slate-900 border border-teal-100 dark:border-teal-900">
@@ -21,8 +24,16 @@ export default function Home({ courseId }) {
         </p>
       </div>
 
+      {courseId === 'psd200' ? (
+        <div className="flex justify-center">
+          <Link to={termPath('2026F')} className="inline-flex items-center rounded-full border border-teal-200 dark:border-teal-800 px-4 py-2 text-sm font-medium text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/30">
+            Fall 2026 · Ημερολόγιο εξαμήνου
+          </Link>
+        </div>
+      ) : null}
+
       <section>
-        <h2 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-3">Εβδομάδες</h2>
+        <h2 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-3">{unitTerm}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {courseUnits(courseId).map((u) => {
             const look = unitPresentation(courseId, u.unitId)

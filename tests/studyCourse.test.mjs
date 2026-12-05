@@ -3,7 +3,7 @@
  *
  *  I1  το μάθημα της συνεδρίας από τη διαδρομή· τρεις ρητές καταστάσεις:
  *        ready        περιεχόμενο + πρόοδος από το service
- *        no-content   χωρίς περιεχόμενο μελέτης (π.χ. psd200)
+ *        no-content   χωρίς περιεχόμενο μελέτης (άγνωστο μάθημα)
  *        no-progress  με περιεχόμενο αλλά χωρίς υποστήριξη προόδου από το service
  *      εκτός ready: κενή πρόοδος μόνο για ανάγνωση· καμία εγγραφή, καμία αλλαγή στα δεδομένα PSD115
  *  I2  κατηγορίες / ετικέτες / ερωτήσεις από το STUDY_CONTENT του μαθήματος· κανένα κρυφό fallback στο PSD115
@@ -89,18 +89,18 @@ describe('Φάση 5 I1 — καταστάσεις μαθήματος', () => {
     assert.ok(Object.isFrozen(c))
   })
 
-  test('μάθημα του registry χωρίς περιεχόμενο (psd200) → no-content, κενό περιεχόμενο, καμία εγγραφή', () => {
+  test('PSD200 με περιεχόμενο αλλά χωρίς service → no-progress και οι κάρτες του ίδιου μαθήματος', () => {
     const c = session.studyCourse('psd200', 'psd115')
-    assert.equal(c.status, 'no-content')
+    assert.equal(c.status, 'no-progress')
     assert.equal(c.canRecord, false)
     assert.equal(c.courseId, 'psd200')
-    assert.deepEqual([c.content.flashcards.length, c.content.quizQuestions.length, c.content.categories.length], [0, 0, 0])
-    // Καμία ετικέτα του PSD115: η κατηγορία μένει ως έχει.
-    assert.equal(c.content.getCategoryLabel('w2-variables'), 'w2-variables')
+    assert.deepEqual([c.content.flashcards.length, c.content.quizQuestions.length, c.content.categories.length], [42, 24, 6])
+    assert.equal(c.content.flashcards[0].id, 'w01-fc-01')
+    assert.notEqual(c.content.getCategoryLabel('w01-overview'), 'Εβδ.1 — Βασικές έννοιες')
   })
 
   test('άγνωστο ή κενό μάθημα → no-content (ποτέ fallback στο PSD115)', () => {
-    for (const id of ['nope', '', undefined, null]) {
+    for (const id of ['nope', 'psd999', '', undefined, null]) {
       const c = session.studyCourse(id, 'psd115')
       assert.equal(c.status, 'no-content', String(id))
       assert.equal(c.content.flashcards.length, 0)
@@ -119,7 +119,7 @@ describe('Φάση 5 I1 — καταστάσεις μαθήματος', () => {
 
   test('ειδοποίηση: μόνο στο no-progress, ότι η πρόοδος ΔΕΝ αποθηκεύεται', () => {
     assert.equal(session.studyCourseNotice(session.studyCourse('psd115', 'psd115')), null)
-    assert.equal(session.studyCourseNotice(session.studyCourse('psd200', 'psd115')), null)
+    assert.match(session.studyCourseNotice(session.studyCourse('psd200', 'psd115')), /δεν αποθηκεύεται/)
     const msg = session.studyCourseNotice(session.studyCourse('demo', 'psd115', DEMO))
     assert.match(msg, /δεν αποθηκεύεται/)
     assert.doesNotMatch(msg, /αποθηκεύτηκε/)
@@ -137,7 +137,7 @@ describe('Φάση 5 I1 — πρόοδος της συνεδρίας', () => {
     const svc = serviceOn(storage())
     const state = svc.getSnapshot()
     assert.equal(state.courses.psd115.wrongBook.length, 1, 'το fixture έχει λάθος στο PSD115')
-    for (const c of [session.studyCourse('psd200', 'psd115'), session.studyCourse('demo', 'psd115', DEMO)]) {
+    for (const c of [session.studyCourse('nope', 'psd115'), session.studyCourse('demo', 'psd115', DEMO)]) {
       const p = session.sessionProgress(state, c)
       assert.notEqual(p, state.courses.psd115)
       assert.equal(p.courseId, c.courseId)
@@ -166,15 +166,20 @@ describe('Φάση 5 I1 — ενέργειες της συνεδρίας', () =>
     assert.deepEqual([p.quizAnswered, p.wrongBook], [2, []])
   })
 
-  test('no-content (psd200): καμία ενέργεια δεν φτάνει στο service· τα δεδομένα PSD115 ανέγγιχτα', () => {
+  test('ready (psd200): πρόοδος 1ης εβδομάδας αποθηκεύεται χωριστά από το PSD115', () => {
     const s = storage()
     const log = []
     const svc = serviceOn(s)
     const before = svc.getSnapshot()
     const actions = session.createStudyActions({ course: session.studyCourse('psd200', svc.supports), service: spied(svc, log) })
-    assert.deepEqual(runAll(actions), [false, false, false, false, false])
-    assert.deepEqual(log, [], 'καμία κλήση στο service')
-    assertUntouched(s, svc, before)
+    assert.equal(actions.markCardSeen('w01-fc-01'), true)
+    assert.equal(actions.answer({ questionId: 'w01-q-01', ok: true }), true)
+    assert.deepEqual(log.map((x) => x.slice(0, 2)), [['markCardSeen', 'psd200'], ['answerQuestion', 'psd200']])
+    const after = svc.getSnapshot()
+    assert.ok(after.courses.psd200.flashcardSeenIds.includes('psd200/w01-fc-01'))
+    assert.deepEqual([after.courses.psd200.quizAnswered, after.courses.psd200.quizCorrect], [1, 1])
+    assert.deepEqual(after.courses.psd115, before.courses.psd115, 'το PSD115 μένει αμετάβλητο')
+    assert.ok(s.dump()[EVENTS_KEY].includes('psd200/w01-fc-01'))
   })
 
   test('no-progress (ids που υπάρχουν στο PSD115): καμία εγγραφή, καμία αλλαγή στο PSD115', () => {
@@ -194,7 +199,7 @@ describe('Φάση 5 I1 — ενέργειες της συνεδρίας', () =>
     const before = svc.getSnapshot()
     const log = []
     // Υπαρκτό topic του PSD115 (pavlov): χωρίς τον έλεγχο, θα γραφόταν στο checklist του PSD115.
-    const r = applyChecklistUpdate({ service: spied(svc, log), courseId: 'psd200', topicId: 'pavlov', length: 9, next: (p) => p.map(() => true) })
+    const r = applyChecklistUpdate({ service: spied(svc, log), courseId: 'psd999', topicId: 'pavlov', length: 9, next: (p) => p.map(() => true) })
     assert.equal(r, false)
     assert.deepEqual(log, [])
     assertUntouched(s, svc, before)
@@ -250,7 +255,7 @@ describe('Φάση 5 I2 / I5 — περιεχόμενο από το STUDY_CONTEN
   })
 
   test('σελίδα προόδου: μάθημα χωρίς περιεχόμενο ή χωρίς πρόοδο → «δεν υποστηρίζεται», όχι μηδενικά', () => {
-    const none = display.progressPageView({ kind: 'progress', scope: { kind: 'course', courseId: 'psd200' }, courseId: 'psd200' }, session.studyCourse('psd200', 'psd115'))
+    const none = display.progressPageView({ kind: 'progress', scope: { kind: 'course', courseId: 'psd999' }, courseId: 'psd999' }, session.studyCourse('psd999', 'psd115'))
     assert.equal(none.kind, 'unsupported')
     const demoCourse = session.studyCourse('demo', 'psd115', DEMO)
     const demo = display.progressPageView({ kind: 'progress', scope: { kind: 'course', courseId: 'demo' }, courseId: 'demo' }, demoCourse)
