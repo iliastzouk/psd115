@@ -7,6 +7,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { course } from '../content/courses/psd115/course.js'
+import { course as psd200Course } from '../content/courses/psd200/course.js'
+import { topics as psd200Topics } from '../content/courses/psd200/topics.js'
 import { topics } from '../content/courses/psd115/topics.js'
 import { WEEK1_LESSON_NAV } from '../content/courses/psd115/units/k1/index.js'
 import { WEEK2_LESSON_NAV } from '../content/courses/psd115/units/k2/index.js'
@@ -94,7 +96,7 @@ describe('unit → topics → canonical URL', () => {
       unitTopics('psd115', 'k2').map((t) => t.topicId),
     )
     assert.equal(out[0].path, '/psd115/topics/research-methods-overview')
-    assert.deepEqual(withTopics('psd200', 'k1', cards, (c) => c.slug), [])
+    assert.deepEqual(withTopics('psd200', 'w01', cards, (c) => c.slug), [])
   })
 })
 
@@ -124,16 +126,20 @@ describe('γείτονες και εργαλεία', () => {
   })
 })
 
-describe('psd200 (μάθημα χωρίς περιεχόμενο)', () => {
-  test('ταυτότητα από το registry, χωρίς fabricated units/topics', () => {
-    assert.deepEqual(courseIdentity('psd200'), { courseId: 'psd200', code: 'PSD200', title: 'Αναπτυξιακή Ψυχολογία Ι', hasContent: false })
-    assert.deepEqual(courseUnits('psd200'), [])
-    assert.deepEqual(unitTopics('psd200', 'k1'), [])
-    assert.deepEqual(unitTools('psd200', 'k1'), [])
-    assert.deepEqual(unitNeighbors('psd200', 'k1'), { prev: null, next: null })
+describe('psd200 (13-week manifest και Week 1 lesson)', () => {
+  test('ταυτότητα, units και topics προέρχονται από το manifest', () => {
+    assert.deepEqual(courseIdentity('psd200'), { courseId: 'psd200', code: 'PSD200', title: 'Αναπτυξιακή Ψυχολογία Ι', hasContent: true })
+    assert.deepEqual(courseUnits('psd200').map((u) => u.unitId), psd200Course.units.map((u) => u.id))
+    assert.deepEqual(unitTopics('psd200', 'w01').map((t) => t.topicId), psd200Topics.filter((t) => t.unit === 'w01').map((t) => t.id))
+    assert.equal(unitTopics('psd200', 'w01')[0].path, '/psd200/topics/developmental-psychology-intro')
+    assert.equal(unitTools('psd200', 'w01').length, LEGACY_TOOLS.length)
+    assert.equal(unitNeighbors('psd200', 'w01').next.unitId, 'w02')
+    assert.deepEqual(unitNeighbors('psd200', 'w13').next, null)
   })
-  test('η σελίδα του μαθήματος επιλύεται· units/topics του όχι', () => {
+  test('η 1η εβδομάδα επιλύεται· άγνωστες ενότητες και μη διαθέσιμα έγγραφα όχι', () => {
     assert.equal(resolveLocation('/psd200').kind, 'course')
+    assert.equal(resolveLocation('/psd200/units/w01').kind, 'unit')
+    assert.equal(resolveLocation('/psd200/topics/developmental-psychology-intro').kind, 'topic')
     for (const p of ['/psd200/units/k1', '/psd200/topics/pavlov', '/psd200/docs/k1-slides']) {
       assert.equal(resolveLocation(p).kind, 'notFound', p)
     }
@@ -143,7 +149,7 @@ describe('psd200 (μάθημα χωρίς περιεχόμενο)', () => {
 describe('ενεργό μάθημα (header)', () => {
   test('από την ταυτότητα της διαδρομής', () => {
     assert.equal(activeCourseId(resolveLocation('/psd200')), 'psd200')
-    assert.equal(activeCourseId(resolveLocation('/psd200/units/k1')), 'psd200')
+    assert.equal(activeCourseId(resolveLocation('/psd200/units/w01')), 'psd200')
     assert.equal(activeCourseId(resolveLocation('/psd115/topics/pavlov')), 'psd115')
     assert.equal(activeCourseId(resolveLocation('/study/quiz', '?scope=unit:psd115/k2')), 'psd115')
     assert.equal(activeCourseId(resolveLocation('/psd115/units/k9')), 'psd115', 'Not Found μέσα σε μάθημα → το μάθημα')
