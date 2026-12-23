@@ -236,27 +236,36 @@ export function useStudySession() {
 
   const currentQuestion = quizDeck[quizIndex]
 
-  const handleSelectOption = useCallback(
-    (idx) => {
-      if (quizRevealed || !currentQuestion) return
-      setQuizSelected(idx)
-      setQuizRevealed(true)
-      const correct = idx === currentQuestion.correctIndex
-      setSessionCorrect((s) => (correct ? s + 1 : s))
+  /** Μία απάντηση κλειστής ερώτησης στην πρόοδο (event, και εγγραφή στα λάθη όταν είναι λάθος)· κουίζ και προσομοίωση. */
+  const recordAnswer = useCallback(
+    (question, idx) => {
+      const correct = idx === question.correctIndex
       // Λάθος: ΕΝΑ uid στον handler (η εγγραφή του wrongBook).
       const wrong = correct
         ? undefined
         : {
             uid: newEventId(),
-            question: currentQuestion.question,
-            explanation: currentQuestion.explanation,
-            userLabel: currentQuestion.options[idx],
-            correctLabel: currentQuestion.options[currentQuestion.correctIndex],
+            question: question.question,
+            explanation: question.explanation,
+            userLabel: question.options[idx],
+            correctLabel: question.options[question.correctIndex],
           }
       // ΜΙΑ σύγχρονη αλλαγή στο ProgressService (event + wrongBook σε ένα commit), στον handler (όχι σε updater/effect).
-      actions.answer({ questionId: currentQuestion.id, ok: correct, wrong })
+      actions.answer({ questionId: question.id, ok: correct, wrong })
+      return correct
     },
-    [actions, currentQuestion, quizRevealed],
+    [actions],
+  )
+
+  const handleSelectOption = useCallback(
+    (idx) => {
+      if (quizRevealed || !currentQuestion) return
+      setQuizSelected(idx)
+      setQuizRevealed(true)
+      const correct = recordAnswer(currentQuestion, idx)
+      setSessionCorrect((s) => (correct ? s + 1 : s))
+    },
+    [recordAnswer, currentQuestion, quizRevealed],
   )
 
   const handleQuizContinue = useCallback(() => {
@@ -336,6 +345,7 @@ export function useStudySession() {
     quizResult,
     resultPct,
     startQuiz,
+    recordAnswer,
     handleSelectOption,
     handleQuizContinue,
     resetAllStudyProgress,

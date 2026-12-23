@@ -74,3 +74,14 @@ const byStanding = (standing) => (reg) => reg.courses.filter((c) => getCourseSta
 export const getCompletedCourses = byStanding('completed')
 export const getOutstandingCourses = byStanding('outstanding')
 export const getUnconfirmedCourses = byStanding('unconfirmed')
+
+/**
+ * Η τελική εξέταση ενός μαθήματος, από την πιο πρόσφατη εγγραφή του· null όταν δεν είναι καταχωρισμένη ή δεν έχει ημερομηνία.
+ * @returns {{ date: string, time: string | null } | null}
+ */
+export function getFinalExam(reg, courseId) {
+  const latest = [...getEnrollments(reg, { courseId })].sort((a, b) => termIndex(reg, b.termId) - termIndex(reg, a.termId))[0]
+  const exam = Array.isArray(latest?.exams) ? latest.exams.find((x) => x.kind === 'final') : null
+  if (!exam || exam.date === UNKNOWN) return null
+  return { date: exam.date, time: exam.time === UNKNOWN ? null : exam.time }
+}

@@ -4,7 +4,7 @@
  */
 import { Link } from 'react-router-dom'
 import { useRouteIdentity } from '../../core/routing/hooks.js'
-import { getContentCourse, getUnit } from '../../core/routing/catalog.js'
+import { getContentCourse, getCourseExam, getUnit } from '../../core/routing/catalog.js'
 import { LEGACY_TOOLS } from '../../core/routing/legacy.js'
 import { coursePath, studyPath, unitPath } from '../../core/routing/paths.js'
 import { unitScope } from '../../core/routing/scope.js'
@@ -12,6 +12,8 @@ import FlashcardsPage from '../FlashcardsPage.jsx'
 import QuizPage from '../QuizPage.jsx'
 import ExamMode from '../ExamMode.jsx'
 import ReviewPage from '../ReviewPage.jsx'
+import MockExam from '../MockExam.jsx'
+import StudyPlan from '../StudyPlan.jsx'
 import NotFound from './NotFound.jsx'
 import { UI_BY_COURSE } from './psd115Ui.jsx'
 import GenericUnitLayout from '../../components/GenericUnitLayout.jsx'
@@ -88,6 +90,11 @@ function ScopeChooser({ tool, courseId }) {
 export function StudyFrame() {
   const id = useRouteIdentity()
   if (id.kind !== 'study') return <NotFound message="Άγνωστο εργαλείο ή μη έγκυρο scope." />
+  // Μάθημα που δηλώνει την εξέτασή του (manifest `exam`): πρόγραμμα ημερών και προσομοίωση σε επίπεδο μαθήματος.
+  if (id.scope.kind === 'course' && getCourseExam(id.courseId)) {
+    if (id.tool === 'today') return <StudyPlan key={id.courseId} courseId={id.courseId} />
+    if (id.tool === 'exam') return <MockExam key={id.courseId} courseId={id.courseId} />
+  }
   if (id.tool === 'today') {
     return (
       <div data-testid="study-today" className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-600 p-6 space-y-2">
