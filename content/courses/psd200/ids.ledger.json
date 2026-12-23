@@ -3733,6 +3733,22 @@
     "w12-q-34": {
       "type": "question",
       "status": "active"
+    },
+    "w10-fc-47": {
+      "type": "card",
+      "status": "active"
+    },
+    "w10-fc-48": {
+      "type": "card",
+      "status": "active"
+    },
+    "w11-fc-55": {
+      "type": "card",
+      "status": "active"
+    },
+    "w12-fc-51": {
+      "type": "card",
+      "status": "active"
     }
   }
 }
