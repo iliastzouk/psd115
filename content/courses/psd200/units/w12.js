@@ -1,5 +1,5 @@
 /** PSD200 — 12η Εβδομάδα: Κοινωνική Ανάπτυξη και Προσωπικότητα στην Εφηβική Ηλικία. Πηγή: Οδηγός Μελέτης, σελ. 39–40. */
-import { guideMaterial } from './guideMaterial.js'
+import { guideMaterial } from './material.js'
 
 const category = { id: 'w12-adolescent-social', label: 'Εφηβεία: ταυτότητα και σχέσεις' }
 const { card, mcq, tf, open } = guideMaterial(category)

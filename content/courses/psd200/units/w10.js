@@ -1,5 +1,5 @@
 /** PSD200 — 10η Εβδομάδα: Κοινωνική Ανάπτυξη και Προσωπικότητα στην Μέση Ηλικία. Πηγή: Οδηγός Μελέτης, σελ. 32. */
-import { guideMaterial } from './guideMaterial.js'
+import { guideMaterial } from './material.js'
 
 const category = { id: 'w10-middle-social', label: 'Μέση παιδική ηλικία: συναίσθημα και σχέσεις' }
 const { card, mcq, tf, open } = guideMaterial(category)

@@ -4,14 +4,17 @@
  * Δεν έχουν ανακοινωθεί: πλήθος ερωτήσεων ανά είδος, βαρύτητα. Δεν συμπληρώνονται εδώ με υποθέσεις.
  */
 const CHAPTERS = { w01: 1, w02: 1, w04: 4, w05: 5, w06: 6, w07: 8, w08: 9, w09: 11, w10: 13, w11: 14, w12: 15 }
-const CHAPTER_PART = { w01: ' (α΄ μέρος)', w02: ' (β΄ μέρος: θεωρίες, σελ. 56–72)' }
+const CHAPTER_PART = { w01: ' (α΄ μέρος)', w02: ' (β΄ μέρος: θεωρίες, σελ. 56–72 και 88–89)' }
 
 /** Το κεφάλαιο του βιβλίου που αντιστοιχεί σε μια εβδομάδα εντός ύλης. */
 export const bookChapter = (unit) => `Lightfoot κεφ. ${CHAPTERS[unit]}${CHAPTER_PART[unit] ?? ''}`
 
+/** Εβδομάδες με υλικό από ολόκληρη την παρουσίασή τους· οι υπόλοιπες έχουν μόνο ό,τι τεκμηριώνει ο Οδηγός. */
+const FROM_SLIDES = ['w01', 'w02']
+
 const inScope = (unit) => [unit, {
   scope: 'in',
-  material: unit === 'w01' ? 'full' : 'partial',
+  material: FROM_SLIDES.includes(unit) ? 'full' : 'partial',
   reading: `Παρουσίαση ${Number(unit.slice(1))}ης εβδομάδας και ${bookChapter(unit)}, κυρίως η σύνοψη του κεφαλαίου`,
 }]
 

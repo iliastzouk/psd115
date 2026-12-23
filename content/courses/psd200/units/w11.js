@@ -1,5 +1,5 @@
 /** PSD200 — 11η Εβδομάδα: Σωματική και Γνωστική Ανάπτυξη στην Εφηβική Ηλικία. Πηγή: Οδηγός Μελέτης, σελ. 36–37. */
-import { guideMaterial } from './guideMaterial.js'
+import { guideMaterial } from './material.js'
 
 const category = { id: 'w11-adolescent-cognition', label: 'Εφηβεία: σώμα και σκέψη' }
 const { card, mcq, tf, open } = guideMaterial(category)

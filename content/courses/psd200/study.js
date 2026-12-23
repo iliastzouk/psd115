@@ -1,21 +1,25 @@
 /**
  * PSD200 — επιμελημένο study dataset.
  *  - w01: από τις διαφάνειες 1–41 της εβδομάδας.
- *  - w02, w04–w12: μόνο ό,τι τεκμηριώνει ο Οδηγός Μελέτης, μέχρι να προστεθούν οι παρουσιάσεις.
+ *  - w02: από τις διαφάνειες 1–37 της εβδομάδας.
+ *  - w04–w12: μόνο ό,τι τεκμηριώνει ο Οδηγός Μελέτης, μέχρι να προστεθούν οι παρουσιάσεις.
  *  - w03, w13: κενές· εκτός εξεταστέας ύλης (exam.js).
  */
 import { course } from './course.js'
 import { week1Categories, week1Flashcards, week1QuizQuestions, week1ExamQuestions } from './units/w01.js'
 import { guideWeeks } from './units/guideWeeks.js'
+import { slideWeeks } from './units/slideWeeks.js'
 
-const weeks = Object.values(guideWeeks)
-const categories = [...week1Categories, ...weeks.map((week) => week.category)]
+const weekById = { ...guideWeeks, ...slideWeeks }
+const weekCategories = (week) => week.categories ?? [week.category]
+const weeks = course.units.map((unit) => weekById[unit.id]).filter(Boolean)
+const categories = [...week1Categories, ...weeks.flatMap(weekCategories)]
 const labels = new Map(categories.map((category) => [category.id, category.label]))
 
 function unitStudy(id) {
   if (id === 'w01') return { categories: week1Categories, exam: week1ExamQuestions }
-  const week = guideWeeks[id]
-  return week ? { categories: [week.category], exam: week.examQuestions } : { categories: [], exam: [] }
+  const week = weekById[id]
+  return week ? { categories: weekCategories(week), exam: week.examQuestions } : { categories: [], exam: [] }
 }
 const byUnit = course.units.map((unit) => [unit.id, unitStudy(unit.id)])
 

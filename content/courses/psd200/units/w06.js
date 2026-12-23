@@ -1,5 +1,5 @@
 /** PSD200 — 6η Εβδομάδα: Κοινωνική Ανάπτυξη και Προσωπικότητα στην Βρεφική Ηλικία. Πηγή: Οδηγός Μελέτης, σελ. 22–23. */
-import { guideMaterial } from './guideMaterial.js'
+import { guideMaterial } from './material.js'
 
 const category = { id: 'w06-infant-social', label: 'Βρεφική ηλικία: συναίσθημα και προσκόλληση' }
 const { card, mcq, tf, open } = guideMaterial(category)

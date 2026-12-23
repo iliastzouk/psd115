@@ -1,5 +1,5 @@
 /** PSD200 — 5η Εβδομάδα: Γνωστική Ανάπτυξη στην Βρεφική Ηλικία. Πηγή: Οδηγός Μελέτης, σελ. 19–21. */
-import { guideMaterial } from './guideMaterial.js'
+import { guideMaterial } from './material.js'
 
 const category = { id: 'w05-infant-cognition', label: 'Βρεφική ηλικία: γνωστική ανάπτυξη' }
 const { card, mcq, tf, open } = guideMaterial(category)

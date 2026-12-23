@@ -1,5 +1,5 @@
 /** PSD200 — 9η Εβδομάδα: Σωματική και Γνωστική Ανάπτυξη στην Μέση Παιδική Ηλικία. Πηγή: Οδηγός Μελέτης, σελ. 29–30. */
-import { guideMaterial } from './guideMaterial.js'
+import { guideMaterial } from './material.js'
 
 const category = { id: 'w09-middle-cognition', label: 'Μέση παιδική ηλικία: σώμα και σκέψη' }
 const { card, mcq, tf, open } = guideMaterial(category)

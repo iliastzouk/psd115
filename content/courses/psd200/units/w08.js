@@ -1,5 +1,5 @@
 /** PSD200 — 8η Εβδομάδα: Κοινωνική Ανάπτυξη και Προσωπικότητα, Προσχολική Ηλικία. Πηγή: Οδηγός Μελέτης, σελ. 27–28. */
-import { guideMaterial } from './guideMaterial.js'
+import { guideMaterial } from './material.js'
 
 const category = { id: 'w08-preschool-social', label: 'Προσχολική ηλικία: εαυτός και σχέσεις' }
 const { card, mcq, tf, open } = guideMaterial(category)

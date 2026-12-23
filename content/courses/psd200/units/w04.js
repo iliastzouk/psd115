@@ -1,5 +1,5 @@
 /** PSD200 — 4η Εβδομάδα: Σωματική Ανάπτυξη στην Βρεφική Ηλικία. Πηγή: Οδηγός Μελέτης, σελ. 17–18. */
-import { guideMaterial } from './guideMaterial.js'
+import { guideMaterial } from './material.js'
 
 const category = { id: 'w04-infant-body', label: 'Βρεφική ηλικία: σώμα και κίνηση' }
 const { card, mcq, tf, open } = guideMaterial(category)

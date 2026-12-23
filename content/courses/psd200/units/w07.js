@@ -1,5 +1,5 @@
 /** PSD200 — 7η Εβδομάδα: Σωματική και Γνωστική Ανάπτυξη, Προσχολική Ηλικία. Πηγή: Οδηγός Μελέτης, σελ. 25–26. */
-import { guideMaterial } from './guideMaterial.js'
+import { guideMaterial } from './material.js'
 
 const category = { id: 'w07-preschool-cognition', label: 'Προσχολική ηλικία: σώμα και σκέψη' }
 const { card, mcq, tf, open } = guideMaterial(category)
