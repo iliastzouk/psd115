@@ -15,6 +15,7 @@ import { PPT_DECK_REGISTRY } from '../content/courses/slideDeckRegistry.js'
 const SLIDE_WEEKS = {
   w02: { slides: 37, topics: 8 },
   w05: { slides: 52, topics: 5 },
+  w06: { slides: 39, topics: 5 },
   w07: { slides: 48, topics: 5 },
 }
 const FROM_PRESENTATION = ['w01', ...Object.keys(SLIDE_WEEKS)]

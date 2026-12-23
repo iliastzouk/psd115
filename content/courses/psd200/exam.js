@@ -10,7 +10,7 @@ const CHAPTER_PART = { w01: ' (α΄ μέρος)', w02: ' (β΄ μέρος: θε�
 export const bookChapter = (unit) => `Lightfoot κεφ. ${CHAPTERS[unit]}${CHAPTER_PART[unit] ?? ''}`
 
 /** Εβδομάδες με υλικό από ολόκληρη την παρουσίασή τους· οι υπόλοιπες έχουν μόνο ό,τι τεκμηριώνει ο Οδηγός. */
-const FROM_SLIDES = ['w01', 'w02', 'w05', 'w07']
+const FROM_SLIDES = ['w01', 'w02', 'w05', 'w06', 'w07']
 
 const inScope = (unit) => [unit, {
   scope: 'in',
