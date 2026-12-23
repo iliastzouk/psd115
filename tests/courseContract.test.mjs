@@ -381,7 +381,7 @@ describe('paths εγγράφων: encoded «.» / «..» (Copilot review)', () =
 
 describe('το συμβόλαιο είναι γενικό', () => {
   test('πεδία manifest (6d-α)', () => {
-    assert.deepEqual(MANIFEST_KEYS, ['id', 'terms', 'units', 'topics', 'study', 'docs', 'slides', 'provenance'])
+    assert.deepEqual(MANIFEST_KEYS, ['id', 'terms', 'units', 'topics', 'study', 'exam', 'docs', 'slides', 'provenance'])
   })
   test('manifestIds: κάρτες και ερωτήσεις για το μητρώο', () => {
     const ids = manifestIds(demoChapters)

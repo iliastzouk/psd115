@@ -66,10 +66,34 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     assert.ok(week1.flatMap((topic) => topic.lesson.lessonQuizIds).every((id) => psd200.study.quizQuestions.some((question) => question.id === id)))
   })
 
-  test('οι υπόλοιπες εβδομάδες διατηρούν outline χωρίς να προσποιούνται ότι έχουν έτοιμο υλικό', () => {
-    for (const id of psd200.units.map((unit) => unit.id).filter((id) => id !== 'w01')) {
+  test('οι εβδομάδες εκτός εξεταστέας ύλης (w03, w13) μένουν outline και το δηλώνουν', () => {
+    for (const id of ['w03', 'w13']) {
       assert.deepEqual(psd200.study.unitCategories[id], [])
       assert.deepEqual(psd200.study.examQuestions[id](), [])
+      assert.deepEqual(psd200.exam.units[id], { scope: 'out' })
+      assert.match(psd200.topics.find((topic) => topic.unit === id).lesson.sourceNote, /^Εκτός ύλης της τελικής εξέτασης/)
+    }
+  })
+
+  test('οι εβδομάδες από τον Οδηγό: κάθε απάντηση έχει σελίδα και δηλώνεται ότι λείπει η παρουσίαση', () => {
+    const page = /\(Οδηγός Μελέτης, σελ\. \d+(–\d+)?\)/
+    const guideUnits = psd200.units.map((unit) => unit.id).filter((id) => !['w01', 'w03', 'w13'].includes(id))
+    for (const id of guideUnits) {
+      const { lesson } = psd200.topics.find((topic) => topic.unit === id)
+      const own = (list) => list.filter((item) => item.id.startsWith(`${id}-`))
+      const cards = own(psd200.study.flashcards)
+      const questions = own(psd200.study.quizQuestions)
+      const open = psd200.study.examQuestions[id]()
+      assert.equal(psd200.exam.units[id].material, 'partial')
+      assert.match(lesson.sourceNote, /παρουσίαση της εβδομάδας, που δεν έχει προστεθεί ακόμα/, id)
+      assert.ok(cards.every((card) => page.test(card.back)), id)
+      assert.ok(questions.every((question) => page.test(question.explanation)), id)
+      assert.ok(open.every((question) => page.test(question.idealAnswer) && /Συμπλήρωσε από την παρουσίαση ή το βιβλίο:/.test(question.idealAnswer)), id)
+      assert.deepEqual(lesson.flashcards, cards.map((card) => card.id))
+      assert.deepEqual(lesson.lessonQuizIds, questions.map((question) => question.id))
+      assert.deepEqual(new Set(questions.map((question) => question.type)), new Set(['mcq', 'tf']))
+      const answers = questions.filter((question) => question.type === 'tf').map((question) => question.correctIndex)
+      assert.ok(answers.includes(0) && answers.includes(1), `${id}: και σωστές και λάθος προτάσεις`)
     }
   })
 

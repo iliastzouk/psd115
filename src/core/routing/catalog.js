@@ -3,7 +3,7 @@
  * έγγραφα υπάρχουν. Όλα προκύπτουν από ρητά δεδομένα του content/ — ποτέ από pathname.
  * Φάση 6d-α: από τα manifests των μαθημάτων (src/core/content/index.js), όχι από ρητή λίστα εδώ.
  */
-import { CONTENT_CATALOG as CONTENT_COURSES, TOPIC_SLIDES } from '../content/index.js'
+import { CONTENT_CATALOG as CONTENT_COURSES, COURSE_EXAMS, TOPIC_SLIDES } from '../content/index.js'
 
 export const contentCourseIds = () => Object.keys(CONTENT_COURSES)
 export const getContentCourse = (courseId) => (Object.hasOwn(CONTENT_COURSES, courseId) ? CONTENT_COURSES[courseId] : null)
@@ -13,6 +13,8 @@ export const getDoc = (courseId, docId) => getContentCourse(courseId)?.docs.find
 export const getUnitTopics = (courseId, unitId) => getContentCourse(courseId)?.topics.filter((t) => t.unit === unitId) ?? []
 /** Διαφάνειες ενός θέματος (αριθμοί του deck της unit του)· null όταν δεν υπάρχουν (Φάση 6d-α: ανά topicId). */
 export const getTopicSlides = (courseId, topicId) => (Object.hasOwn(TOPIC_SLIDES, courseId) && Object.hasOwn(TOPIC_SLIDES[courseId], topicId) ? TOPIC_SLIDES[courseId][topicId] : null)
+/** Εξεταστέα ύλη και μορφή της τελικής εξέτασης· null όταν το μάθημα δεν τη δηλώνει. */
+export const getCourseExam = (courseId) => (Object.hasOwn(COURSE_EXAMS, courseId) ? COURSE_EXAMS[courseId] : null)
 
 const TOPIC_ID_RE = /^[a-z0-9][a-z0-9-]*$/
 

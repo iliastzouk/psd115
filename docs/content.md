@@ -30,6 +30,7 @@ src/core/content/index.js               το ΕΝΑ σημείο καταχώρ�
 | `topics` | `{ id, unit, legacySlug?, title?, lesson? }` — η σειρά του πίνακα είναι η σειρά πλοήγησης· `title` και `lesson` προαιρετικά |
 | `study` | `{ categories, unitCategories, flashcards, quizQuestions, getCategoryLabel, examQuestions }` (`unitCategories` και `examQuestions` ανά unit) |
 | `docs` | `{ id, unit, kind, path, provenance }` — `path` σχετικό με το `public/`, provenance ανά έγγραφο |
+| `exam?` | `{ source, closedNotes, openQuestions, guidance, units: { [unitId]: { scope: 'in', material: 'full' \| 'partial', reading } \| { scope: 'out' } } }` · εξεταστέα ύλη και μορφή της τελικής εξέτασης. Ενεργοποιεί στην αρχική του μαθήματος τον πίνακα «Τελική εξέταση», το πρόγραμμα ημερών (`/study/today?scope=<μάθημα>`) και την προσομοίωση (`/study/exam?scope=<μάθημα>`). Η ημερομηνία μένει στο academic registry |
 | `slides?` | `{ decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }` |
 | `provenance` | `original` (`license: 'own'`, `author`) · `licensed` (`source`, `license` ή `permission`, `attribution`) · `legacy` (`reviewed`) |
 
