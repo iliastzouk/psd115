@@ -1,8 +1,7 @@
 /**
  * PSD200 manifest — 13 εβδομάδες.
  * Η 1η εβδομάδα διαθέτει εννέα αυτοτελείς θεματικές σελίδες με αντίστοιχες διαφάνειες.
- * Οι w02 και w05–w12 έχουν θεματικές σελίδες από τις παρουσιάσεις τους (units/slideWeeks.js).
- * Η w04 έχει υλικό μόνο από τον Οδηγό Μελέτης, γιατί η παρουσίασή της δεν διαβάστηκε ακόμη (units/guideWeeks.js).
+ * Οι w02 και w04–w12 έχουν θεματικές σελίδες από τις παρουσιάσεις τους (units/slideWeeks.js).
  * Οι w03 και w13 μένουν ως outline: είναι εκτός εξεταστέας ύλης.
  */
 import { course } from './course.js'
@@ -10,9 +9,8 @@ import { topics as topicIdentities } from './topics.js'
 import { study } from './study.js'
 import { studyGuideOutline } from './studyGuideOutline.js'
 import { week1Lesson } from './units/w01.js'
-import { guideWeeks } from './units/guideWeeks.js'
 import { slideWeeks } from './units/slideWeeks.js'
-import { bookChapter, exam } from './exam.js'
+import { exam } from './exam.js'
 
 const outlineByUnit = new Map(studyGuideOutline.map((entry) => [entry.unit, entry]))
 const unitById = new Map(course.units.map((unit) => [unit.id, unit]))
@@ -81,7 +79,6 @@ const questionsById = byId(study.quizQuestions)
 const examById = byId(week1Lesson.examQuestions)
 const trapsById = byId(week1Lesson.traps)
 
-const PARTIAL_NOTE = 'Υπάρχουν μόνο όσα τεκμηριώνει ο Οδηγός Μελέτης. Η εξέταση βασίζεται στην παρουσίαση της εβδομάδας, που δεν έχει προστεθεί ακόμα: διάβασέ την πρώτα από την πλατφόρμα.'
 const OUT_NOTE = 'Εκτός ύλης της τελικής εξέτασης, σύμφωνα με την ανακοίνωση της διδάσκουσας.'
 
 const accentAt = (index) => ['sky', 'emerald', 'violet'][index % 3]
@@ -98,25 +95,6 @@ function slideLesson(week, topicId) {
     flashcards: content.flashcards.map((card) => card.id),
     lessonQuizIds: content.quizQuestions.map((question) => question.id),
     ...pick(content, ['sections', 'examQuestions', 'progressChecklist', 'traps', 'memoryHackLines', 'sourceNote']),
-  }
-}
-
-/** Θεωρία, κάρτες, κουίζ και λίστα ελέγχου μιας εβδομάδας που στηρίζεται στον Οδηγό. */
-function guideLesson(unitId) {
-  const week = guideWeeks[unitId]
-  if (!week) return {}
-  return {
-    sections: week.sections,
-    categoryId: week.category.id,
-    flashcards: week.flashcards.map((card) => card.id),
-    lessonQuizIds: week.quizQuestions.map((question) => question.id),
-    examQuestions: week.examQuestions,
-    progressChecklist: [
-      'Διάβασα ολόκληρη την παρουσίαση της εβδομάδας από την πλατφόρμα',
-      `Διάβασα τη σύνοψη του κεφαλαίου: ${bookChapter(unitId)}`,
-      week.exercise,
-      'Απάντησα από μνήμης, γραπτά, στις ερωτήσεις ανάπτυξης της εβδομάδας',
-    ],
   }
 }
 
@@ -152,8 +130,7 @@ export const topics = Object.freeze(topicIdentities.map((topic) => {
     keywords: outline.keywords,
     sourcePage: outline.sourcePage,
     accent: accentAt(unit.order - 1),
-    ...guideLesson(topic.unit),
-    sourceNote: [exam.units[topic.unit].scope === 'out' ? OUT_NOTE : PARTIAL_NOTE, outline.sourceNote].filter(Boolean).join(' '),
+    sourceNote: [OUT_NOTE, outline.sourceNote].filter(Boolean).join(' '),
   }
   return Object.freeze({ ...topic, title: unit.title, lesson: Object.freeze(lesson) })
 }))

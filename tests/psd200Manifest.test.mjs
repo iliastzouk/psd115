@@ -14,6 +14,7 @@ import { PPT_DECK_REGISTRY } from '../content/courses/slideDeckRegistry.js'
 /** Οι εβδομάδες από παρουσίαση (μορφή slideWeek): πλήθος διαφανειών του αρχείου και θεμάτων. */
 const SLIDE_WEEKS = {
   w02: { slides: 37, topics: 8 },
+  w04: { slides: 52, topics: 6 },
   w05: { slides: 52, topics: 5 },
   w06: { slides: 39, topics: 5 },
   w07: { slides: 48, topics: 5 },
@@ -93,26 +94,11 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     }
   })
 
-  test('οι εβδομάδες από τον Οδηγό: κάθε απάντηση έχει σελίδα και δηλώνεται ότι λείπει η παρουσίαση', () => {
-    const page = /\(Οδηγός Μελέτης, σελ\. \d+(–\d+)?\)/
-    const guideUnits = psd200.units.map((unit) => unit.id).filter((id) => ![...FROM_PRESENTATION, 'w03', 'w13'].includes(id))
-    for (const id of guideUnits) {
-      const { lesson } = psd200.topics.find((topic) => topic.unit === id)
-      const own = (list) => list.filter((item) => item.id.startsWith(`${id}-`))
-      const cards = own(psd200.study.flashcards)
-      const questions = own(psd200.study.quizQuestions)
-      const open = psd200.study.examQuestions[id]()
-      assert.equal(psd200.exam.units[id].material, 'partial')
-      assert.match(lesson.sourceNote, /παρουσίαση της εβδομάδας, που δεν έχει προστεθεί ακόμα/, id)
-      assert.ok(cards.every((card) => page.test(card.back)), id)
-      assert.ok(questions.every((question) => page.test(question.explanation)), id)
-      assert.ok(open.every((question) => page.test(question.idealAnswer) && /Συμπλήρωσε από την παρουσίαση ή το βιβλίο:/.test(question.idealAnswer)), id)
-      assert.deepEqual(lesson.flashcards, cards.map((card) => card.id))
-      assert.deepEqual(lesson.lessonQuizIds, questions.map((question) => question.id))
-      assert.deepEqual(new Set(questions.map((question) => question.type)), new Set(['mcq', 'tf']))
-      const answers = questions.filter((question) => question.type === 'tf').map((question) => question.correctIndex)
-      assert.ok(answers.includes(0) && answers.includes(1), `${id}: και σωστές και λάθος προτάσεις`)
-    }
+  test('κάθε εβδομάδα εντός ύλης έχει πλήρες υλικό από την παρουσίασή της', () => {
+    const inScope = Object.entries(psd200.exam.units).filter(([, unit]) => unit.scope === 'in')
+    assert.equal(inScope.length, 11)
+    assert.ok(inScope.every(([, unit]) => unit.material === 'full'))
+    assert.match(psd200.exam.units.w04.reading, /κεφ\. 4 .*κεφ\. 5, σελ\. 221–237/)
   })
 
   test('ο πίνακας των εβδομάδων από παρουσίαση συμφωνεί με το μάθημα και με την ετικέτα «πλήρες υλικό»', () => {
