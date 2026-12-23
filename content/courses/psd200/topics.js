@@ -1,6 +1,6 @@
 /**
  * PSD200 — canonical topic identities.
- * Όσες εβδομάδες έχουν παρουσίαση (w01, w02) χωρίζονται σε αυτοτελείς θεματικές σελίδες, κάτω από την ίδια εβδομαδιαία unit.
+ * Όσες εβδομάδες έχουν παρουσίαση χωρίζονται σε αυτοτελείς θεματικές σελίδες, κάτω από την ίδια εβδομαδιαία unit.
  */
 export const topics = Object.freeze([
   { id: 'developmental-psychology-intro', unit: 'w01', title: 'Αντικείμενο και στόχοι της αναπτυξιακής επιστήμης' },
@@ -22,7 +22,11 @@ export const topics = Object.freeze([
   { id: 'bronfenbrenner-bioecological', unit: 'w02', title: 'Βιο-οικολογικό μοντέλο: Bronfenbrenner' },
   { id: 'prenatal-development-birth', unit: 'w03' },
   { id: 'infant-physical-development', unit: 'w04' },
-  { id: 'infant-cognitive-development', unit: 'w05' },
+  { id: 'infant-cognitive-development', unit: 'w05', title: 'Πώς σκέφτεται το βρέφος: η μεγάλη αντιπαράθεση' },
+  { id: 'infant-sensorimotor-substages', unit: 'w05', title: 'Τα έξι αισθητηριοκινητικά υποστάδια του Piaget' },
+  { id: 'object-permanence', unit: 'w05', title: 'Μονιμότητα των αντικειμένων και «σφάλμα Α όχι Β»' },
+  { id: 'infant-conceptual-development', unit: 'w05', title: 'Φυσικός κόσμος, αριθμός, αιτιότητα και κατηγορίες' },
+  { id: 'infant-attention-memory', unit: 'w05', title: 'Προσοχή και μνήμη στη βρεφική ηλικία' },
   { id: 'infant-social-personality-development', unit: 'w06' },
   { id: 'preschool-physical-cognitive-development', unit: 'w07' },
   { id: 'preschool-social-personality-development', unit: 'w08' },
