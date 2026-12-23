@@ -50,7 +50,11 @@ export const topics = Object.freeze([
   { id: 'middle-childhood-emotions-morality', unit: 'w10', title: 'Συναισθήματα και ηθική: Piaget και Kohlberg' },
   { id: 'middle-childhood-peers-bullying', unit: 'w10', title: 'Συνομήλικοι και σχολικός εκφοβισμός' },
   { id: 'middle-childhood-friendship-family', unit: 'w10', title: 'Φιλία, γονείς και διαζύγιο' },
-  { id: 'adolescent-physical-cognitive-development', unit: 'w11' },
+  { id: 'adolescent-physical-cognitive-development', unit: 'w11', title: 'Εφηβεία: κοινωνία και πρώτες θεωρίες' },
+  { id: 'adolescent-puberty', unit: 'w11', title: 'Ήβη: πορεία, μηχανισμός και χρόνος' },
+  { id: 'adolescent-brain-health', unit: 'w11', title: 'Εγκέφαλος, κίνδυνοι και υγεία στην εφηβεία' },
+  { id: 'adolescent-cognition', unit: 'w11', title: 'Η σκέψη στην εφηβεία: Piaget, Vygotsky, επεξεργασία πληροφοριών' },
+  { id: 'adolescent-moral-development', unit: 'w11', title: 'Ηθική ανάπτυξη στην εφηβεία: Kohlberg και Gilligan' },
   { id: 'adolescent-social-personality-development', unit: 'w12' },
   { id: 'special-topics', unit: 'w13' },
 ].map(Object.freeze))
