@@ -4,6 +4,7 @@ import { week5 } from './w05.js'
 import { week6 } from './w06.js'
 import { week7 } from './w07.js'
 import { week8 } from './w08.js'
+import { week9 } from './w09.js'
 
 export const slideWeeks = Object.freeze({
   w02: week2,
@@ -11,4 +12,5 @@ export const slideWeeks = Object.freeze({
   w06: week6,
   w07: week7,
   w08: week8,
+  w09: week9,
 })
