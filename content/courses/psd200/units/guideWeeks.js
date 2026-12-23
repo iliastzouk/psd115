@@ -1,10 +1,9 @@
 /** Οι εβδομάδες του PSD200 με υλικό μόνο από τον Οδηγό Μελέτης, μέχρι να δοθεί η παρουσίασή τους. Οι w03 και w13 λείπουν: είναι εκτός εξεταστέας ύλης. */
 import { week4 } from './w04.js'
-import { week10 } from './w10.js'
 import { week11 } from './w11.js'
 import { week12 } from './w12.js'
 
 export const guideWeeks = Object.freeze({
   w04: week4,
-  w10: week10, w11: week11, w12: week12,
+  w11: week11, w12: week12,
 })

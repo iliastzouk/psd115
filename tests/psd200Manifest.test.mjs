@@ -19,6 +19,7 @@ const SLIDE_WEEKS = {
   w07: { slides: 48, topics: 5 },
   w08: { slides: 46, topics: 5 },
   w09: { slides: 57, topics: 4 },
+  w10: { slides: 51, topics: 4 },
 }
 const FROM_PRESENTATION = ['w01', ...Object.keys(SLIDE_WEEKS)]
 
