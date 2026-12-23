@@ -55,6 +55,10 @@ export const topics = Object.freeze([
   { id: 'adolescent-brain-health', unit: 'w11', title: 'Εγκέφαλος, κίνδυνοι και υγεία στην εφηβεία' },
   { id: 'adolescent-cognition', unit: 'w11', title: 'Η σκέψη στην εφηβεία: Piaget, Vygotsky, επεξεργασία πληροφοριών' },
   { id: 'adolescent-moral-development', unit: 'w11', title: 'Ηθική ανάπτυξη στην εφηβεία: Kohlberg και Gilligan' },
-  { id: 'adolescent-social-personality-development', unit: 'w12' },
+  { id: 'adolescent-social-personality-development', unit: 'w12', title: 'Συναισθήματα και ρύθμιση στην εφηβεία' },
+  { id: 'adolescent-peers', unit: 'w12', title: 'Φιλίες, κλίκες και παρέες' },
+  { id: 'adolescent-sexuality', unit: 'w12', title: 'Σεξουαλική ανάπτυξη και ταυτότητα' },
+  { id: 'adolescent-parents-identity', unit: 'w12', title: 'Γονείς και ταυτότητα: Erikson, Marcia, Berry' },
+  { id: 'adolescent-health-wellbeing', unit: 'w12', title: 'Ψυχική υγεία και θετική ανάπτυξη των εφήβων' },
   { id: 'special-topics', unit: 'w13' },
 ].map(Object.freeze))
