@@ -8,6 +8,7 @@ import { COURSES } from '../content/courses/index.js'
 import { checkCourseContent } from '../src/core/content/courseContract.js'
 import { deriveCatalog, deriveStudyContent, deriveTopicSlides } from '../src/core/content/registry.js'
 import { studyGuideOutline } from '../content/courses/psd200/studyGuideOutline.js'
+import { slideWeeks } from '../content/courses/psd200/units/slideWeeks.js'
 import { PPT_DECK_REGISTRY } from '../content/courses/slideDeckRegistry.js'
 
 describe('PSD200 · δομικό manifest και περιεχόμενο 1ης εβδομάδας', () => {
@@ -21,8 +22,9 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     assert.deepEqual(psd200.units.map((unit) => unit.id), Array.from({ length: 13 }, (_, i) => `w${String(i + 1).padStart(2, '0')}`))
   })
 
-  test('κάθε εβδομάδα έχει τουλάχιστον ένα canonical topic και η 1η εβδομάδα χωρίζεται σε εννέα θέματα', () => {
-    assert.equal(psd200.topics.length, 21)
+  test('κάθε εβδομάδα έχει τουλάχιστον ένα canonical topic και η 1η χωρίζεται σε εννέα θέματα, η 2η σε οκτώ', () => {
+    assert.equal(psd200.topics.length, 28)
+    assert.equal(psd200.topics.filter((topic) => topic.unit === 'w02').length, 8)
     assert.equal(psd200.topics.filter((topic) => topic.unit === 'w01').length, 9)
     assert.deepEqual([...new Set(psd200.topics.map((topic) => topic.unit))], psd200.units.map((unit) => unit.id))
     assert.ok(psd200.units.every((unit) => !unit.legacy))
@@ -48,8 +50,9 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
 
   test('κάθε topic έχει τίτλο και source-backed manifest lesson outline', () => {
     assert.ok(psd200.topics.every((topic) => typeof topic.title === 'string' && topic.title.length > 0))
-    assert.ok(psd200.topics.filter((topic) => topic.unit !== 'w01').every((topic) => topic.lesson?.intro && topic.lesson?.focusAreas?.length && topic.lesson?.keywords?.length))
-    assert.deepEqual(psd200.topics.filter((topic) => topic.unit !== 'w01').map((topic) => topic.lesson.sourcePage), studyGuideOutline.slice(1).map((entry) => entry.sourcePage))
+    const outlined = psd200.topics.filter((topic) => !['w01', 'w02'].includes(topic.unit))
+    assert.ok(outlined.every((topic) => topic.lesson?.intro && topic.lesson?.focusAreas?.length && topic.lesson?.keywords?.length))
+    assert.deepEqual(outlined.map((topic) => topic.lesson.sourcePage), studyGuideOutline.slice(2).map((entry) => entry.sourcePage))
   })
 
   test('η 1η εβδομάδα έχει εννέα αυτοτελή μαθήματα και όλο το υλικό μελέτης κατανέμεται χωρίς απώλειες', () => {
@@ -66,11 +69,71 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     assert.ok(week1.flatMap((topic) => topic.lesson.lessonQuizIds).every((id) => psd200.study.quizQuestions.some((question) => question.id === id)))
   })
 
-  test('οι υπόλοιπες εβδομάδες διατηρούν outline χωρίς να προσποιούνται ότι έχουν έτοιμο υλικό', () => {
-    for (const id of psd200.units.map((unit) => unit.id).filter((id) => id !== 'w01')) {
+  test('οι εβδομάδες εκτός εξεταστέας ύλης (w03, w13) μένουν outline και το δηλώνουν', () => {
+    for (const id of ['w03', 'w13']) {
       assert.deepEqual(psd200.study.unitCategories[id], [])
       assert.deepEqual(psd200.study.examQuestions[id](), [])
+      assert.deepEqual(psd200.exam.units[id], { scope: 'out' })
+      assert.match(psd200.topics.find((topic) => topic.unit === id).lesson.sourceNote, /^Εκτός ύλης της τελικής εξέτασης/)
     }
+  })
+
+  test('οι εβδομάδες από τον Οδηγό: κάθε απάντηση έχει σελίδα και δηλώνεται ότι λείπει η παρουσίαση', () => {
+    const page = /\(Οδηγός Μελέτης, σελ\. \d+(–\d+)?\)/
+    const guideUnits = psd200.units.map((unit) => unit.id).filter((id) => !['w01', 'w02', 'w03', 'w13'].includes(id))
+    for (const id of guideUnits) {
+      const { lesson } = psd200.topics.find((topic) => topic.unit === id)
+      const own = (list) => list.filter((item) => item.id.startsWith(`${id}-`))
+      const cards = own(psd200.study.flashcards)
+      const questions = own(psd200.study.quizQuestions)
+      const open = psd200.study.examQuestions[id]()
+      assert.equal(psd200.exam.units[id].material, 'partial')
+      assert.match(lesson.sourceNote, /παρουσίαση της εβδομάδας, που δεν έχει προστεθεί ακόμα/, id)
+      assert.ok(cards.every((card) => page.test(card.back)), id)
+      assert.ok(questions.every((question) => page.test(question.explanation)), id)
+      assert.ok(open.every((question) => page.test(question.idealAnswer) && /Συμπλήρωσε από την παρουσίαση ή το βιβλίο:/.test(question.idealAnswer)), id)
+      assert.deepEqual(lesson.flashcards, cards.map((card) => card.id))
+      assert.deepEqual(lesson.lessonQuizIds, questions.map((question) => question.id))
+      assert.deepEqual(new Set(questions.map((question) => question.type)), new Set(['mcq', 'tf']))
+      const answers = questions.filter((question) => question.type === 'tf').map((question) => question.correctIndex)
+      assert.ok(answers.includes(0) && answers.includes(1), `${id}: και σωστές και λάθος προτάσεις`)
+    }
+  })
+
+  test('η 2η εβδομάδα: όλες οι διαφάνειες μία φορά και κάθε απάντηση δηλώνει την πηγή της', () => {
+    const topics = psd200.topics.filter((topic) => topic.unit === 'w02')
+    const content = topics.map((topic) => slideWeeks.w02.topics[topic.id])
+    assert.deepEqual(Object.keys(slideWeeks.w02.topics), topics.map((topic) => topic.id))
+    assert.deepEqual(content.flatMap((topic) => topic.slides).sort((a, b) => a - b), Array.from({ length: 37 }, (_, i) => i + 1))
+    assert.equal(psd200.exam.units.w02.material, 'full')
+
+    const source = /\(.*(Διαφάνει(α|ες) \d+|Οδηγός Μελέτης, σελ\. \d+).*\)$/
+    const own = (list) => list.filter((item) => item.id.startsWith('w02-')).map((item) => item.id)
+    for (const [index, topic] of content.entries()) {
+      const { lesson, id } = topics[index]
+      assert.ok(topic.flashcards.length >= 7 && topic.quizQuestions.length >= 5 && topic.examQuestions.length >= 1, id)
+      assert.ok(lesson.sections.length && lesson.progressChecklist.length, id)
+      assert.ok(topic.flashcards.every((card) => source.test(card.back)), id)
+      assert.ok(topic.quizQuestions.every((question) => source.test(question.explanation)), id)
+      assert.ok(topic.examQuestions.every((question) => source.test(question.idealAnswer)), id)
+      // Κάθε παραπομπή σε διαφάνεια δείχνει διαφάνεια που υπάρχει στην παρουσίαση.
+      const refs = JSON.stringify(topic).match(/Διαφάνει(?:α|ες) [\d–, ]+/g).flatMap((ref) => ref.match(/\d+/g).map(Number))
+      assert.ok(refs.every((slide) => slide >= 1 && slide <= 37), id)
+      for (const question of topic.quizQuestions) assert.equal(new Set(question.options).size, question.type === 'mcq' ? 4 : 2, question.id)
+    }
+    // Τίποτα της εβδομάδας δεν μένει έξω από τα θέματά της.
+    assert.deepEqual(topics.flatMap((topic) => topic.lesson.flashcards), own(psd200.study.flashcards))
+    assert.deepEqual(topics.flatMap((topic) => topic.lesson.lessonQuizIds), own(psd200.study.quizQuestions))
+    const answers = psd200.study.quizQuestions.filter((q) => q.id.startsWith('w02-') && q.type === 'tf').map((q) => q.correctIndex)
+    const share = answers.filter((answer) => answer === 0).length / answers.length
+    assert.ok(share >= 0.35 && share <= 0.65, 'ισορροπία Σωστό / Λάθος')
+  })
+
+  test('οι τέσσερις μεγάλες θεωρίες ακολουθούν την παρουσίαση και δηλώνεται η διαφορά από τον Οδηγό', () => {
+    const card = (id) => psd200.study.flashcards.find((item) => item.id === id).back
+    assert.match(card('w02-fc-06'), /συμπεριφορική/)
+    assert.doesNotMatch(card('w02-fc-06'), /κοινωνική μάθηση/)
+    assert.match(card('w02-fc-15'), /Οδηγός.*κοινωνική μάθηση/)
   })
 
   test('η 1η εβδομάδα αντιστοιχίζει κάθε θεματική στις αντίστοιχες διαφάνειες του ίδιου deck', () => {

@@ -129,11 +129,13 @@ describe('selectStudyMaterial(scope) και adapter', () => {
     const b = selectStudyMaterial({ kind: 'unit', courseId: 'psd115', unitId: 'k2', source: 'topic' })
     assert.equal(a, b)
   })
-  test('PSD200: πλήρες υλικό μόνο στην 1η εβδομάδα· οι άλλες εβδομάδες μένουν κενές', () => {
+  test('PSD200: κάθε εβδομάδα εντός εξεταστέας ύλης έχει υλικό· οι w03 και w13 (εκτός ύλης) μένουν κενές', () => {
     const w01 = selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: 'w01' })
     assert.deepEqual([w01.categories.length, w01.flashcards.length, w01.quizQuestions.length, w01.examQuestions.length], [6, 42, 24, 9])
     for (const unit of psd200Course.units.filter((u) => u.id !== 'w01')) {
-      assert.ok(isEmpty(selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: unit.id })), unit.id)
+      const material = selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: unit.id })
+      if (['w03', 'w13'].includes(unit.id)) assert.ok(isEmpty(material), unit.id)
+      else assert.ok(material.flashcards.length >= 7 && material.quizQuestions.length >= 6 && material.examQuestions.length >= 1, unit.id)
     }
     assert.equal(selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: 'unknown' }), EMPTY_MATERIAL)
     assert.deepEqual(studyScope(resolveUrl('/study/quiz?scope=psd200')), { kind: 'course', courseId: 'psd200' })

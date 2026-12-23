@@ -12,6 +12,9 @@
  *                   flashcards, lessonQuizIds, progressChecklist, traps, memoryHackLines,
  *                   examQuestions, pptRange, accent }
  *     docs:       [{ id, unit, kind, path, provenance }]  path σχετικό με το public/
+ *     exam?:      { source, closedNotes, openQuestions, guidance: string[],
+ *                   units: { [unitId]: { scope: 'in', material: 'full' | 'partial', reading } | { scope: 'out' } } }
+ *                 εξεταστέα ύλη και μορφή της τελικής εξέτασης· η ημερομηνία μένει στο academic registry
  *     slides?:    { decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }
  *     provenance: { origin: 'original', license: 'own', author }
  *               | { origin: 'licensed', source, license | permission, attribution }
@@ -23,7 +26,7 @@
  * ελέγχονται έναντι του study του ίδιου μαθήματος.
  */
 
-export const MANIFEST_KEYS = Object.freeze(['id', 'terms', 'units', 'topics', 'study', 'docs', 'slides', 'provenance'])
+export const MANIFEST_KEYS = Object.freeze(['id', 'terms', 'units', 'topics', 'study', 'exam', 'docs', 'slides', 'provenance'])
 const REQUIRED = ['id', 'units', 'topics', 'study', 'docs', 'provenance']
 const UNIT_KEYS = ['id', 'order', 'label', 'title', 'kind', 'legacy']
 const TOPIC_KEYS = ['id', 'unit', 'legacySlug', 'title', 'lesson']
@@ -33,6 +36,8 @@ const LESSON_KEYS = ['intro', 'sections', 'focusAreas', 'keywords', 'sourceNote'
 const LESSON_SECTION_KEYS = ['id', 'title', 'body']
 const LESSON_TRAP_KEYS = ['id', 'wrong', 'correct']
 const LESSON_EXAM_KEYS = ['id', 'question', 'idealAnswer']
+const EXAM_KEYS = ['source', 'closedNotes', 'openQuestions', 'guidance', 'units']
+const EXAM_UNIT_KEYS = { in: ['scope', 'material', 'reading'], out: ['scope'] }
 const TERM_KEYS = ['unit', 'units', 'unitShort']
 const QUESTION_TYPES = new Set(['mcq', 'tf'])
 
@@ -178,6 +183,9 @@ export function checkCourseContent(m) {
   if (!isObj(s)) err('study: αναμενόταν αντικείμενο')
   else checkStudy(s, unitIds, err, unknownKeys, texts)
 
+  // --- Τελική εξέταση (προαιρετικά) ---
+  if ('exam' in m) checkExam(m.exam, unitIds, s, err, unknownKeys, texts)
+
   // --- Έγγραφα ---
   if (!Array.isArray(m.docs)) err('docs: αναμενόταν πίνακας')
   const docIds = new Set()
@@ -315,6 +323,30 @@ function checkProvenance(p, where, err) {
     if (!isText(p.attribution)) err(`${where} licensed: λείπει το «attribution»`)
   } else if (typeof p.reviewed !== 'boolean') {
     err(`${where} legacy: αναμενόταν «reviewed» (true | false)`)
+  }
+}
+
+function checkExam(exam, unitIds, study, err, unknownKeys, texts) {
+  if (!isObj(exam)) return err('exam: αναμενόταν αντικείμενο')
+  unknownKeys(exam, EXAM_KEYS, 'exam')
+  texts(exam, ['source'], 'exam')
+  if (typeof exam.closedNotes !== 'boolean') err('exam: το closedNotes πρέπει να είναι true ή false')
+  if (!Number.isInteger(exam.openQuestions) || exam.openQuestions < 1) err('exam: το openQuestions πρέπει να είναι θετικός ακέραιος')
+  if (!Array.isArray(exam.guidance) || !exam.guidance.length || !exam.guidance.every(isText)) err('exam: το guidance πρέπει να είναι μη κενός πίνακας κειμένων')
+  if (!isObj(exam.units)) return err('exam.units: αναμενόταν αντικείμενο')
+  for (const u of Object.keys(exam.units)) if (!unitIds.has(u)) err(`exam.units: άγνωστη unit «${u}»`)
+  for (const u of unitIds) {
+    const w = `exam.units «${u}»`
+    const entry = exam.units[u]
+    if (!Object.hasOwn(exam.units, u)) err(`exam.units: λείπει η unit «${u}»`)
+    else if (!isObj(entry) || !Object.hasOwn(EXAM_UNIT_KEYS, entry.scope)) err(`${w}: άκυρο scope (in | out)`)
+    else {
+      unknownKeys(entry, EXAM_UNIT_KEYS[entry.scope], w)
+      if (entry.scope === 'out') continue
+      if (!['full', 'partial'].includes(entry.material)) err(`${w}: άκυρο material (full | partial)`)
+      texts(entry, ['reading'], w)
+      if (!list(study?.unitCategories?.[u]).length) err(`${w}: εντός ύλης χωρίς κατηγορίες μελέτης`)
+    }
   }
 }
 

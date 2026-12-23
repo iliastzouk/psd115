@@ -1,13 +1,17 @@
 import { Link } from 'react-router-dom'
-import { courseIdentity, courseUnits } from '../core/routing/navigation.js'
+import { courseFinalExam, courseIdentity, courseUnits } from '../core/routing/navigation.js'
 import { unitPresentation } from './routing/coursePresentation.js'
-import { getContentCourse } from '../core/routing/catalog.js'
+import { getContentCourse, getCourseExam } from '../core/routing/catalog.js'
+import ExamPanel from '../components/ExamPanel.jsx'
+import { unitMaterialLabel } from '../components/examDisplay.js'
 import { APP_NAME } from '../layouts/courseNav.js'
 import { termPath } from '../core/routing/paths.js'
 
 /** Αρχική μαθήματος με περιεχόμενο (`/:courseId`): οι units προέρχονται από την ακαδημαϊκή δομή (course.js). */
 export default function Home({ courseId }) {
   const course = courseIdentity(courseId)
+  const exam = getCourseExam(courseId)
+  const units = courseUnits(courseId)
   const unitTerm = getContentCourse(courseId)?.course.terms?.units ?? 'Ενότητες'
   return (
     <div className="space-y-8 animate-[fadeIn_0.4s_ease-out]">
@@ -32,10 +36,13 @@ export default function Home({ courseId }) {
         </div>
       ) : null}
 
+      {exam ? <ExamPanel courseId={courseId} exam={exam} finalExam={courseFinalExam(courseId)} /> : null}
+
       <section>
         <h2 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-3">{unitTerm}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {courseUnits(courseId).map((u) => {
+        {/* Τέσσερις στήλες μόνο όσο οι units είναι λίγες: με πολλές, οι μεγάλοι τίτλοι δεν χωρούν στις στενές κάρτες. */}
+        <div className={`grid gap-3 sm:grid-cols-2 ${units.length > 4 ? '' : 'lg:grid-cols-4'}`}>
+          {units.map((u) => {
             const look = unitPresentation(courseId, u.unitId)
             return (
               <Link
@@ -43,7 +50,7 @@ export default function Home({ courseId }) {
                 to={u.path}
                 className={`block rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm ${look?.card ?? 'hover:border-teal-400'} transition group`}
               >
-                <p className={`text-xs font-medium ${look?.badge ?? 'text-teal-600 dark:text-teal-400'}`}>Διαθέσιμο</p>
+                <p className={`text-xs font-medium ${look?.badge ?? 'text-teal-600 dark:text-teal-400'}`}>{unitMaterialLabel(exam?.units[u.unitId])}</p>
                 <p className={`text-lg font-bold text-slate-900 dark:text-white mt-1 ${look?.heading ?? ''}`}>
                   {u.label} — {u.title}
                 </p>

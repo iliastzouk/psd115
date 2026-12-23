@@ -75,3 +75,12 @@ export function deriveStudyContent(manifests) {
     ),
   )
 }
+
+/**
+ * Εξεταστέα ύλη και μορφή τελικής εξέτασης ανά μάθημα· μόνο για όσα τη δηλώνουν.
+ * @param {readonly object[]} manifests
+ * @returns {Readonly<Record<string, object>>}
+ */
+export function deriveExams(manifests) {
+  return Object.freeze(Object.fromEntries(indexById(manifests).filter((m) => m.exam).map((m) => [m.id, m.exam])))
+}

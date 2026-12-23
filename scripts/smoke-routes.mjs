@@ -10,6 +10,7 @@
  *  2. Ελέγχει τον κύκλο προστασίας προόδου: εξαγωγή → αλλοίωση → απόρριψη άκυρου αρχείου →
  *     εισαγωγή με προεπισκόπηση και backup → reset του μαθήματος με backup (Φάση 6a: νέα μορφή study-progress).
  *  3. Ανακάτεμα επιλογών: απαντά με βάση το κείμενο της σωστής επιλογής και ελέγχει ότι μετράει σωστά.
+ *  4. Προετοιμασία εξέτασης (PSD200): πρόγραμμα ημερών με σταθερό ρολόι, προσομοίωση από έναρξη ως αποτέλεσμα και πρόοδο.
  *
  * Προϋπόθεση: `npm run build` (χρησιμοποιεί το dist/ μέσω `vite preview`).
  * Browser: ο Chromium του Playwright· αλλιώς όρισε PLAYWRIGHT_CHROMIUM_EXECUTABLE.
@@ -499,6 +500,50 @@ const beforeShuffle = failures.length
   console.log(
     `${failures.length > beforeShuffle ? '✗' : '✓'} Ανακάτεμα επιλογών: ${answered} ερωτήσεις κουίζ (${mcqNotAtOriginalSlot}/${mcqCount} MCQ σε νέα θέση) · ${lessonChecked} mini κουίζ μαθημάτων`,
   )
+}
+
+// ---------- 4. Προετοιμασία εξέτασης: πρόγραμμα ημερών και προσομοίωση ----------
+const beforeExam = failures.length
+{
+  const { psd200 } = await imp('content/courses/psd200/index.js')
+  const byId = new Map(psd200.study.quizQuestions.map((q) => [q.id, q]))
+  const context = await browser.newContext({ locale: 'el-GR', timezoneId: 'Europe/Athens' })
+  await context.addInitScript(() => localStorage.setItem('psd115-disclaimer-v1', '1'))
+  const page = await context.newPage()
+  page.on('pageerror', (e) => fail(`εξέταση: σφάλμα JS: ${e.message}`))
+  await context.clock.setFixedTime(new Date('2026-12-23T08:00:00Z'))
+
+  await page.goto(BASE + '/psd200', { waitUntil: 'networkidle' })
+  await page.getByRole('link', { name: 'Πρόγραμμα ως την εξέταση' }).click()
+  await page.getByTestId('study-plan').waitFor({ timeout: 5000 }).catch(() => fail('εξέταση: δεν άνοιξε το πρόγραμμα'))
+  const planText = (await page.getByTestId('study-plan').textContent().catch(() => '')) ?? ''
+  if (!/Απομένουν 28 ημέρες/.test(planText) || !/Διαβασμένες εβδομάδες: 0 από 11/.test(planText)) fail('εξέταση: λάθος ημέρες ή εβδομάδες στο πρόγραμμα')
+  if ((await page.getByTestId('plan-days').locator('li').count()) !== 27) fail('εξέταση: το πρόγραμμα δεν έχει και τις 28 ημέρες')
+  if (!/Μελέτη: 1η Εβδομάδα/.test((await page.getByTestId('plan-today').textContent()) ?? '')) fail('εξέταση: η πρώτη ημέρα δεν αρχίζει από την 1η εβδομάδα')
+
+  await page.goto(BASE + '/study/exam?scope=psd200', { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Έναρξη προσομοίωσης' }).click()
+  const names = await page.locator('main fieldset').evaluateAll((sets) => sets.map((set) => set.querySelector('input').name))
+  if (names.length !== 30) fail(`εξέταση: ${names.length} κλειστές ερωτήσεις αντί για 30`)
+  // Πρώτη λάθος, δεύτερη αναπάντητη, οι υπόλοιπες σωστές.
+  for (const [i, id] of names.entries()) {
+    if (i === 1) continue
+    const q = byId.get(id)
+    const text = i === 0 ? q.options.find((_, k) => k !== q.correctIndex) : q.options[q.correctIndex]
+    await page.locator('main fieldset').nth(i).getByRole('radio', { name: text, exact: true }).check()
+  }
+  if (await page.getByText('Πρότυπη απάντηση', { exact: true }).count()) fail('εξέταση: οι απαντήσεις φαίνονται πριν από την υποβολή')
+  await page.locator('main textarea').first().fill('Δοκιμαστική απάντηση')
+  await page.getByRole('button', { name: 'Υποβολή' }).click()
+  const resultText = (await page.getByTestId('mock-result').textContent().catch(() => '')) ?? ''
+  if (!/28 \/ 30 σωστές/.test(resultText) || !/Λάθος: 1\. Αναπάντητες: 1\./.test(resultText)) fail(`εξέταση: λάθος αποτέλεσμα («${resultText.slice(0, 80)}»)`)
+  if ((await page.getByText('Πρότυπη απάντηση', { exact: true }).count()) !== 2) fail('εξέταση: δεν εμφανίστηκαν δύο πρότυπες απαντήσεις')
+  const events = JSON.parse((await page.evaluate(() => localStorage.getItem('study-progress-events-v1'))) ?? '[]')
+  if (events.length !== 29 || events.filter((e) => e.ok === 1).length !== 28 || !events.every((e) => e.item.startsWith('psd200/'))) fail('εξέταση: η πρόοδος δεν έγραψε 29 απαντήσεις του PSD200')
+  await page.goto(BASE + '/study/review?scope=unit:psd200/w01', { waitUntil: 'networkidle' })
+  if (!(await page.locator('main').textContent())?.includes(byId.get(names[0]).question)) fail('εξέταση: το λάθος δεν μπήκε στην επανάληψη λαθών')
+  await context.close()
+  console.log(`${failures.length > beforeExam ? '✗' : '✓'} Προετοιμασία εξέτασης PSD200: πρόγραμμα 28 ημερών · προσομοίωση 30 κλειστών και 2 ανοιχτών · πρόοδος και λάθη`)
 }
 
 await browser.close()

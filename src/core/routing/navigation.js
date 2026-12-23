@@ -9,6 +9,7 @@
  * τα δεδομένα του (π.χ. τίτλους του lessonNav)· ποτέ ως ταυτότητα ή link.
  */
 import { registry } from '../academic/data/index.js'
+import { getFinalExam } from '../academic/selectors.js'
 import { getContentCourse, getUnit } from './catalog.js'
 import { courseHub } from './courseHub.js'
 import { LEGACY_TOOLS, legacyKeyForTopic } from './legacy.js'
@@ -21,6 +22,9 @@ export function courseIdentity(courseId) {
   if (!course) return null
   return { courseId: course.id, code: course.code, title: course.title, hasContent: Boolean(getContentCourse(courseId)) }
 }
+
+/** Ημερομηνία και ώρα της τελικής εξέτασης από το registry· null αν δεν είναι καταχωρισμένη. */
+export const courseFinalExam = (courseId) => getFinalExam(registry, courseId)
 
 /**
  * Το ενεργό μάθημα μιας επιλυμένης διαδρομής (resolveLocation)· `null` όταν η διαδρομή δεν έχει μάθημα (αρχική

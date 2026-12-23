@@ -1,13 +1,18 @@
 /**
  * PSD200 manifest — 13 εβδομάδες.
  * Η 1η εβδομάδα διαθέτει εννέα αυτοτελείς θεματικές σελίδες με αντίστοιχες διαφάνειες.
- * Οι υπόλοιπες εβδομάδες παραμένουν ως outline μέχρι να δοθεί και να ελεγχθεί το υλικό τους.
+ * Η 2η εβδομάδα έχει οκτώ θεματικές σελίδες από την παρουσίασή της (units/w02.js).
+ * Οι w04–w12 έχουν υλικό μόνο από τον Οδηγό Μελέτης, μέχρι να δοθούν οι παρουσιάσεις τους (βλ. exam.js).
+ * Οι w03 και w13 μένουν ως outline: είναι εκτός εξεταστέας ύλης.
  */
 import { course } from './course.js'
 import { topics as topicIdentities } from './topics.js'
 import { study } from './study.js'
 import { studyGuideOutline } from './studyGuideOutline.js'
 import { week1Lesson } from './units/w01.js'
+import { guideWeeks } from './units/guideWeeks.js'
+import { slideWeeks } from './units/slideWeeks.js'
+import { bookChapter, exam } from './exam.js'
 
 const outlineByUnit = new Map(studyGuideOutline.map((entry) => [entry.unit, entry]))
 const unitById = new Map(course.units.map((unit) => [unit.id, unit]))
@@ -76,6 +81,45 @@ const questionsById = byId(study.quizQuestions)
 const examById = byId(week1Lesson.examQuestions)
 const trapsById = byId(week1Lesson.traps)
 
+const PARTIAL_NOTE = 'Υπάρχουν μόνο όσα τεκμηριώνει ο Οδηγός Μελέτης. Η εξέταση βασίζεται στην παρουσίαση της εβδομάδας, που δεν έχει προστεθεί ακόμα: διάβασέ την πρώτα από την πλατφόρμα.'
+const OUT_NOTE = 'Εκτός ύλης της τελικής εξέτασης, σύμφωνα με την ανακοίνωση της διδάσκουσας.'
+
+const accentAt = (index) => ['sky', 'emerald', 'violet'][index % 3]
+const pick = (source, keys) => Object.fromEntries(keys.filter((key) => key in source).map((key) => [key, source[key]]))
+
+/** Μάθημα ενός topic από εβδομάδα με παρουσίαση (slideWeek). */
+function slideLesson(week, topicId) {
+  const content = week.topics[topicId]
+  if (!content) throw new Error(`PSD200: λείπει το υλικό για «${topicId}»`)
+  return {
+    pptRange: `Διαφάνειες ${formatSlideRange(content.slides)}`,
+    accent: accentAt(Object.keys(week.topics).indexOf(topicId)),
+    categoryId: content.category.id,
+    flashcards: content.flashcards.map((card) => card.id),
+    lessonQuizIds: content.quizQuestions.map((question) => question.id),
+    ...pick(content, ['sections', 'examQuestions', 'progressChecklist', 'traps', 'memoryHackLines', 'sourceNote']),
+  }
+}
+
+/** Θεωρία, κάρτες, κουίζ και λίστα ελέγχου μιας εβδομάδας που στηρίζεται στον Οδηγό. */
+function guideLesson(unitId) {
+  const week = guideWeeks[unitId]
+  if (!week) return {}
+  return {
+    sections: week.sections,
+    categoryId: week.category.id,
+    flashcards: week.flashcards.map((card) => card.id),
+    lessonQuizIds: week.quizQuestions.map((question) => question.id),
+    examQuestions: week.examQuestions,
+    progressChecklist: [
+      'Διάβασα ολόκληρη την παρουσίαση της εβδομάδας από την πλατφόρμα',
+      `Διάβασα τη σύνοψη του κεφαλαίου: ${bookChapter(unitId)}`,
+      week.exercise,
+      'Απάντησα από μνήμης, γραπτά, στις ερωτήσεις ανάπτυξης της εβδομάδας',
+    ],
+  }
+}
+
 export const topics = Object.freeze(topicIdentities.map((topic) => {
   const outline = outlineByUnit.get(topic.unit)
   const unit = unitById.get(topic.unit)
@@ -88,7 +132,7 @@ export const topics = Object.freeze(topicIdentities.map((topic) => {
     const lesson = {
       sections: [section],
       pptRange: `Διαφάνειες ${formatSlideRange(config.slides)}`,
-      accent: ['sky', 'emerald', 'violet'][config.section % 3],
+      accent: accentAt(config.section),
       flashcards: config.flashcards.filter((id) => cardsById.has(id)),
       lessonQuizIds: config.quiz.filter((id) => questionsById.has(id)),
       ...(config.exam ? { examQuestions: config.exam.map((id) => examById.get(id)).filter(Boolean) } : {}),
@@ -99,14 +143,18 @@ export const topics = Object.freeze(topicIdentities.map((topic) => {
     return Object.freeze({ ...topic, lesson: Object.freeze(lesson) })
   }
 
+  const slides = slideWeeks[topic.unit]
+  if (slides) return Object.freeze({ ...topic, lesson: Object.freeze(slideLesson(slides, topic.id)) })
+
   const lesson = {
     intro: outline.summary,
     focusAreas: outline.focus,
     keywords: outline.keywords,
     sourcePage: outline.sourcePage,
-    accent: ['sky', 'emerald', 'violet'][(unit.order - 1) % 3],
+    accent: accentAt(unit.order - 1),
+    ...guideLesson(topic.unit),
+    sourceNote: [exam.units[topic.unit].scope === 'out' ? OUT_NOTE : PARTIAL_NOTE, outline.sourceNote].filter(Boolean).join(' '),
   }
-  if (outline.sourceNote) lesson.sourceNote = outline.sourceNote
   return Object.freeze({ ...topic, title: unit.title, lesson: Object.freeze(lesson) })
 }))
 
@@ -116,6 +164,7 @@ export const psd200 = {
   units: course.units,
   topics,
   study,
+  exam,
   docs: [],
   slides: {
     decks: { w01: 'psd200Week1' },

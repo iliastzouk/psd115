@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useRouteIdentity } from '../core/routing/hooks.js'
-import { getContentCourse, getUnit } from '../core/routing/catalog.js'
+import { getContentCourse, getCourseExam, getUnit } from '../core/routing/catalog.js'
 import { unitTopics } from '../core/routing/navigation.js'
+import { unitMaterialLabel } from './examDisplay.js'
 
 /** Unit landing page from manifest topic titles and source-backed lesson summaries. */
 export default function GenericUnitHome() {
@@ -12,6 +13,7 @@ export default function GenericUnitHome() {
   const unit = getUnit(courseId, unitId)
   if (!content || !unit) return null
 
+  const examUnit = getCourseExam(courseId)?.units[unitId]
   const topics = unitTopics(courseId, unitId)
   const lessons = new Map(content.topics.map((topic) => [topic.id, topic.lesson]))
 
@@ -20,6 +22,7 @@ export default function GenericUnitHome() {
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">{unit.label}</p>
         <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">{unit.title}</h1>
+        {examUnit ? <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{unitMaterialLabel(examUnit)}</p> : null}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {topics.map((topic) => {
