@@ -199,7 +199,7 @@ describe('ημερομηνία και κείμενα εξέτασης', () => {
   test('ετικέτες υλικού και ημερομηνίες στα ελληνικά', () => {
     assert.equal(unitMaterialLabel(undefined), 'Διαθέσιμο')
     assert.equal(unitMaterialLabel(psd200.exam.units.w01), 'Πλήρες υλικό')
-    assert.equal(unitMaterialLabel(psd200.exam.units.w04), 'Βασικά σημεία, χωρίς διαφάνειες')
+    assert.equal(unitMaterialLabel({ scope: 'in', material: 'partial', reading: 'x' }), 'Βασικά σημεία, χωρίς διαφάνειες')
     assert.equal(unitMaterialLabel(psd200.exam.units.w13), 'Εκτός ύλης εξέτασης')
     assert.equal(longDate('2027-01-20'), 'Τετάρτη 20 Ιανουαρίου')
     assert.match(shortDate('2027-01-20'), /^Τετ 20 Ιαν/)

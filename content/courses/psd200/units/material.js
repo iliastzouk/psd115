@@ -1,10 +1,8 @@
 /**
- * Βοηθοί για το υλικό των εβδομάδων του PSD200. Κάθε κάρτα, ερώτηση και απάντηση δηλώνει την πηγή που τη στηρίζει.
- *  - guideMaterial: εβδομάδες ΜΟΝΟ από τον Οδηγό Μελέτης (δεν υπάρχει ακόμα η παρουσίασή τους) → τυπωμένη σελίδα.
- *  - slideMaterial: εβδομάδες από την παρουσίαση → θέση της διαφάνειας στο αρχείο.
+ * Βοηθοί για το υλικό των εβδομάδων του PSD200. Κάθε κάρτα, ερώτηση και απάντηση δηλώνει την πηγή που τη στηρίζει:
+ * τη θέση της διαφάνειας στο αρχείο της παρουσίασης ή, με κείμενο, τη σελίδα του Οδηγού και τη διαφάνεια της τηλεσυνάντησης.
  * Τα ids γράφονται ρητά: δεν αλλάζουν και δεν ξαναχρησιμοποιούνται (ids.ledger.json).
  */
-const guideRef = (pages) => `(Οδηγός Μελέτης, σελ. ${pages})`
 
 /** 9 → «(Διαφάνεια 9)» · '9–10' → «(Διαφάνειες 9–10)» · κείμενο (π.χ. σελίδα του Οδηγού) → όπως είναι. */
 const slideRef = (source) => {
@@ -12,27 +10,15 @@ const slideRef = (source) => {
   return /^[\d–, ]+$/.test(source) ? `(Διαφάνειες ${source})` : `(${source})`
 }
 
-const material = (categoryId, ref) => ({
-  card: (id, front, back, source) => ({ id, categoryId, front, back: `${back} ${ref(source)}` }),
+export const slideMaterial = ({ id: categoryId }) => ({
+  card: (id, front, back, source) => ({ id, categoryId, front, back: `${back} ${slideRef(source)}` }),
   /** Πολλαπλής επιλογής: πρώτα η σωστή· η εφαρμογή ανακατεύει τις επιλογές σε κάθε εμφάνιση. */
   mcq: (id, question, correct, wrong, explanation, source) => ({
-    id, categoryId, type: 'mcq', question, options: [correct, ...wrong], correctIndex: 0, explanation: `${explanation} ${ref(source)}`,
+    id, categoryId, type: 'mcq', question, options: [correct, ...wrong], correctIndex: 0, explanation: `${explanation} ${slideRef(source)}`,
   }),
   tf: (id, question, isTrue, explanation, source) => ({
-    id, categoryId, type: 'tf', question, options: ['Σωστό', 'Λάθος'], correctIndex: isTrue ? 0 : 1, explanation: `${explanation} ${ref(source)}`,
+    id, categoryId, type: 'tf', question, options: ['Σωστό', 'Λάθος'], correctIndex: isTrue ? 0 : 1, explanation: `${explanation} ${slideRef(source)}`,
   }),
-})
-
-export const guideMaterial = (category) => ({
-  ...material(category.id, guideRef),
-  /** Ανάπτυξης: `missing` = τι πρέπει να προστεθεί από την παρουσίαση ή το βιβλίο για πλήρη απάντηση. */
-  open: (id, question, answer, pages, missing) => ({
-    id, question, idealAnswer: `${answer} ${guideRef(pages)}\n\nΣυμπλήρωσε από την παρουσίαση ή το βιβλίο: ${missing}`,
-  }),
-})
-
-export const slideMaterial = (category) => ({
-  ...material(category.id, slideRef),
   open: (id, question, answer, source) => ({ id, question, idealAnswer: `${answer} ${slideRef(source)}` }),
 })
 
