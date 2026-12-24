@@ -545,6 +545,13 @@ const beforeExam = failures.length
   await page.goto(BASE + '/study/review?scope=unit:psd200/w01', { waitUntil: 'networkidle' })
   if (!(await page.locator('main').textContent())?.includes(byId.get(names[0]).question)) fail('εξέταση: το λάθος δεν μπήκε στην επανάληψη λαθών')
 
+  // Δύο μέρες πριν: η προσομοίωση συνοδεύεται από τη συνολική επανάληψη.
+  await context.clock.setFixedTime(new Date('2027-01-18T08:00:00Z'))
+  await page.goto(BASE + '/study/today?scope=psd200', { waitUntil: 'networkidle' })
+  await page.getByTestId('plan-today').getByRole('link', { name: 'Συνολική επανάληψη' }).click().catch(() => fail('εξέταση: το πρόγραμμα δεν δίνει τη συνολική επανάληψη'))
+  if (new URL(page.url()).pathname !== '/psd200/topics/total-review') fail(`εξέταση: η συνολική επανάληψη άνοιξε στο ${page.url()}`)
+  await context.clock.setFixedTime(new Date('2026-12-23T08:00:00Z'))
+
   // Δύο μαθήματα μαζί: η αρχική οδηγεί στη σημερινή μελέτη, και το PSD110 αφήνει ελεύθερες την παραμονή και την ημέρα του PSD200.
   await page.goto(BASE + '/', { waitUntil: 'networkidle' })
   await page.getByRole('link', { name: 'Τι διαβάζω σήμερα' }).click()

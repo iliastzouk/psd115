@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { getContentCourse, getCourseExam } from '../core/routing/catalog.js'
 import { courseFinalExam, courseUnits, reservedExamDays } from '../core/routing/navigation.js'
 import { selectStudyMaterial } from '../core/study/scope.js'
-import { buildStudyPlan, unitDone } from '../core/study/studyPlan.js'
+import { buildStudyPlan, unitDone, unitRequirements } from '../core/study/studyPlan.js'
 
 /** Το πρόγραμμα ενός μαθήματος που δηλώνει `exam`, από την πρόοδό του. Μόνο ανάγνωση. */
 export function useCoursePlan(courseId, progress, today) {
@@ -13,11 +13,10 @@ export function useCoursePlan(courseId, progress, today) {
     id: unitId,
     done: unitDone({
       courseId,
-      cards: selectStudyMaterial({ kind: 'unit', courseId, unitId }).flashcards.map((card) => card.id),
-      topics: getContentCourse(courseId).topics.filter((topic) => topic.unit === unitId).map((topic) => ({ id: topic.id, items: topic.lesson?.progressChecklist?.length ?? 0 })),
+      ...unitRequirements({ exam, unitId, cards: selectStudyMaterial({ kind: 'unit', courseId, unitId }).flashcards, topics: getContentCourse(courseId).topics }),
       progress,
     }),
-  })), [units, courseId, progress])
+  })), [units, exam, courseId, progress])
   const plan = useMemo(
     () => buildStudyPlan({ today, examDate: finalExam?.date ?? null, units: states, reserved: reservedExamDays(courseId) }),
     [today, finalExam?.date, states, courseId],

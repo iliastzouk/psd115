@@ -12,10 +12,12 @@
  *                   flashcards, lessonQuizIds, progressChecklist, traps, memoryHackLines,
  *                   examQuestions, pptRange, accent }
  *     docs:       [{ id, unit, kind, path, provenance }]  path σχετικό με το public/
- *     exam?:      { source, closedNotes, openQuestions, formatAnnounced?: boolean, guidance: string[],
- *                   units: { [unitId]: { scope: 'in', material: 'full' | 'partial', reading } | { scope: 'out' } } }
+ *     exam?:      { source, closedNotes, openQuestions, formatAnnounced?: boolean, guidance: string[], finalReview?: topicId,
+ *                   units: { [unitId]: { scope: 'in', material: 'full' | 'partial', reading, reviewTopic?: topicId } | { scope: 'out' } } }
  *                 εξεταστέα ύλη και μορφή της τελικής εξέτασης· η ημερομηνία μένει στο academic registry.
  *                 formatAnnounced: false = η μορφή δεν έχει ανακοινωθεί· η προσομοίωση είναι δική μας επιλογή
+ *                 reviewTopic / finalReview = σελίδα επανάληψης της unit / όλης της ύλης: δίνεται τις μέρες επανάληψης /
+ *                 προσομοίωσης και δεν μετρά στο «διαβασμένη εβδομάδα»
  *     slides?:    { decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }
  *     provenance: { origin: 'original', license: 'own', author }
  *               | { origin: 'licensed', source, license | permission, attribution }
@@ -37,8 +39,8 @@ const LESSON_KEYS = ['intro', 'sections', 'focusAreas', 'keywords', 'sourceNote'
 const LESSON_SECTION_KEYS = ['id', 'title', 'body']
 const LESSON_TRAP_KEYS = ['id', 'wrong', 'correct']
 const LESSON_EXAM_KEYS = ['id', 'question', 'idealAnswer']
-const EXAM_KEYS = ['source', 'closedNotes', 'openQuestions', 'formatAnnounced', 'guidance', 'units']
-const EXAM_UNIT_KEYS = { in: ['scope', 'material', 'reading'], out: ['scope'] }
+const EXAM_KEYS = ['source', 'closedNotes', 'openQuestions', 'formatAnnounced', 'guidance', 'finalReview', 'units']
+const EXAM_UNIT_KEYS = { in: ['scope', 'material', 'reading', 'reviewTopic'], out: ['scope'] }
 const TERM_KEYS = ['unit', 'units', 'unitShort']
 const QUESTION_TYPES = new Set(['mcq', 'tf'])
 
@@ -185,7 +187,7 @@ export function checkCourseContent(m) {
   else checkStudy(s, unitIds, err, unknownKeys, texts)
 
   // --- Τελική εξέταση (προαιρετικά) ---
-  if ('exam' in m) checkExam(m.exam, unitIds, s, err, unknownKeys, texts)
+  if ('exam' in m) checkExam(m.exam, unitIds, new Map(list(m.topics).map((t) => [t?.id, t?.unit])), s, err, unknownKeys, texts)
 
   // --- Έγγραφα ---
   if (!Array.isArray(m.docs)) err('docs: αναμενόταν πίνακας')
@@ -327,7 +329,7 @@ function checkProvenance(p, where, err) {
   }
 }
 
-function checkExam(exam, unitIds, study, err, unknownKeys, texts) {
+function checkExam(exam, unitIds, unitOfTopic, study, err, unknownKeys, texts) {
   if (!isObj(exam)) return err('exam: αναμενόταν αντικείμενο')
   unknownKeys(exam, EXAM_KEYS, 'exam')
   texts(exam, ['source'], 'exam')
@@ -335,6 +337,7 @@ function checkExam(exam, unitIds, study, err, unknownKeys, texts) {
   if ('formatAnnounced' in exam && typeof exam.formatAnnounced !== 'boolean') err('exam: το formatAnnounced πρέπει να είναι true ή false')
   if (!Number.isInteger(exam.openQuestions) || exam.openQuestions < 1) err('exam: το openQuestions πρέπει να είναι θετικός ακέραιος')
   if (!Array.isArray(exam.guidance) || !exam.guidance.length || !exam.guidance.every(isText)) err('exam: το guidance πρέπει να είναι μη κενός πίνακας κειμένων')
+  if ('finalReview' in exam && !unitOfTopic.has(exam.finalReview)) err(`exam: άγνωστο topic στο finalReview «${exam.finalReview}»`)
   if (!isObj(exam.units)) return err('exam.units: αναμενόταν αντικείμενο')
   for (const u of Object.keys(exam.units)) if (!unitIds.has(u)) err(`exam.units: άγνωστη unit «${u}»`)
   for (const u of unitIds) {
@@ -347,6 +350,7 @@ function checkExam(exam, unitIds, study, err, unknownKeys, texts) {
       if (entry.scope === 'out') continue
       if (!['full', 'partial'].includes(entry.material)) err(`${w}: άκυρο material (full | partial)`)
       texts(entry, ['reading'], w)
+      if ('reviewTopic' in entry && unitOfTopic.get(entry.reviewTopic) !== u) err(`${w}: το reviewTopic «${entry.reviewTopic}» δεν είναι topic της unit`)
       if (!list(study?.unitCategories?.[u]).length) err(`${w}: εντός ύλης χωρίς κατηγορίες μελέτης`)
     }
   }

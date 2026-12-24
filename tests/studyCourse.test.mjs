@@ -94,7 +94,7 @@ describe('Φάση 5 I1 — καταστάσεις μαθήματος', () => {
     assert.equal(c.status, 'no-progress')
     assert.equal(c.canRecord, false)
     assert.equal(c.courseId, 'psd200')
-    assert.deepEqual([c.content.flashcards.length, c.content.quizQuestions.length, c.content.categories.length], [654, 422, 57])
+    assert.deepEqual([c.content.flashcards.length, c.content.quizQuestions.length, c.content.categories.length], [780, 530, 69])
     assert.equal(c.content.flashcards[0].id, 'w01-fc-01')
     assert.notEqual(c.content.getCategoryLabel('w01-overview'), 'Εβδ.1 — Βασικές έννοιες')
   })
