@@ -21,6 +21,8 @@ export const topics = Object.freeze([
   { id: 'ethics-utility-principle', unit: 'w06', title: 'Ο Μπένθαμ και η αρχή της ωφέλειας' },
   { id: 'ethics-euthanasia-marijuana', unit: 'w06', title: 'Ο ωφελιμισμός στην πράξη: ευθανασία και μαριχουάνα' },
   { id: 'ethics-utilitarianism-animals', unit: 'w06', title: 'Ο ωφελιμισμός και τα ζώα' },
+  { id: 'ethics-utilitarian-decision', unit: 'w07', title: 'Πώς αποφασίζει ο ωφελιμιστής' },
+  { id: 'ethics-utilitarianism-duty', unit: 'w07', title: 'Ωφελιμισμός ή καθήκον;' },
   { id: 'ethics-categorical-imperative', unit: 'w08', title: 'Απόλυτοι κανόνες και κατηγορική προσταγή' },
   { id: 'ethics-kant-lying-rules', unit: 'w08', title: 'Ο Καντ για το ψέμα και τη σύγκρουση κανόνων' },
   { id: 'ethics-respect-persons', unit: 'w09', title: 'Αξιοπρέπεια: ο άνθρωπος ποτέ μόνο ως μέσο' },
