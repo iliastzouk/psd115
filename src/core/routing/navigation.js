@@ -9,8 +9,9 @@
  * τα δεδομένα του (π.χ. τίτλους του lessonNav)· ποτέ ως ταυτότητα ή link.
  */
 import { registry } from '../academic/data/index.js'
-import { getFinalExam } from '../academic/selectors.js'
-import { getContentCourse, getUnit } from './catalog.js'
+import { getCurrentTerm, getEnrollments, getFinalExam } from '../academic/selectors.js'
+import { addDays } from '../study/studyPlan.js'
+import { getContentCourse, getCourseExam, getUnit } from './catalog.js'
 import { courseHub } from './courseHub.js'
 import { LEGACY_TOOLS, legacyKeyForTopic } from './legacy.js'
 import { coursePath, studyPath, topicPath, unitPath } from './paths.js'
@@ -25,6 +26,28 @@ export function courseIdentity(courseId) {
 
 /** Ημερομηνία και ώρα της τελικής εξέτασης από το registry· null αν δεν είναι καταχωρισμένη. */
 export const courseFinalExam = (courseId) => getFinalExam(registry, courseId)
+
+/** Παραμονή και ημέρα κάθε τελικής εξέτασης που προηγείται του μαθήματος: τότε προτεραιότητα έχει το άλλο μάθημα. */
+export function reservedExamDays(courseId) {
+  const own = courseFinalExam(courseId)?.date
+  if (!own) return []
+  const earlier = registry.courses
+    .map((course) => ({ courseId: course.id, date: courseFinalExam(course.id)?.date }))
+    .filter((exam) => exam.date && exam.date < own)
+    .sort((a, b) => a.date.localeCompare(b.date))
+  const days = new Map(earlier.map((exam) => [addDays(exam.date, -1), exam.courseId]))
+  for (const exam of earlier) days.set(exam.date, exam.courseId)
+  return [...days].map(([date, other]) => ({ date, courseId: other })).sort((a, b) => a.date.localeCompare(b.date))
+}
+
+/** Id του τρέχοντος εξαμήνου· null αν δεν έχει δηλωθεί. */
+export const currentTermId = () => getCurrentTerm(registry)?.id ?? null
+
+/** Μαθήματα ενός εξαμήνου που δηλώνουν την εξέτασή τους (manifest `exam`), με τη σειρά που εξετάζονται. */
+export const termExamCourses = (termId) => getEnrollments(registry, { termId })
+  .map(({ courseId }) => ({ courseId, date: courseFinalExam(courseId)?.date ?? null }))
+  .filter(({ courseId, date }) => date && getCourseExam(courseId))
+  .sort((a, b) => a.date.localeCompare(b.date))
 
 /**
  * Το ενεργό μάθημα μιας επιλυμένης διαδρομής (resolveLocation)· `null` όταν η διαδρομή δεν έχει μάθημα (αρχική

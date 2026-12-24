@@ -1,6 +1,6 @@
 /**
  * Προετοιμασία εξέτασης: πεδίο `exam` του manifest, προσομοίωση (mockExam.js), πρόγραμμα ημερών (studyPlan.js).
- * Τα modules είναι pure και γενικά· το PSD200 είναι το πρώτο μάθημα που δηλώνει `exam`.
+ * Τα modules είναι pure και γενικά· `exam` δηλώνουν το PSD200 και το PSD110.
  */
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -10,7 +10,7 @@ import { COURSES } from '../content/courses/index.js'
 import { checkCourseContent } from '../src/core/content/courseContract.js'
 import { deriveExams } from '../src/core/content/registry.js'
 import { getCourseExam } from '../src/core/routing/catalog.js'
-import { courseFinalExam } from '../src/core/routing/navigation.js'
+import { courseFinalExam, reservedExamDays, termExamCourses } from '../src/core/routing/navigation.js'
 import { getFinalExam } from '../src/core/academic/selectors.js'
 import { longDate, shortDate, unitMaterialLabel } from '../src/components/examDisplay.js'
 import { STUDY_CONTENT } from '../src/core/study/content.js'
@@ -33,7 +33,7 @@ describe('συμβόλαιο: exam', () => {
     assert.equal(getCourseExam('άγνωστο'), null)
   })
   test('η παραγόμενη μορφή είναι ίδια με του manifest', () => {
-    assert.deepEqual(Object.keys(deriveExams(COURSES)), ['psd200'])
+    assert.deepEqual(Object.keys(deriveExams(COURSES)), ['psd200', 'psd110'])
     assert.deepEqual(getCourseExam('psd200'), psd200.exam)
   })
   test('απορρίπτει ελλιπή ή άγνωστα δεδομένα', () => {
@@ -41,6 +41,8 @@ describe('συμβόλαιο: exam', () => {
     assert.match(errorsWith({ source: '' }), /exam: λείπει ή είναι κενό το «source»/)
     assert.match(errorsWith({ extra: 1 }), /exam: άγνωστο πεδίο «extra»/)
     assert.match(errorsWith({ closedNotes: 'ναι' }), /exam: το closedNotes/)
+    assert.match(errorsWith({ formatAnnounced: 'όχι' }), /exam: το formatAnnounced/)
+    assert.equal(errorsWith({ formatAnnounced: false }), '')
     assert.match(errorsWith({ guidance: [''] }), /exam: το guidance/)
     const { w04, ...missing } = psd200.exam.units
     assert.ok(w04)
@@ -163,6 +165,22 @@ describe('πρόγραμμα ημερών', () => {
     }
     assert.deepEqual(tasks(plan('2027-01-15'), 'mock').map((t) => t.daysLeft), [2])
   })
+  test('δεσμευμένες μέρες άλλης εξέτασης: κενές από ύλη, και το πρόγραμμα τελειώνει πριν από αυτές', () => {
+    const reserved = [{ date: '2027-01-19', courseId: 'psd200' }, { date: '2027-01-20', courseId: 'psd200' }]
+    const p = buildStudyPlan({ today: '2026-12-24', examDate: '2027-01-21', units: units(), reserved })
+    assert.deepEqual([p.daysLeft, p.days.length, p.days[0].daysLeft], [28, 28, 28])
+    assert.deepEqual(p.days.slice(-2).map((d) => [d.date, d.tasks]), reserved.map(({ date }) => [date, [{ type: 'other-exam', courseId: 'psd200' }]]))
+    assert.deepEqual(p.days.at(-3).tasks, [{ type: 'wrap-up' }])
+    assert.deepEqual(tasks(p, 'learn').map((t) => t.unitId), inScope)
+    const own = tasks(p, 'mock').map((t) => t.date)
+    assert.deepEqual(own, ['2027-01-12', '2027-01-15', '2027-01-17'])
+    assert.ok(tasks(plan('2026-12-24'), 'mock').every((t) => !own.includes(t.date)), 'δύο προσομοιώσεις δεν πέφτουν την ίδια μέρα')
+  })
+  test('μόνο δεσμευμένες μέρες: η ύλη δεν χάνεται', () => {
+    const reserved = [{ date: '2027-01-19', courseId: 'x' }]
+    const p = buildStudyPlan({ today: '2027-01-19', examDate: '2027-01-20', units: units(), reserved })
+    assert.deepEqual(tasks(p, 'learn').map((t) => t.unitId), inScope)
+  })
   test('ημέρα εξέτασης, μετά, ή άγνωστη ημερομηνία: κανένα πρόγραμμα', () => {
     assert.deepEqual(plan('2027-01-20'), { status: 'exam-day', daysLeft: 0, days: [] })
     assert.deepEqual(plan('2027-01-21'), { status: 'past', daysLeft: -1, days: [] })
@@ -187,6 +205,16 @@ describe('ημερομηνία και κείμενα εξέτασης', () => {
     assert.deepEqual(courseFinalExam('psd200'), { date: '2027-01-20', time: '18:00-20:30' })
     assert.equal(courseFinalExam('psd125'), null)
     assert.equal(courseFinalExam('nope'), null)
+  })
+  test('προτεραιότητα έχει ό,τι εξετάζεται νωρίτερα: παραμονή και ημέρα εξέτασης', () => {
+    assert.deepEqual(reservedExamDays('psd200'), [])
+    assert.deepEqual(reservedExamDays('psd110'), [{ date: '2027-01-19', courseId: 'psd200' }, { date: '2027-01-20', courseId: 'psd200' }])
+    assert.deepEqual(reservedExamDays('psd215').map((d) => `${d.date} ${d.courseId}`), ['2027-01-19 psd200', '2027-01-20 psd200', '2027-01-21 psd110'])
+    assert.deepEqual(reservedExamDays('psd125'), [])
+  })
+  test('τα μαθήματα με πρόγραμμα ενός εξαμήνου, με τη σειρά που εξετάζονται', () => {
+    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['psd200', 'psd110'])
+    assert.deepEqual(termExamCourses('2026S'), [])
   })
   test('με δύο εγγραφές μετρά η πιο πρόσφατη', () => {
     const final = (date) => [{ kind: 'final', date, time: 'unknown', scope: 'unknown' }]

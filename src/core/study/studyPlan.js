@@ -7,6 +7,8 @@
  *     περισσότερο (διάστημα τουλάχιστον 2 ημερών).
  *  3. Τελική ευθεία (το πολύ 8 μέρες): προσομοιώσεις και επαναλήψεις, χωρίς νέα ύλη. Παραμονή: μόνο λάθη.
  *     Μία προσομοίωση γίνεται πάντα δύο μέρες πριν, ακόμα κι αν μένει αδιάβαστη ύλη.
+ *  4. Δεσμευμένες μέρες (παραμονή και ημέρα εξέτασης άλλου μαθήματος που προηγείται): καμία εργασία εδώ. Το πρόγραμμα
+ *     τελειώνει πριν από αυτές, σαν να μην υπάρχουν στο ημερολόγιο.
  *
  * Ημερομηνίες: κείμενο YYYY-MM-DD, χωρίς ώρα και ζώνη ώρας.
  */
@@ -39,27 +41,33 @@ export function unitDone({ courseId, cards, topics, progress }) {
 }
 
 /**
- * @param {{ today: string, examDate: string | null, units: { id: string, done: boolean }[] }} input  units εντός ύλης, στη σειρά
+ * @param {{ today: string, examDate: string | null, units: { id: string, done: boolean }[],
+ *   reserved?: { date: string, courseId: string }[] }} input  units εντός ύλης, στη σειρά· reserved = μέρες άλλων εξετάσεων
  * @returns {{ status: 'plan' | 'exam-day' | 'past' | 'no-date', daysLeft: number | null,
- *   days: { date: string, daysLeft: number, tasks: { type: 'learn' | 'review' | 'mock' | 'wrap-up', unitId?: string }[] }[] }}
+ *   days: { date: string, daysLeft: number, tasks: { type: 'learn' | 'review' | 'mock' | 'wrap-up' | 'other-exam', unitId?: string, courseId?: string }[] }[] }}
  */
-export function buildStudyPlan({ today, examDate, units }) {
+export function buildStudyPlan({ today, examDate, units, reserved = [] }) {
   if (!examDate) return { status: 'no-date', daysLeft: null, days: [] }
   const daysLeft = daysBetween(today, examDate)
   if (daysLeft <= 0) return { status: daysLeft === 0 ? 'exam-day' : 'past', daysLeft, days: [] }
 
   const pending = units.filter((unit) => !unit.done)
-  const finalDays = Math.min(MAX_FINAL_DAYS, Math.floor(daysLeft / 3))
-  const learnDays = daysLeft - finalDays
+  const calendar = Array.from({ length: daysLeft }, (_, i) => addDays(today, i))
+  const otherExam = new Map(reserved.map(({ date, courseId }) => [date, courseId]))
+  const free = calendar.filter((date) => !otherExam.has(date))
+  if (!free.length) free.push(...calendar) // Μόνο δεσμευμένες μέρες: η ύλη έχει προτεραιότητα από το κενό πρόγραμμα.
+  const total = free.length
+  const finalDays = Math.min(MAX_FINAL_DAYS, Math.floor(total / 3))
+  const learnDays = total - finalDays
   const learnOn = pending.map((_, i) => Math.floor((i * learnDays) / pending.length))
 
   // Πότε ξαναπέρασε κάθε διαβασμένη εβδομάδα δεν αποθηκεύεται: η αφετηρία μετακινείται κάθε μέρα, ώστε να εναλλάσσονται.
   const known = new Map()
   const done = units.filter((unit) => unit.done)
-  done.forEach((unit, i) => known.set(unit.id, { last: -MIN_GAP - ((done.length - i + (daysLeft % done.length)) % done.length), times: 1 }))
+  done.forEach((unit, i) => known.set(unit.id, { last: -MIN_GAP - ((done.length - i + (total % done.length)) % done.length), times: 1 }))
 
-  const days = Array.from({ length: daysLeft }, (_, day) => {
-    const left = daysLeft - day
+  const planned = new Map(free.map((date, day) => {
+    const left = total - day
     const tasks = pending.filter((_unit, i) => learnOn[i] === day).map((unit) => ({ type: 'learn', unitId: unit.id }))
     if (left === 1) tasks.push({ type: 'wrap-up' })
     else {
@@ -75,7 +83,8 @@ export function buildStudyPlan({ today, examDate, units }) {
       }
     }
     for (const task of tasks) if (task.type === 'learn') known.set(task.unitId, { last: day, times: 0 })
-    return { date: addDays(today, day), daysLeft: left, tasks }
-  })
+    return [date, tasks]
+  }))
+  const days = calendar.map((date, i) => ({ date, daysLeft: daysLeft - i, tasks: planned.get(date) ?? [{ type: 'other-exam', courseId: otherExam.get(date) }] }))
   return { status: 'plan', daysLeft, days }
 }

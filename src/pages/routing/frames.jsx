@@ -14,6 +14,7 @@ import ExamMode from '../ExamMode.jsx'
 import ReviewPage from '../ReviewPage.jsx'
 import MockExam from '../MockExam.jsx'
 import StudyPlan from '../StudyPlan.jsx'
+import StudyToday from '../StudyToday.jsx'
 import NotFound from './NotFound.jsx'
 import { UI_BY_COURSE } from './psd115Ui.jsx'
 import GenericUnitLayout from '../../components/GenericUnitLayout.jsx'
@@ -95,6 +96,7 @@ export function StudyFrame() {
     if (id.tool === 'today') return <StudyPlan key={id.courseId} courseId={id.courseId} />
     if (id.tool === 'exam') return <MockExam key={id.courseId} courseId={id.courseId} />
   }
+  if (id.tool === 'today' && id.scope.kind === 'term') return <StudyToday termId={id.scope.termId} />
   if (id.tool === 'today') {
     return (
       <div data-testid="study-today" className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-600 p-6 space-y-2">
