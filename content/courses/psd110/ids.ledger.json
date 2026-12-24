@@ -2245,6 +2245,134 @@
     "eth-w13-q-15": {
       "type": "question",
       "status": "active"
+    },
+    "eth-w07-fc-17": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-18": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-19": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-20": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-21": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-22": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-23": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-24": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-25": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-26": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-27": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-28": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-29": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-30": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-31": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-32": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-33": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-fc-34": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w13-fc-22": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w13-fc-23": {
+      "type": "card",
+      "status": "active"
+    },
+    "eth-w07-q-13": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-14": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-15": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-16": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-17": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-18": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-19": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-20": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-21": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-22": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-23": {
+      "type": "question",
+      "status": "active"
+    },
+    "eth-w07-q-24": {
+      "type": "question",
+      "status": "active"
     }
   }
 }
