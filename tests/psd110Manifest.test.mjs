@@ -95,7 +95,7 @@ describe('PSD110 · υλικό ανά εβδομάδα', () => {
 
   test('βαθμολογούμενες εργασίες: μόνο υπενθυμίσεις, και κανένα πρόσωπο του μαθήματος', () => {
     const text = JSON.stringify(psd110)
-    assert.doesNotMatch(text, /Πρωτοπαπαδάκη|Παπαγεωργίου|Ambrose|euc\.ac\.cy|bbcollab/)
+    assert.doesNotMatch(text, /(?:κύριος|κύριε|κυρία|κ\.) +[Α-ΩΆ-Ώ]|euc\.ac\.cy|bbcollab/)
     const answers = JSON.stringify([psd110.study.flashcards, psd110.study.quizQuestions, UNIT_IDS.map((id) => psd110.study.examQuestions[id]())])
     assert.doesNotMatch(answers, /[εΕ]ργασία \d+\.\d|[άΆ]σκηση \d+\.\d/)
   })
