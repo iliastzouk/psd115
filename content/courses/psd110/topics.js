@@ -1,6 +1,7 @@
 /** PSD110 — canonical topic identities. Τα ids είναι σταθερά (διευθύνσεις και πρόοδος)· οι τίτλοι μπορούν να βελτιωθούν. */
 export const topics = Object.freeze([
   { id: 'ethics-minimum-conception', unit: 'w01', title: 'Τι είναι η ηθική: η ελάχιστη αντίληψη' },
+  { id: 'ethics-moral-ought', unit: 'w01', title: 'Το ηθικό «πρέπει»: προτάσεις, λόγοι και νόμος' },
   { id: 'ethics-baby-theresa', unit: 'w01', title: 'Η μικρή Τερίζα: ωφέλεια, μέσα και σκοποί' },
   { id: 'ethics-jodie-mary', unit: 'w01', title: 'Η Τζόντι και η Μαίρη: να σωθεί το ένα παιδί;' },
   { id: 'ethics-tracy-latimer', unit: 'w01', title: 'Η Τρέισι Λάτιμερ: έλεος ή διάκριση;' },
@@ -21,9 +22,12 @@ export const topics = Object.freeze([
   { id: 'ethics-utility-principle', unit: 'w06', title: 'Ο Μπένθαμ και η αρχή της ωφέλειας' },
   { id: 'ethics-euthanasia-marijuana', unit: 'w06', title: 'Ο ωφελιμισμός στην πράξη: ευθανασία και μαριχουάνα' },
   { id: 'ethics-utilitarianism-animals', unit: 'w06', title: 'Ο ωφελιμισμός και τα ζώα' },
+  { id: 'ethics-utilitarianism-propositions', unit: 'w07', title: 'Οι τρεις προτάσεις του ωφελιμισμού' },
   { id: 'ethics-utilitarian-decision', unit: 'w07', title: 'Πώς αποφασίζει ο ωφελιμιστής' },
   { id: 'ethics-utilitarian-calculus', unit: 'w07', title: 'Τα επτά κριτήρια του Μπένθαμ' },
+  { id: 'ethics-utilitarianism-critique', unit: 'w07', title: 'Η κριτική στον ωφελιμισμό' },
   { id: 'ethics-utilitarianism-kinds', unit: 'w07', title: 'Ωφελιμισμός της πράξης και των κανόνων' },
+  { id: 'ethics-utilitarianism-defence', unit: 'w07', title: 'Η υπεράσπιση του ωφελιμισμού' },
   { id: 'ethics-utilitarianism-duty', unit: 'w07', title: 'Ωφελιμισμός ή καθήκον;' },
   { id: 'ethics-categorical-imperative', unit: 'w08', title: 'Απόλυτοι κανόνες και κατηγορική προσταγή' },
   { id: 'ethics-kant-lying-rules', unit: 'w08', title: 'Ο Καντ για το ψέμα και τη σύγκρουση κανόνων' },
