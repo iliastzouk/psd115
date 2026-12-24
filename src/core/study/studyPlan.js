@@ -41,6 +41,21 @@ export function unitDone({ courseId, cards, topics, progress }) {
 }
 
 /**
+ * Ό,τι χρειάζεται για να μετρήσει μια εβδομάδα ως διαβασμένη: οι κάρτες και οι λίστες ελέγχου των θεμάτων της, χωρίς τις
+ * σελίδες επανάληψης που δηλώνει το `exam`. Αυτές ανήκουν στις μέρες επανάληψης.
+ * @param {{ exam: object, unitId: string, cards: { id: string }[], topics: { id: string, unit: string, lesson?: object }[] }} input
+ */
+export function unitRequirements({ exam, unitId, cards, topics }) {
+  const own = topics.filter((topic) => topic.unit === unitId)
+  const isReview = (topic) => topic.id === exam.finalReview || topic.id === exam.units[unitId].reviewTopic
+  const reviewCards = new Set(own.filter(isReview).flatMap((topic) => topic.lesson?.flashcards ?? []))
+  return {
+    cards: cards.map((card) => card.id).filter((id) => !reviewCards.has(id)),
+    topics: own.filter((topic) => !isReview(topic)).map((topic) => ({ id: topic.id, items: topic.lesson?.progressChecklist?.length ?? 0 })),
+  }
+}
+
+/**
  * @param {{ today: string, examDate: string | null, units: { id: string, done: boolean }[],
  *   reserved?: { date: string, courseId: string }[] }} input  units εντός ύλης, στη σειρά· reserved = μέρες άλλων εξετάσεων
  * @returns {{ status: 'plan' | 'exam-day' | 'past' | 'no-date', daysLeft: number | null,
