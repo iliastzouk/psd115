@@ -50,7 +50,14 @@ const EXPECTED_CATALOG = {
     topics: psd200.topics,
     docs: [],
   },
-  psd110: { course: psd110Course, topics: psd110.topics, docs: [] },
+  psd110: {
+    course: {
+      ...psd110Course,
+      units: psd110Course.units.map((unit) => ['w10', 'w11', 'w13'].includes(unit.id) ? unit : { ...unit, deck: `psd110-${unit.id}` }),
+    },
+    topics: psd110.topics,
+    docs: [],
+  },
 }
 const EXPECTED_STUDY = {
   psd115: {

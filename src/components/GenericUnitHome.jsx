@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useRouteIdentity } from '../core/routing/hooks.js'
-import { getContentCourse, getCourseExam, getUnit } from '../core/routing/catalog.js'
+import { getContentCourse, getCourseExam, getTopicSlides, getUnit } from '../core/routing/catalog.js'
 import { unitTopics } from '../core/routing/navigation.js'
 import { unitMaterialLabel } from './examDisplay.js'
+import PptSlideDeck from './PptSlideDeck.jsx'
+import UnitTheory from './UnitTheory.jsx'
 
-/** Unit landing page from manifest topic titles and source-backed lesson summaries. */
+/** Unit landing page: όλη η θεωρία της εβδομάδας, οι διαφάνειές της και τα θέματα, από το manifest. */
 export default function GenericUnitHome() {
   const identity = useRouteIdentity()
   const courseId = identity.courseId
@@ -16,6 +18,7 @@ export default function GenericUnitHome() {
   const examUnit = getCourseExam(courseId)?.units[unitId]
   const topics = unitTopics(courseId, unitId)
   const lessons = new Map(content.topics.map((topic) => [topic.id, topic.lesson]))
+  const slideNumbers = [...new Set(topics.flatMap((topic) => getTopicSlides(courseId, topic.topicId) ?? []))].sort((a, b) => a - b)
 
   return (
     <section className="space-y-4 animate-[fadeIn_0.35s_ease-out]">
@@ -24,6 +27,8 @@ export default function GenericUnitHome() {
         <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">{unit.title}</h1>
         {examUnit ? <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{unitMaterialLabel(examUnit)}</p> : null}
       </div>
+      <UnitTheory key={unitId} topics={topics.map((topic) => ({ ...topic, lesson: lessons.get(topic.topicId) }))} />
+      {unit.deck && slideNumbers.length ? <PptSlideDeck slideNumbers={slideNumbers} routeKey={unitId} deckId={unit.deck} /> : null}
       <div className="grid gap-3 sm:grid-cols-2">
         {topics.map((topic) => {
           const intro = lessons.get(topic.topicId)?.intro

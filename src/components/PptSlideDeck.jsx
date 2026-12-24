@@ -1,8 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { PPT_DECK_REGISTRY } from '../../content/courses/slideDeckRegistry.js'
-import Psd200AccessGate from './Psd200AccessGate.jsx'
+import PrivateDeckGate from './PrivateDeckGate.jsx'
 
-const Psd200PrivateSlideDeck = lazy(() => import('./Psd200PrivateSlideDeck.jsx'))
+const PrivateSlideDeck = lazy(() => import('./PrivateSlideDeck.jsx'))
 
 function withBaseUrl(relPath) {
   const base = import.meta.env.BASE_URL || '/'
@@ -64,17 +64,6 @@ function PptSlideDeckContent({ slideNumbers, routeKey, deckId = 'week1' }) {
   }, [goPrev, goNext])
 
   if (!nums.length || at == null) return null
-
-  if (cfg.assetsAvailable === false) {
-    return (
-      <section aria-label={cfg.ariaLabel} className="rounded-xl border border-dashed border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/20 px-4 py-3">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{cfg.headerTitle}</h2>
-        <p className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-          Η αντιστοίχιση των {cfg.totalSlides} διαφανειών έχει καταχωριστεί. Τα αρχεία PDF και εικόνων δεν έχουν δημοσιευθεί ακόμη, εν αναμονή επιβεβαίωσης δικαιωμάτων διάθεσης.
-        </p>
-      </section>
-    )
-  }
 
   const pdfPage = cfg.deckToPdfPage(at)
   const alt = `Διαφάνεια ${at} από ${cfg.totalSlides} (${cfg.codeLabel})`
@@ -172,16 +161,15 @@ function PptSlideDeckContent({ slideNumbers, routeKey, deckId = 'week1' }) {
   )
 }
 
-
-
 export default function PptSlideDeck(props) {
-  if (props.deckId === 'psd200Week1') {
+  const cfg = PPT_DECK_REGISTRY[props.deckId]
+  if (cfg?.privateDeck) {
     return (
-      <Psd200AccessGate>
+      <PrivateDeckGate courseLabel={cfg.privateDeck.courseLabel}>
         <Suspense fallback={<section className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-sm text-slate-500">Φόρτωση μηχανισμού προβολής PDF…</section>}>
-          <Psd200PrivateSlideDeck slideNumbers={props.slideNumbers} />
+          <PrivateSlideDeck key={props.deckId} cfg={cfg} slideNumbers={props.slideNumbers} />
         </Suspense>
-      </Psd200AccessGate>
+      </PrivateDeckGate>
     )
   }
   return <PptSlideDeckContent {...props} />

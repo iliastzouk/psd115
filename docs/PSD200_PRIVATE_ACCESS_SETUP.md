@@ -1,6 +1,6 @@
-# PSD200 private slide access
+# Private slide access (PSD200 and PSD110)
 
-The PSD200 Week 1 slide viewer uses Google Identity Services and a server-verified, HttpOnly session cookie. Only `iliastzouk@gmail.com` is authorized.
+The private slide viewer uses Google Identity Services and a server-verified, HttpOnly session cookie. Only `iliastzouk@gmail.com` is authorized.
 
 ## Vercel configuration
 
@@ -9,13 +9,20 @@ Required variables in Production, Preview, and Development:
 - `VITE_GOOGLE_CLIENT_ID`: OAuth 2.0 Client ID for a Web application.
 - `BLOB_READ_WRITE_TOKEN`: created automatically when the private Vercel Blob store is connected to this project.
 
-The private Blob store is named `psd200-private-slides`. The source PDF is stored at `psd200/week1/source.pdf` with private access.
+The private Blob store is named `psd200-private-slides`. The source PDFs are stored with private access. `src/server/privateDecks.js` is the closed list of them; the client only sends a key (`?deck=`), never a path:
+
+| Key | Blob path | Contents |
+|---|---|---|
+| `psd200-w01` (default) | `psd200/week1/source.pdf` | PSD200 Week 1, 41 slides |
+| `psd110` | `psd110/slides/source.pdf` | PSD110: chapter 1 notes and the presentations of chapters 2, 4–10 and 12, 36 pages |
+
+The page mapping lives in `content/courses/slideDeckRegistry.js` (`privateDeck`) and, for PSD110, in `content/courses/psd110/slides.js`.
 
 In Google Cloud Console, add `https://psd115.vercel.app` to Authorized JavaScript origins. Add a Preview origin only when testing Google Sign-In on that exact Preview hostname.
 
 ## First-time PDF upload
 
-After deploying, sign in with `iliastzouk@gmail.com`. On the PSD200 Week 1 slide panel, select the tagged Week 1 PDF and upload it once. The upload endpoint:
+After deploying, sign in with `iliastzouk@gmail.com`. On the slide panel of any week of the course, select its PDF and upload it once; for PSD110 one file covers all weeks. The browser checks the page count before sending, and a stored file with the wrong page count brings the upload form back. The upload endpoint:
 - validates the HttpOnly session cookie server-side;
 - rejects cross-origin requests;
 - accepts PDF content only and enforces an 8 MB size limit;
@@ -27,4 +34,4 @@ The viewer requests the PDF through `/api/psd200-slide`. The API route revalidat
 
 ## Scope
 
-The gate is applied only to the PSD200 Week 1 slide panel and its PDF API. It does not gate the rest of the application or alter PSD115.
+The gate is applied only to the private slide panels (PSD200 Week 1 and PSD110) and their PDF API. It does not gate the rest of the application or alter PSD115.

@@ -11,7 +11,7 @@ import { checkCourseContent } from '../src/core/content/courseContract.js'
 
 const UNIT_IDS = Array.from({ length: 13 }, (_, i) => `w${String(i + 1).padStart(2, '0')}`)
 /** Επίσημες «Ερωτήσεις κατανόησης» ανά εβδομάδα: πόσες δίνει το υλικό του μαθήματος. Κάθε μία έχει πρότυπη απάντηση. */
-const COMPREHENSION = { w02: 3, w03: 4, w04: 5, w05: 6, w06: 4, w08: 4, w09: 5, w12: 4 }
+const COMPREHENSION = { w02: 3, w03: 4, w04: 5, w05: 6, w06: 4, w07: 6, w08: 4, w09: 5, w12: 4 }
 /** Τι επιτρέπεται να στηρίζει μια απάντηση. */
 const SOURCE = /\((?:[^()]|\([^()]*\))*(?:Σημειώσεις κεφ\. 1|Παρουσίαση κεφ\. \d+|Rachels κεφ\. \d+|Κώδικας ΣΨΚ|Αναγνωστοπούλου, σελ\. \d+|\d+η τηλεσυνάντηση)(?:[^()]|\([^()]*\))*\)$/
 
@@ -45,7 +45,7 @@ describe('PSD110 · εξεταστέα ύλη', () => {
   })
   test('ό,τι δεν έχει παρουσίαση δηλώνεται μερικό υλικό', () => {
     const partial = Object.entries(psd110.exam.units).filter(([, unit]) => unit.material === 'partial').map(([id]) => id)
-    assert.deepEqual(partial, ['w07', 'w13'])
+    assert.deepEqual(partial, ['w13'])
     assert.ok(Object.values(psd110.exam.units).every((unit) => unit.scope === 'in'))
     for (const id of partial) {
       const topics = psd110.topics.filter((topic) => topic.unit === id)

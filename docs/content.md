@@ -78,6 +78,11 @@ src/core/content/index.js               το ΕΝΑ σημείο καταχώρ�
 - Τα layouts βρίσκουν τις διαφάνειες με το `topicId`.
 - Οι Εβδομάδες 2–4 χρησιμοποιούν το κοινό `GenericUnitLayout` / `GenericTopicLesson` με τους ίδιους τίτλους, κείμενα, checklist IDs και slide references. Η Εβδομάδα 1 μένει custom (Δ2). Το `psd115Ui.jsx` παραμένει adapter του PSD115· άλλα manifests χωρίς custom UI μπορούν να χρησιμοποιούν τα generic route fallbacks.
 
+## Σελίδα εβδομάδας και ιδιωτικές διαφάνειες
+
+- Η αρχική κάθε γενικής unit (`GenericUnitHome.jsx`) δείχνει όλη τη θεωρία της εβδομάδας μαζί και όλες τις διαφάνειες του deck της.
+- Deck με `privateDeck` στο `slideDeckRegistry.js` προβάλλεται μόνο μετά από σύνδεση (`docs/PSD200_PRIVATE_ACCESS_SETUP.md`).
+
 ## Δοκιμαστικό μάθημα (demo-chapters)
 
 `tests/fixtures/courses/demo-chapters/` είναι συνθετικό μάθημα, μόνο για tests (Δ1):

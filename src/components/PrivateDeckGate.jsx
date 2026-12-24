@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 const ALLOWED_EMAIL = 'iliastzouk@gmail.com'
 const GOOGLE_SCRIPT = 'https://accounts.google.com/gsi/client'
 
-export default function Psd200AccessGate({ children }) {
+export default function PrivateDeckGate({ courseLabel, children }) {
   const buttonRef = useRef(null)
   const [status, setStatus] = useState('loading')
   const [message, setMessage] = useState('')
@@ -95,7 +95,7 @@ export default function Psd200AccessGate({ children }) {
     <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-3" aria-live="polite">
       <div className="flex items-center gap-2">
         <span aria-hidden="true" className="text-xl">🔒</span>
-        <h2 className="font-semibold text-slate-900 dark:text-white">Προσωπική πρόσβαση PSD200</h2>
+        <h2 className="font-semibold text-slate-900 dark:text-white">Προσωπική πρόσβαση {courseLabel}</h2>
       </div>
       <p className="text-sm text-slate-600 dark:text-slate-300">
         Οι διαφάνειες αυτής της ενότητας είναι διαθέσιμες μόνο στον εξουσιοδοτημένο λογαριασμό Google.
