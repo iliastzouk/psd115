@@ -2,6 +2,7 @@
  * PSD200 manifest — 13 εβδομάδες.
  * Η 1η εβδομάδα διαθέτει εννέα αυτοτελείς θεματικές σελίδες με αντίστοιχες διαφάνειες.
  * Οι w02 και w04–w12 έχουν θεματικές σελίδες από τις παρουσιάσεις τους (units/slideWeeks.js).
+ * Κάθε εβδομάδα εντός ύλης κλείνει με σελίδα επανάληψης από τις σημειώσεις της διδάσκουσας (review/index.js).
  * Οι w03 και w13 μένουν ως outline: είναι εκτός εξεταστέας ύλης.
  */
 import { course } from './course.js'
@@ -10,6 +11,7 @@ import { study } from './study.js'
 import { studyGuideOutline } from './studyGuideOutline.js'
 import { week1Lesson } from './units/w01.js'
 import { slideWeeks } from './units/slideWeeks.js'
+import { reviews } from './review/index.js'
 import { exam } from './exam.js'
 import { accentAt, topicLesson } from '../studyMaterial.js'
 
@@ -93,6 +95,13 @@ export const topics = Object.freeze(topicIdentities.map((topic) => {
   const outline = outlineByUnit.get(topic.unit)
   const unit = unitById.get(topic.unit)
   if (!outline || !unit) throw new Error(`PSD200: λείπει outline ή unit για «${topic.unit}»`)
+
+  const review = reviews[topic.id]
+  if (review) {
+    const position = topicIdentities.filter((other) => other.unit === topic.unit).indexOf(topic)
+    const lesson = topicLesson(review, position, `Σημειώσεις επανάληψης, σελ. ${review.pages}`)
+    return Object.freeze({ ...topic, lesson: Object.freeze(lesson) })
+  }
 
   if (topic.unit === 'w01') {
     const config = week1TopicConfig[topic.id]

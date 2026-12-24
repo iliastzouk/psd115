@@ -15,7 +15,8 @@ import { getFinalExam } from '../src/core/academic/selectors.js'
 import { longDate, shortDate, unitMaterialLabel } from '../src/components/examDisplay.js'
 import { STUDY_CONTENT } from '../src/core/study/content.js'
 import { buildMockExam, gradeMockExam } from '../src/core/study/mockExam.js'
-import { addDays, buildStudyPlan, daysBetween, localDate, unitDone } from '../src/core/study/studyPlan.js'
+import { addDays, buildStudyPlan, daysBetween, localDate, unitDone, unitRequirements } from '../src/core/study/studyPlan.js'
+import { selectStudyMaterial } from '../src/core/study/scope.js'
 
 /** Ντετερμινιστική γεννήτρια για επαναλήψιμα tests. */
 const seeded = (seed) => () => {
@@ -52,6 +53,16 @@ describe('συμβόλαιο: exam', () => {
     assert.match(errorsWith({ units: { ...psd200.exam.units, w04: { scope: 'in', reading: 'x' } } }), /exam\.units «w04»: άκυρο material/)
     assert.match(errorsWith({ units: { ...psd200.exam.units, w04: { scope: 'in', material: 'full' } } }), /«w04»: λείπει ή είναι κενό το «reading»/)
   })
+  test('σελίδες επανάληψης: προαιρετικές, αλλά υπαρκτά topics της ίδιας unit', () => {
+    const { units } = psd200.exam
+    assert.ok(inScope.every((u) => units[u].reviewTopic === `week-${Number(u.slice(1))}-review`))
+    assert.equal(psd200.exam.finalReview, 'total-review')
+    const { reviewTopic, ...without } = units.w04
+    assert.ok(reviewTopic)
+    assert.equal(errorsWith({ units: { ...units, w04: without } }), '')
+    assert.match(errorsWith({ units: { ...units, w04: { ...units.w04, reviewTopic: 'week-5-review' } } }), /«w04»: το reviewTopic «week-5-review» δεν είναι topic της unit/)
+    assert.match(errorsWith({ finalReview: 'nope' }), /exam: άγνωστο topic στο finalReview «nope»/)
+  })
   test('εντός ύλης χωρίς υλικό μελέτης → σφάλμα', () => {
     const units = { ...psd200.exam.units, w03: { scope: 'in', material: 'partial', reading: 'x' } }
     assert.match(errorsWith({ units }), /exam\.units «w03»: εντός ύλης χωρίς κατηγορίες/)
@@ -61,7 +72,8 @@ describe('συμβόλαιο: exam', () => {
 describe('προσομοίωση εξέτασης', () => {
   const study = STUDY_CONTENT.psd200
   const build = (seed = 1, counts) => buildMockExam({ study, exam: psd200.exam, random: seeded(seed), counts })
-  const unitOf = (id) => id.slice(0, 3)
+  // Η συνολική επανάληψη ανήκει στη 12η εβδομάδα.
+  const unitOf = (id) => (id.startsWith('total-rev-') ? 'w12' : id.slice(0, 3))
 
   test('τρία μέρη στη μορφή της ανακοίνωσης: πολλαπλής, Σ/Λ, δύο ανοιχτές', () => {
     const paper = build()
@@ -185,6 +197,18 @@ describe('πρόγραμμα ημερών', () => {
     assert.deepEqual(plan('2027-01-20'), { status: 'exam-day', daysLeft: 0, days: [] })
     assert.deepEqual(plan('2027-01-21'), { status: 'past', daysLeft: -1, days: [] })
     assert.deepEqual(buildStudyPlan({ today: '2026-12-23', examDate: null, units: units() }), { status: 'no-date', daysLeft: null, days: [] })
+  })
+  test('οι σελίδες επανάληψης δεν ζητούνται για να μετρήσει μια εβδομάδα ως διαβασμένη', () => {
+    const requirements = (unitId, exam = psd200.exam) => unitRequirements({ exam, unitId, cards: selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId }).flashcards, topics: psd200.topics })
+    assert.deepEqual([requirements('w01').cards.length, requirements('w01').topics.length], [42, 9])
+    for (const unitId of inScope) {
+      const { cards, topics } = requirements(unitId)
+      assert.ok(cards.length && topics.length, unitId)
+      assert.ok(![...cards, ...topics.map((topic) => topic.id)].some((id) => /-rev-|review/.test(id)), unitId)
+    }
+    // Χωρίς δηλωμένες σελίδες επανάληψης μετρούν όλα (όπως στο PSD110).
+    const plain = { units: { w12: { scope: 'in' } } }
+    assert.equal(requirements('w12', plain).topics.length, 7)
   })
   test('διαβασμένη εβδομάδα = όλες οι κάρτες και όλη η λίστα ελέγχου των θεμάτων της', () => {
     const cards = ['a', 'b']

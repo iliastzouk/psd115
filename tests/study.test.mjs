@@ -131,7 +131,7 @@ describe('selectStudyMaterial(scope) και adapter', () => {
   })
   test('PSD200: κάθε εβδομάδα εντός εξεταστέας ύλης έχει υλικό· οι w03 και w13 (εκτός ύλης) μένουν κενές', () => {
     const w01 = selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: 'w01' })
-    assert.deepEqual([w01.categories.length, w01.flashcards.length, w01.quizQuestions.length, w01.examQuestions.length], [6, 42, 24, 9])
+    assert.deepEqual([w01.categories.length, w01.flashcards.length, w01.quizQuestions.length, w01.examQuestions.length], [7, 52, 32, 10])
     for (const unit of psd200Course.units.filter((u) => u.id !== 'w01')) {
       const material = selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId: unit.id })
       if (['w03', 'w13'].includes(unit.id)) assert.ok(isEmpty(material), unit.id)

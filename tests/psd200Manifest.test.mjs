@@ -9,6 +9,7 @@ import { checkCourseContent } from '../src/core/content/courseContract.js'
 import { deriveCatalog, deriveStudyContent, deriveTopicSlides } from '../src/core/content/registry.js'
 import { studyGuideOutline } from '../content/courses/psd200/studyGuideOutline.js'
 import { slideWeeks } from '../content/courses/psd200/units/slideWeeks.js'
+import { reviews } from '../content/courses/psd200/review/index.js'
 import { PPT_DECK_REGISTRY } from '../content/courses/slideDeckRegistry.js'
 
 /** Οι εβδομάδες από παρουσίαση (μορφή slideWeek): πλήθος διαφανειών του αρχείου και θεμάτων. */
@@ -26,6 +27,17 @@ const SLIDE_WEEKS = {
 }
 const FROM_PRESENTATION = ['w01', ...Object.keys(SLIDE_WEEKS)]
 
+/** Οι σελίδες επανάληψης: εβδομάδα → σελίδες της στις σημειώσεις της διδάσκουσας (οι απαντήσεις του αυτοελέγχου είναι στις 121–125). */
+const REVIEW_PAGES = {
+  w01: [2, 10], w02: [11, 20], w04: [21, 31], w05: [32, 39], w06: [40, 49], w07: [50, 59],
+  w08: [60, 68], w09: [69, 78], w10: [79, 89], w11: [90, 100], w12: [101, 112],
+}
+const reviewId = (unit) => `week-${Number(unit.slice(1))}-review`
+const isReview = (topic) => topic.id in reviews
+/** Τα θέματα μιας εβδομάδας χωρίς τις σελίδες επανάληψης. */
+const weekTopics = (unit) => psd200.topics.filter((topic) => topic.unit === unit && !isReview(topic))
+const ofReview = (id) => /^(w\d\d|total)-rev-/.test(id)
+
 describe('PSD200 · δομικό manifest και περιεχόμενο 1ης εβδομάδας', () => {
   test('περνά το γενικό συμβόλαιο περιεχομένου', () => {
     assert.deepEqual(checkCourseContent(psd200), [])
@@ -39,7 +51,7 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
 
   test('κάθε εβδομάδα έχει τουλάχιστον ένα canonical topic και όσες έχουν παρουσίαση χωρίζονται σε θέματα', () => {
     const expected = Object.fromEntries(psd200.units.map(({ id }) => [id, id === 'w01' ? 9 : SLIDE_WEEKS[id]?.topics ?? 1]))
-    const actual = Object.fromEntries(psd200.units.map(({ id }) => [id, psd200.topics.filter((topic) => topic.unit === id).length]))
+    const actual = Object.fromEntries(psd200.units.map(({ id }) => [id, weekTopics(id).length]))
     assert.deepEqual(actual, expected)
     assert.equal(new Set(psd200.topics.map((topic) => topic.title)).size, psd200.topics.length)
     assert.deepEqual([...new Set(psd200.topics.map((topic) => topic.unit))], psd200.units.map((unit) => unit.id))
@@ -72,7 +84,7 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
   })
 
   test('η 1η εβδομάδα έχει εννέα αυτοτελή μαθήματα και όλο το υλικό μελέτης κατανέμεται χωρίς απώλειες', () => {
-    const week1 = psd200.topics.filter((item) => item.unit === 'w01')
+    const week1 = weekTopics('w01')
     assert.equal(week1.length, 9)
     assert.ok(week1.every((topic) => topic.lesson.sections.length === 1))
     assert.equal(week1.reduce((sum, topic) => sum + topic.lesson.flashcards.length, 0), 42)
@@ -109,13 +121,13 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
 
   for (const [unit, { slides: total }] of Object.entries(SLIDE_WEEKS)) {
     test(`${unit}: όλες οι διαφάνειες μία φορά και κάθε απάντηση δηλώνει την πηγή της`, () => {
-      const topics = psd200.topics.filter((topic) => topic.unit === unit)
+      const topics = weekTopics(unit)
       const content = topics.map((topic) => slideWeeks[unit].topics[topic.id])
       assert.deepEqual(Object.keys(slideWeeks[unit].topics), topics.map((topic) => topic.id))
       assert.deepEqual(content.flatMap((topic) => topic.slides).sort((a, b) => a - b), Array.from({ length: total }, (_, i) => i + 1))
 
       const source = /\(.*(διαφάνει(α|ες) \d+|Οδηγός Μελέτης, σελ\. \d+).*\)$/i
-      const own = (list) => list.filter((item) => item.id.startsWith(`${unit}-`)).map((item) => item.id)
+      const own = (list) => list.filter((item) => item.id.startsWith(`${unit}-`) && !ofReview(item.id)).map((item) => item.id)
       for (const [index, topic] of content.entries()) {
         const { lesson, id } = topics[index]
         assert.ok(topic.flashcards.length >= 7 && topic.quizQuestions.length >= 5 && topic.examQuestions.length >= 1, id)
@@ -138,6 +150,66 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
       assert.doesNotMatch(JSON.stringify(content), /Συμπλήρωσε από την παρουσίαση/)
     })
   }
+
+  test('κάθε εβδομάδα εντός ύλης κλείνει με τη σελίδα επανάληψής της και η 12η με τη συνολική', () => {
+    assert.deepEqual(Object.keys(REVIEW_PAGES), FROM_PRESENTATION)
+    assert.deepEqual(Object.keys(reviews), [...FROM_PRESENTATION.map(reviewId), 'total-review'])
+    for (const unit of psd200.units.map(({ id }) => id)) {
+      const ids = psd200.topics.filter((topic) => topic.unit === unit).map((topic) => topic.id)
+      const expected = !(unit in REVIEW_PAGES) ? [] : unit === 'w12' ? [reviewId(unit), 'total-review'] : [reviewId(unit)]
+      assert.deepEqual(ids.filter((id) => id in reviews), expected, unit)
+      assert.deepEqual(expected.length ? ids.slice(-expected.length) : [], expected, `${unit}: τελευταία στη σειρά`)
+    }
+  })
+
+  for (const [id, review] of Object.entries(reviews)) {
+    test(`${id}: υλικό αυτοελέγχου με τη σελίδα των σημειώσεων σε κάθε στοιχείο`, () => {
+      const topic = psd200.topics.find((item) => item.id === id)
+      const [from, to] = id === 'total-review' ? [2, 120] : REVIEW_PAGES[topic.unit]
+      const { lesson } = topic
+      assert.match(lesson.pptRange, /^Σημειώσεις επανάληψης, σελ\. \d+–\d+$/)
+      if (id !== 'total-review') assert.equal(review.pages, `${from}–${to}`)
+      assert.ok(psd200.study.unitCategories[topic.unit].includes(review.category))
+
+      const texts = [
+        ...review.sections.map((section) => section.body),
+        ...review.flashcards.map((card) => card.back),
+        ...review.quizQuestions.map((question) => question.explanation),
+        ...review.examQuestions.map((question) => question.idealAnswer),
+      ]
+      for (const text of texts) {
+        const source = text.match(/ \(Σημειώσεις επανάληψης, σελ\. ([\d–, και]+)\)$/)
+        assert.ok(source, text.slice(-80))
+        const pages = source[1].match(/\d+/g).map(Number)
+        assert.ok(pages.every((page) => (page >= from && page <= to) || (page >= 121 && page <= 125)), `${id}: σελ. ${source[1]}`)
+      }
+
+      assert.ok(review.flashcards.length >= 10 && review.quizQuestions.length >= 8 && review.examQuestions.length === 1, id)
+      assert.ok(review.traps.length && review.memoryHackLines.length && review.progressChecklist.length, id)
+      assert.deepEqual(lesson.flashcards, review.flashcards.map((card) => card.id))
+      assert.deepEqual(lesson.lessonQuizIds, review.quizQuestions.map((question) => question.id))
+      assert.ok([...lesson.flashcards, ...lesson.lessonQuizIds].every(ofReview))
+      for (const question of review.quizQuestions) assert.equal(new Set(question.options).size, question.type === 'mcq' ? 4 : 2, question.id)
+      const answers = review.quizQuestions.filter((question) => question.type === 'tf').map((question) => question.correctIndex)
+      assert.ok(answers.includes(0) && answers.includes(1), `${id}: και Σωστό και Λάθος`)
+    })
+  }
+
+  test('όλο το υλικό επανάληψης υπάρχει στο study και σε ισορροπία Σωστό / Λάθος', () => {
+    const all = Object.values(reviews)
+    const expected = (key) => all.flatMap((review) => review[key]).map((item) => item.id).sort()
+    assert.deepEqual(psd200.study.flashcards.map((card) => card.id).filter(ofReview).sort(), expected('flashcards'))
+    assert.deepEqual(psd200.study.quizQuestions.map((question) => question.id).filter(ofReview).sort(), expected('quizQuestions'))
+    const answers = all.flatMap((review) => review.quizQuestions).filter((question) => question.type === 'tf').map((question) => question.correctIndex)
+    const share = answers.filter((answer) => answer === 0).length / answers.length
+    assert.ok(share >= 0.35 && share <= 0.65, `ισορροπία Σωστό / Λάθος: ${share}`)
+  })
+
+  test('οι ηλικίες των σταδίων του Freud υπάρχουν στο μάθημα, με την πηγή τους', () => {
+    const { lesson } = psd200.topics.find((topic) => topic.id === 'freud-erikson')
+    assert.ok(!('sourceNote' in lesson))
+    assert.match(lesson.sections.find((section) => section.id === 'w02-s-compare-stages').body, /φαλλικό από το 3ο ως το 6ο.*Σημειώσεις επανάληψης, σελ\. 13\)$/s)
+  })
 
   test('οι τέσσερις μεγάλες θεωρίες ακολουθούν την παρουσίαση και δηλώνεται η διαφορά από τον Οδηγό', () => {
     const card = (id) => psd200.study.flashcards.find((item) => item.id === id).back
