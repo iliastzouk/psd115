@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { COURSE_STATUS_LABEL, COURSE_STATUS_NOTE, courseHub } from '../src/core/routing/courseHub.js'
+import { COURSE_STATUS_LABEL, COURSE_STATUS_NOTE, courseHub, isPastExternal } from '../src/core/routing/courseHub.js'
 import { registry } from '../src/core/academic/data/index.js'
 import { getContentCourse } from '../src/core/routing/catalog.js'
 
@@ -84,6 +84,18 @@ describe('courseHub · συνθετικό registry (κανένα πραγματ�
     assert.equal(c.examDate, null, 'άγνωστη ημερομηνία')
     assert.equal(a.examDate, null, 'χωρίς εξετάσεις (unknown)')
     assert.equal(hub.sections.find((s) => s.termId === 'z').courses[0].examDate, null, 'μόνο η τελική εξέταση')
+  })
+  test('εξέταση εκτός προγράμματος σπουδών: φαίνεται ως και την ημέρα της, μετά όχι· τα υπόλοιπα μαθήματα μένουν', () => {
+    const reg = synthetic()
+    reg.courses[1].kind = 'external' // demo-b, εξέταση 2027-01-20
+    const shown = (today) => ids(courseHub(reg, withContent(), { today }).sections[0])
+    assert.deepEqual(shown('2027-01-19'), ['demo-b', 'demo-c', 'demo-a'])
+    assert.deepEqual(shown('2027-01-20'), ['demo-b', 'demo-c', 'demo-a'])
+    assert.deepEqual(shown('2027-01-21'), ['demo-c', 'demo-a'])
+    assert.deepEqual(shown(undefined), ['demo-b', 'demo-c', 'demo-a'], 'χωρίς σημερινή ημερομηνία δεν κρύβεται τίποτα')
+    assert.equal(isPastExternal({ kind: 'required' }, final('2026-01-01'), '2027-01-01'), false, 'μόνο εκτός προγράμματος')
+    assert.equal(isPastExternal({ kind: 'external' }, UNKNOWN, '2027-01-01'), false, 'άγνωστη ημερομηνία')
+    assert.equal(isPastExternal(null, UNKNOWN, '2027-01-01'), false)
   })
   test('ούτε το registry ούτε τα αποτελέσματα αλλάζουν· το αποτέλεσμα είναι frozen', () => {
     const reg = synthetic()

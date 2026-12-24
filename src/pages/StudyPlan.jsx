@@ -1,5 +1,5 @@
 import { Link, useOutletContext } from 'react-router-dom'
-import { currentTermId, termExamCourses } from '../core/routing/navigation.js'
+import { courseUnitWords, currentTermId, termExamCourses } from '../core/routing/navigation.js'
 import { studyPath } from '../core/routing/paths.js'
 import { termScope } from '../core/routing/scope.js'
 import { localDate } from '../core/study/studyPlan.js'
@@ -14,6 +14,7 @@ export default function StudyPlan({ courseId, today = localDate(new Date()) }) {
   const { exam, finalExam, units, plan, doneCount } = useCoursePlan(courseId, progress, today)
   const [first, ...rest] = plan.days
   const termId = currentTermId()
+  const words = courseUnitWords(courseId)
   const together = termId ? termExamCourses(termId) : []
 
   return (
@@ -41,9 +42,9 @@ export default function StudyPlan({ courseId, today = localDate(new Date()) }) {
         </SectionCard>
       ) : null}
 
-      <SectionCard title={`Διαβασμένες εβδομάδες: ${doneCount} από ${units.length}`}>
+      <SectionCard title={`Διαβασμένες ${words.many}: ${doneCount} από ${units.length}`}>
         <p className="text-sm text-slate-700 dark:text-slate-200">
-          Μια εβδομάδα μετρά ως διαβασμένη όταν δεις όλες τις κάρτες της και τσεκάρεις όλο τον «Έλεγχο μελέτης» στα θέματά της. {Object.values(exam.units).some((unit) => unit.reviewTopic) ? 'Οι σελίδες «Επανάληψη» δεν μετρούν εδώ: είναι για τις μέρες επανάληψης. ' : ''}Αν χάσεις μια μέρα, το πρόγραμμα ξαναμοιράζεται μόνο του.
+          Μια {words.one} μετρά ως διαβασμένη όταν δεις όλες τις κάρτες της και τσεκάρεις όλο τον «Έλεγχο μελέτης» στα θέματά της. {Object.values(exam.units).some((unit) => unit.reviewTopic) ? 'Οι σελίδες «Επανάληψη» δεν μετρούν εδώ: είναι για τις μέρες επανάληψης. ' : ''}Αν χάσεις μια μέρα, το πρόγραμμα ξαναμοιράζεται μόνο του.
         </p>
       </SectionCard>
 

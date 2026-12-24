@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { studyPath } from '../core/routing/paths.js'
-import { examTime, longDate } from './examDisplay.js'
+import { examFormatText, examTime, longDate } from './examDisplay.js'
 import SectionCard from './SectionCard.jsx'
 
 /** Τι εξετάζεται, σε ποια μορφή, και οι δύο είσοδοι της προετοιμασίας. Μόνο για μάθημα που δηλώνει `exam`. */
@@ -14,9 +14,7 @@ export default function ExamPanel({ courseId, exam, finalExam }) {
           </p>
         ) : null}
         <p className="text-sm text-slate-700 dark:text-slate-200">
-          {exam.formatAnnounced === false
-            ? `Η μορφή δεν έχει ανακοινωθεί${exam.closedNotes ? '. Κλειστές σημειώσεις' : ''}.`
-            : `Πολλαπλής επιλογής, Σωστό/Λάθος και ${exam.openQuestions} ανοιχτές ερωτήσεις${exam.closedNotes ? ', με κλειστές σημειώσεις' : ''}.`}
+          {examFormatText(exam)}
         </p>
         <div className="flex flex-wrap gap-2">
           <Link to={studyPath('today', courseId)} className="touch-manipulation inline-flex items-center min-h-[48px] rounded-xl bg-teal-700 px-4 text-sm font-medium text-white hover:bg-teal-800">

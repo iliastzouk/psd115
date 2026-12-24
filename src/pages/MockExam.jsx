@@ -1,11 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { getCourseExam } from '../core/routing/catalog.js'
-import { courseUnits } from '../core/routing/navigation.js'
+import { courseUnits, courseUnitWords } from '../core/routing/navigation.js'
 import { studyPath } from '../core/routing/paths.js'
 import { unitScope } from '../core/routing/scope.js'
 import { STUDY_CONTENT } from '../core/study/content.js'
-import { buildMockExam, gradeMockExam, MOCK_COUNTS } from '../core/study/mockExam.js'
+import { buildMockExam, gradeMockExam } from '../core/study/mockExam.js'
+import { clockNotice, clockText, mockIntroLines } from '../components/examDisplay.js'
 import SectionCard from '../components/SectionCard.jsx'
 
 const primary = 'touch-manipulation rounded-xl bg-teal-700 text-white px-5 text-sm font-medium min-h-[48px] hover:bg-teal-800'
@@ -62,7 +63,25 @@ function OpenQuestion({ question, number, text, submitted, onText }) {
   )
 }
 
+/** Ρολόι της προσομοίωσης. Ο αναγνώστης οθόνης ακούει μόνο τις ειδοποιήσεις, όχι κάθε δευτερόλεπτο. */
+function ExamClock({ endsAt }) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+  const left = endsAt - now
+  const notice = clockNotice(left)
+  return (
+    <div data-testid="mock-clock" className={`rounded-xl border px-4 py-3 text-sm ${notice ? 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100' : 'border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'}`}>
+      <p>Χρόνος που απομένει: <strong className="tabular-nums" role="timer">{clockText(left)}</strong></p>
+      <p role="status" className="font-medium">{notice}</p>
+    </div>
+  )
+}
+
 function Result({ result, courseId, unitLabel }) {
+  const words = courseUnitWords(courseId)
   return (
     <SectionCard title="Αποτέλεσμα">
       <div className="space-y-3" data-testid="mock-result">
@@ -70,7 +89,7 @@ function Result({ result, courseId, unitLabel }) {
         <p className="text-sm text-slate-700 dark:text-slate-200">
           Λάθος: {result.wrong}. Αναπάντητες: {result.blank}. Τις ανοιχτές ερωτήσεις τις ελέγχεις εσύ, με βάση την πρότυπη απάντηση.
         </p>
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Ανά εβδομάδα, πρώτα οι πιο αδύναμες</h3>
+        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Ανά {words.one}, πρώτα οι πιο αδύναμες</h3>
         <ul className="grid gap-2 sm:grid-cols-2">
           {result.byUnit.map((unit) => (
             <li key={unit.unitId}>
@@ -96,10 +115,12 @@ export default function MockExam({ courseId }) {
   const [answers, setAnswers] = useState({})
   const [texts, setTexts] = useState({})
   const [result, setResult] = useState(null)
+  const [endsAt, setEndsAt] = useState(null)
   const unitLabel = (unitId) => units.find((unit) => unit.unitId === unitId)?.label ?? unitId
 
   function start() {
     setPaper(buildMockExam({ study: STUDY_CONTENT[courseId], exam }))
+    setEndsAt(exam.mock?.minutes ? Date.now() + exam.mock.minutes * 60_000 : null)
     setAnswers({})
     setTexts({})
     setResult(null)
@@ -118,16 +139,11 @@ export default function MockExam({ courseId }) {
       <div className="space-y-5" data-testid="mock-intro">
         <h1 className="text-xl font-bold text-slate-900 dark:text-white">Προσομοίωση εξέτασης</h1>
         <div className="space-y-2 text-sm text-slate-700 dark:text-slate-200">
-          <p>{MOCK_COUNTS.mcq} πολλαπλής επιλογής, {MOCK_COUNTS.tf} Σωστό/Λάθος και {exam.openQuestions} ανοιχτές ερωτήσεις, μόνο από την εξεταστέα ύλη. Οι απαντήσεις φαίνονται αφού υποβάλεις.</p>
-          <p>
-            {exam.formatAnnounced === false
-              ? 'Η μορφή της εξέτασης δεν έχει ανακοινωθεί. Τα είδη και τα πλήθη των ερωτήσεων εδώ είναι δική μας επιλογή.'
-              : 'Η μορφή ακολουθεί την ανακοίνωση. Τα πλήθη των κλειστών ερωτήσεων είναι δική μας επιλογή, γιατί δεν έχουν ανακοινωθεί.'}
-          </p>
+          {mockIntroLines(exam).map((line) => <p key={line}>{line}</p>)}
           <p>Κλείσε σημειώσεις και κινητό. Αν φύγεις από τη σελίδα πριν υποβάλεις, οι απαντήσεις χάνονται.</p>
         </div>
         <button type="button" onClick={start} className={primary}>Έναρξη προσομοίωσης</button>
-        <SectionCard title="Ερωτήσεις ανάπτυξης ανά εβδομάδα">
+        <SectionCard title={`Ερωτήσεις ανάπτυξης ανά ${courseUnitWords(courseId).one}`}>
           <ul className="grid gap-2 sm:grid-cols-2">
             {units.map((unit) => (
               <li key={unit.unitId}>
@@ -144,16 +160,17 @@ export default function MockExam({ courseId }) {
 
   const submitted = result !== null
   const closed = [
-    { title: 'Μέρος Α: Πολλαπλής επιλογής', questions: paper.mcq, from: 1 },
-    { title: 'Μέρος Β: Σωστό ή Λάθος', questions: paper.tf, from: paper.mcq.length + 1 },
-  ]
+    { title: 'Πολλαπλής επιλογής', questions: paper.mcq, from: 1 },
+    { title: 'Σωστό ή Λάθος', questions: paper.tf, from: paper.mcq.length + 1 },
+  ].filter((part) => part.questions.length)
+  const partName = (index) => `Μέρος ${'ΑΒΓ'[index]}`
   const closedTotal = paper.mcq.length + paper.tf.length
   return (
     <div className="space-y-5">
       <h1 className="text-xl font-bold text-slate-900 dark:text-white">Προσομοίωση εξέτασης</h1>
-      {submitted ? <Result result={result} courseId={courseId} unitLabel={unitLabel} /> : null}
-      {closed.map((part) => (
-        <SectionCard key={part.title} title={part.title}>
+      {submitted ? <Result result={result} courseId={courseId} unitLabel={unitLabel} /> : endsAt ? <div className="sticky top-24 z-[5]"><ExamClock key={endsAt} endsAt={endsAt} /></div> : null}
+      {closed.map((part, partIndex) => (
+        <SectionCard key={part.title} title={`${partName(partIndex)}: ${part.title}`}>
           <div className="space-y-4">
             {part.questions.map((question, index) => (
               <ClosedQuestion
@@ -168,7 +185,7 @@ export default function MockExam({ courseId }) {
           </div>
         </SectionCard>
       ))}
-      <SectionCard title="Μέρος Γ: Ανοιχτές ερωτήσεις">
+      <SectionCard title={`${partName(closed.length)}: Ανοιχτές ερωτήσεις`}>
         <div className="space-y-4">
           {paper.open.map((question, index) => (
             <OpenQuestion

@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { useRouteIdentity } from '../../core/routing/hooks.js'
 import { getContentCourse, getCourseExam, getUnit } from '../../core/routing/catalog.js'
 import { LEGACY_TOOLS } from '../../core/routing/legacy.js'
+import { courseUnitWords } from '../../core/routing/navigation.js'
 import { coursePath, studyPath, unitPath } from '../../core/routing/paths.js'
 import { unitScope } from '../../core/routing/scope.js'
 import FlashcardsPage from '../FlashcardsPage.jsx'
@@ -71,7 +72,7 @@ function ScopeChooser({ tool, courseId }) {
       <h1 className="text-lg font-bold text-slate-900 dark:text-white">
         {TOOL_LABELS[tool]} · {courseId.toUpperCase()}
       </h1>
-      <p className="text-sm text-slate-600 dark:text-slate-300">Διάλεξε εβδομάδα:</p>
+      <p className="text-sm text-slate-600 dark:text-slate-300">Διάλεξε {courseUnitWords(courseId).one}:</p>
       <ul className="grid gap-2 sm:grid-cols-2">
         {course.course.units.map((u) => (
           <li key={u.id}>

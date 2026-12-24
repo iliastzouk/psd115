@@ -39,7 +39,8 @@ const LESSON_KEYS = ['intro', 'sections', 'focusAreas', 'keywords', 'sourceNote'
 const LESSON_SECTION_KEYS = ['id', 'title', 'body']
 const LESSON_TRAP_KEYS = ['id', 'wrong', 'correct']
 const LESSON_EXAM_KEYS = ['id', 'question', 'idealAnswer']
-const EXAM_KEYS = ['source', 'closedNotes', 'openQuestions', 'formatAnnounced', 'guidance', 'finalReview', 'units']
+const EXAM_KEYS = ['source', 'closedNotes', 'openQuestions', 'formatAnnounced', 'mock', 'guidance', 'finalReview', 'units']
+const EXAM_MOCK_KEYS = ['mcq', 'tf', 'minutes']
 const EXAM_UNIT_KEYS = { in: ['scope', 'material', 'reading', 'reviewTopic'], out: ['scope'] }
 const TERM_KEYS = ['unit', 'units', 'unitShort']
 const QUESTION_TYPES = new Set(['mcq', 'tf'])
@@ -336,6 +337,15 @@ function checkExam(exam, unitIds, unitOfTopic, study, err, unknownKeys, texts) {
   if (typeof exam.closedNotes !== 'boolean') err('exam: το closedNotes πρέπει να είναι true ή false')
   if ('formatAnnounced' in exam && typeof exam.formatAnnounced !== 'boolean') err('exam: το formatAnnounced πρέπει να είναι true ή false')
   if (!Number.isInteger(exam.openQuestions) || exam.openQuestions < 1) err('exam: το openQuestions πρέπει να είναι θετικός ακέραιος')
+  if ('mock' in exam) {
+    if (!isObj(exam.mock)) err('exam.mock: αναμενόταν αντικείμενο')
+    else {
+      unknownKeys(exam.mock, EXAM_MOCK_KEYS, 'exam.mock')
+      if (!Number.isInteger(exam.mock.mcq) || exam.mock.mcq < 1) err('exam.mock: το mcq πρέπει να είναι θετικός ακέραιος')
+      if (!Number.isInteger(exam.mock.tf) || exam.mock.tf < 0) err('exam.mock: το tf πρέπει να είναι μη αρνητικός ακέραιος')
+      if ('minutes' in exam.mock && (!Number.isInteger(exam.mock.minutes) || exam.mock.minutes < 1)) err('exam.mock: το minutes πρέπει να είναι θετικός ακέραιος')
+    }
+  }
   if (!Array.isArray(exam.guidance) || !exam.guidance.length || !exam.guidance.every(isText)) err('exam: το guidance πρέπει να είναι μη κενός πίνακας κειμένων')
   if ('finalReview' in exam && !unitOfTopic.has(exam.finalReview)) err(`exam: άγνωστο topic στο finalReview «${exam.finalReview}»`)
   if (!isObj(exam.units)) return err('exam.units: αναμενόταν αντικείμενο')

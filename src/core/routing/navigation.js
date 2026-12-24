@@ -10,7 +10,8 @@
  */
 import { registry } from '../academic/data/index.js'
 import { getCurrentTerm, getEnrollments, getFinalExam } from '../academic/selectors.js'
-import { addDays } from '../study/studyPlan.js'
+import { DEFAULT_TERMS, unitWords } from '../content/terms.js'
+import { addDays, localDate } from '../study/studyPlan.js'
 import { getContentCourse, getCourseExam, getUnit } from './catalog.js'
 import { courseHub } from './courseHub.js'
 import { LEGACY_TOOLS, legacyKeyForTopic } from './legacy.js'
@@ -62,7 +63,10 @@ export function activeCourseId(identity) {
 export const courseHomePath = (courseId) => coursePath(courseId)
 
 /** Αρχική μαθημάτων της εφαρμογής (Φάση 6c): courseHub πάνω στο registry και στον κατάλογο περιεχομένου. */
-export const appCourseHub = () => courseHub(registry, (courseId) => Boolean(getContentCourse(courseId)))
+export const appCourseHub = (today = localDate(new Date())) => courseHub(registry, (courseId) => Boolean(getContentCourse(courseId)), { today })
+
+/** Πώς λέγονται οι units του μαθήματος μέσα σε πρόταση (terms.js). */
+export const courseUnitWords = (courseId) => unitWords(getContentCourse(courseId)?.course.terms ?? DEFAULT_TERMS)
 
 /** Units ενός μαθήματος, ταξινομημένες κατά `order`. Κενό για μάθημα χωρίς περιεχόμενο. */
 export function courseUnits(courseId) {

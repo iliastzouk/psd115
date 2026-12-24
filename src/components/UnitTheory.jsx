@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-/** Όλη η θεωρία της εβδομάδας σε μία σελίδα, με τη σειρά των θεμάτων. Κλειστή στην αρχή· κενή όταν δεν υπάρχει θεωρία. */
-export default function UnitTheory({ topics }) {
+/** Όλη η θεωρία μιας unit σε μία σελίδα, με τη σειρά των θεμάτων. Κλειστή στην αρχή· κενή όταν δεν υπάρχει θεωρία. */
+export default function UnitTheory({ topics, words }) {
   const [open, setOpen] = useState(false)
   const withTheory = topics
     .map(({ topicId, title, path, lesson }) => ({
@@ -29,7 +29,7 @@ export default function UnitTheory({ topics }) {
           className="touch-manipulation w-full min-h-[52px] flex items-center justify-between gap-3 px-4 py-3 text-left font-semibold text-slate-900 dark:text-white"
         >
           <span>
-            Όλη η θεωρία της εβδομάδας
+            Όλη η θεωρία της {words.of}
             <span className="block text-xs font-normal text-slate-600 dark:text-slate-300 mt-0.5">
               {withTheory.length === 1 ? '1 θέμα' : `${withTheory.length} θέματα`} στη σειρά, για συνεχόμενο διάβασμα
             </span>

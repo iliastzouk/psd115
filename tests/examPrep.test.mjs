@@ -12,9 +12,10 @@ import { deriveExams } from '../src/core/content/registry.js'
 import { getCourseExam } from '../src/core/routing/catalog.js'
 import { courseFinalExam, reservedExamDays, termExamCourses } from '../src/core/routing/navigation.js'
 import { getFinalExam } from '../src/core/academic/selectors.js'
-import { longDate, shortDate, unitMaterialLabel } from '../src/components/examDisplay.js'
+import { clockNotice, clockText, examFormatText, longDate, mockIntroLines, shortDate, unitMaterialLabel } from '../src/components/examDisplay.js'
 import { STUDY_CONTENT } from '../src/core/study/content.js'
-import { buildMockExam, gradeMockExam } from '../src/core/study/mockExam.js'
+import { courseTerms, unitWords } from '../src/core/content/terms.js'
+import { buildMockExam, gradeMockExam, mockCounts } from '../src/core/study/mockExam.js'
 import { addDays, buildStudyPlan, daysBetween, localDate, unitDone, unitRequirements } from '../src/core/study/studyPlan.js'
 import { selectStudyMaterial } from '../src/core/study/scope.js'
 
@@ -53,6 +54,15 @@ describe('συμβόλαιο: exam', () => {
     assert.match(errorsWith({ units: { ...psd200.exam.units, w04: { scope: 'in', reading: 'x' } } }), /exam\.units «w04»: άκυρο material/)
     assert.match(errorsWith({ units: { ...psd200.exam.units, w04: { scope: 'in', material: 'full' } } }), /«w04»: λείπει ή είναι κενό το «reading»/)
   })
+  test('mock: προαιρετικά δικά μας πλήθη και χρόνος, όταν έχουν ανακοινωθεί μόνο τα είδη', () => {
+    assert.equal(errorsWith({ mock: { mcq: 20, tf: 0, minutes: 90 } }), '')
+    assert.equal(errorsWith({ mock: { mcq: 5, tf: 5 } }), '')
+    assert.match(errorsWith({ mock: 20 }), /exam\.mock: αναμενόταν αντικείμενο/)
+    assert.match(errorsWith({ mock: { mcq: 0, tf: 0 } }), /exam\.mock: το mcq/)
+    assert.match(errorsWith({ mock: { mcq: 1, tf: -1 } }), /exam\.mock: το tf/)
+    assert.match(errorsWith({ mock: { mcq: 1, tf: 0, minutes: 0 } }), /exam\.mock: το minutes/)
+    assert.match(errorsWith({ mock: { mcq: 1, tf: 0, seconds: 5 } }), /exam\.mock: άγνωστο πεδίο «seconds»/)
+  })
   test('σελίδες επανάληψης: προαιρετικές, αλλά υπαρκτά topics της ίδιας unit', () => {
     const { units } = psd200.exam
     assert.ok(inScope.every((u) => units[u].reviewTopic === `week-${Number(u.slice(1))}-review`))
@@ -81,6 +91,12 @@ describe('προσομοίωση εξέτασης', () => {
     assert.equal(paper.tf.length, 10)
     assert.equal(paper.open.length, 2)
     assert.ok(paper.mcq.every((q) => q.type === 'mcq') && paper.tf.every((q) => q.type === 'tf'))
+  })
+  test('τα πλήθη του μαθήματος (`mock`) υπερισχύουν των προεπιλογών', () => {
+    assert.deepEqual(mockCounts(psd200.exam), { mcq: 20, tf: 10 })
+    const exam = { ...psd200.exam, openQuestions: 4, mock: { mcq: 12, tf: 0, minutes: 90 } }
+    const paper = buildMockExam({ study, exam, random: seeded(5) })
+    assert.deepEqual([paper.mcq.length, paper.tf.length, paper.open.length], [12, 0, 4])
   })
   test('μόνο από εβδομάδες εντός ύλης, χωρίς διπλές ερωτήσεις', () => {
     for (let seed = 1; seed <= 25; seed += 1) {
@@ -247,6 +263,28 @@ describe('ημερομηνία και κείμενα εξέτασης', () => {
       enrollments: [{ courseId: 'x', termId: 'b', exams: final('2027-02-02') }, { courseId: 'x', termId: 'a', exams: final('2026-02-02') }],
     }
     assert.deepEqual(getFinalExam(reg, 'x'), { date: '2027-02-02', time: null })
+  })
+  test('κείμενα μορφής: λέμε μόνο όσα έχουν ανακοινωθεί', () => {
+    const known = { closedNotes: true, openQuestions: 4, mock: { mcq: 20, tf: 0, minutes: 90 } }
+    assert.equal(examFormatText(psd200.exam), 'Πολλαπλής επιλογής, Σωστό/Λάθος και 2 ανοιχτές ερωτήσεις, με κλειστές σημειώσεις.')
+    assert.equal(examFormatText(known), 'Πολλαπλής επιλογής και ανοιχτές ερωτήσεις, σε 90 λεπτά, με κλειστές σημειώσεις.')
+    assert.equal(examFormatText({ closedNotes: true, openQuestions: 3, formatAnnounced: false }), 'Η μορφή δεν έχει ανακοινωθεί. Κλειστές σημειώσεις.')
+    assert.equal(mockIntroLines(psd200.exam).length, 2)
+    const lines = mockIntroLines(known)
+    assert.match(lines[0], /^20 πολλαπλής επιλογής και 4 ανοιχτές ερωτήσεις,/)
+    assert.match(lines[1], /όχι τα πλήθη τους/)
+    assert.match(lines[2], /90 λεπτά/)
+  })
+  test('ρολόι προσομοίωσης: ειδοποιήσεις στα 10 λεπτά, στο 1 λεπτό και στη λήξη', () => {
+    assert.deepEqual([90 * 60_000, 61_000, 59_400, 0, -5000].map(clockText), ['90:00', '1:01', '1:00', '0:00', '0:00'])
+    assert.equal(clockNotice(600_001), '')
+    assert.match(clockNotice(600_000), /10 λεπτά/)
+    assert.match(clockNotice(60_000), /1 λεπτό/)
+    assert.match(clockNotice(0), /τελείωσε/)
+  })
+  test('οι units λέγονται όπως ορίζει το μάθημα', () => {
+    assert.deepEqual(unitWords(courseTerms(psd200)), { one: 'εβδομάδα', many: 'εβδομάδες', of: 'εβδομάδας' })
+    assert.deepEqual(unitWords(), { one: 'ενότητα', many: 'ενότητες', of: 'ενότητας' })
   })
   test('ετικέτες υλικού και ημερομηνίες στα ελληνικά', () => {
     assert.equal(unitMaterialLabel(undefined), 'Διαθέσιμο')

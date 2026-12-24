@@ -11,7 +11,8 @@ import { isCourseId } from './ids.js'
 export const UNKNOWN = 'unknown'
 export const isUnknown = (v) => v === UNKNOWN
 
-export const COURSE_KINDS = ['required', 'elective', UNKNOWN]
+/** `external`: εξέταση εκτός προγράμματος σπουδών· φεύγει από την αρχική και το μενού μόλις περάσει η ημερομηνία της. */
+export const COURSE_KINDS = ['required', 'elective', 'external', UNKNOWN]
 /** Κατάσταση του μαθήματος στον κατάλογο (ΟΧΙ το αποτέλεσμα του χρήστη — αυτό είναι στην Enrollment). */
 export const COURSE_STATUSES = ['active', 'retired', UNKNOWN]
 export const ENROLLMENT_STATUSES = ['planned', 'in-progress', 'passed', 'failed', 'withdrawn', UNKNOWN]
@@ -98,10 +99,10 @@ export function validateCourses(courses, { totalSemesters = UNKNOWN } = {}) {
     if (!COURSE_STATUSES.includes(c.status)) errors.push(`${w}.status: ${COURSE_STATUSES.join(' | ')}`)
     const s = c.curriculumSemester
     if (s === null) {
-      // null = «εξάμηνο δεν εφαρμόζεται», μόνο για ρητά επιλογής μάθημα.
-      if (c.kind !== 'elective') errors.push(`${w}.curriculumSemester: null επιτρέπεται μόνο σε kind "elective"`)
+      // null = «εξάμηνο δεν εφαρμόζεται», μόνο για ρητά επιλογής ή εκτός προγράμματος μάθημα.
+      if (!['elective', 'external'].includes(c.kind)) errors.push(`${w}.curriculumSemester: null επιτρέπεται μόνο σε kind "elective" ή "external"`)
     } else if (!(isUnknown(s) || (Number.isInteger(s) && s >= 1 && s <= maxSem))) {
-      errors.push(`${w}.curriculumSemester: ακέραιος 1–${maxSem}, "${UNKNOWN}", ή null (μόνο elective)`)
+      errors.push(`${w}.curriculumSemester: ακέραιος 1–${maxSem}, "${UNKNOWN}", ή null (μόνο elective ή external)`)
     }
   })
   const objs = courses.filter(isObj)

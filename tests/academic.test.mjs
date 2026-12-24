@@ -113,9 +113,10 @@ describe('Courses', () => {
   test('έγκυρο υποχρεωτικό / επιλογής / unknown εξάμηνο', () => {
     assert.deepEqual(validateCourses([course()]), [])
     assert.deepEqual(validateCourses([course({ kind: 'elective', curriculumSemester: null })]), [])
+    assert.deepEqual(validateCourses([course({ kind: 'external', curriculumSemester: null })]), [])
     assert.deepEqual(validateCourses([course({ kind: UNKNOWN, curriculumSemester: UNKNOWN })]), [])
   })
-  test('null εξάμηνο μόνο σε ρητά elective (null ≠ unknown)', () => {
+  test('null εξάμηνο μόνο σε ρητά elective ή external (null ≠ unknown)', () => {
     assert.ok(validateCourses([course({ kind: 'required', curriculumSemester: null })]).length > 0)
     assert.ok(validateCourses([course({ kind: UNKNOWN, curriculumSemester: null })]).length > 0)
   })
