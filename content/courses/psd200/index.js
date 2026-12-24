@@ -11,6 +11,7 @@ import { studyGuideOutline } from './studyGuideOutline.js'
 import { week1Lesson } from './units/w01.js'
 import { slideWeeks } from './units/slideWeeks.js'
 import { exam } from './exam.js'
+import { accentAt, topicLesson } from '../studyMaterial.js'
 
 const outlineByUnit = new Map(studyGuideOutline.map((entry) => [entry.unit, entry]))
 const unitById = new Map(course.units.map((unit) => [unit.id, unit]))
@@ -81,21 +82,11 @@ const trapsById = byId(week1Lesson.traps)
 
 const OUT_NOTE = 'Εκτός ύλης της τελικής εξέτασης, σύμφωνα με την ανακοίνωση της διδάσκουσας.'
 
-const accentAt = (index) => ['sky', 'emerald', 'violet'][index % 3]
-const pick = (source, keys) => Object.fromEntries(keys.filter((key) => key in source).map((key) => [key, source[key]]))
-
 /** Μάθημα ενός topic από εβδομάδα με παρουσίαση (slideWeek). */
 function slideLesson(week, topicId) {
   const content = week.topics[topicId]
   if (!content) throw new Error(`PSD200: λείπει το υλικό για «${topicId}»`)
-  return {
-    pptRange: `Διαφάνειες ${formatSlideRange(content.slides)}`,
-    accent: accentAt(Object.keys(week.topics).indexOf(topicId)),
-    categoryId: content.category.id,
-    flashcards: content.flashcards.map((card) => card.id),
-    lessonQuizIds: content.quizQuestions.map((question) => question.id),
-    ...pick(content, ['sections', 'examQuestions', 'progressChecklist', 'traps', 'memoryHackLines', 'sourceNote']),
-  }
+  return topicLesson(content, Object.keys(week.topics).indexOf(topicId), `Διαφάνειες ${formatSlideRange(content.slides)}`)
 }
 
 export const topics = Object.freeze(topicIdentities.map((topic) => {
