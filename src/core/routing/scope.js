@@ -43,3 +43,4 @@ export function formatScope(scope) {
 
 export const courseScope = (courseId) => formatScope({ kind: 'course', courseId })
 export const unitScope = (courseId, unitId) => formatScope({ kind: 'unit', courseId, unitId })
+export const termScope = (termId) => formatScope({ kind: 'term', termId })

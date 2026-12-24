@@ -14,7 +14,9 @@ export default function ExamPanel({ courseId, exam, finalExam }) {
           </p>
         ) : null}
         <p className="text-sm text-slate-700 dark:text-slate-200">
-          Πολλαπλής επιλογής, Σωστό/Λάθος και {exam.openQuestions} ανοιχτές ερωτήσεις{exam.closedNotes ? ', με κλειστές σημειώσεις' : ''}.
+          {exam.formatAnnounced === false
+            ? `Η μορφή δεν έχει ανακοινωθεί${exam.closedNotes ? '. Κλειστές σημειώσεις' : ''}.`
+            : `Πολλαπλής επιλογής, Σωστό/Λάθος και ${exam.openQuestions} ανοιχτές ερωτήσεις${exam.closedNotes ? ', με κλειστές σημειώσεις' : ''}.`}
         </p>
         <div className="flex flex-wrap gap-2">
           <Link to={studyPath('today', courseId)} className="touch-manipulation inline-flex items-center min-h-[48px] rounded-xl bg-teal-700 px-4 text-sm font-medium text-white hover:bg-teal-800">

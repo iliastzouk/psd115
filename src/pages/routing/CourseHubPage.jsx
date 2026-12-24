@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { COURSE_STATUS_LABEL, COURSE_STATUS_NOTE } from '../../core/routing/courseHub.js'
-import { appCourseHub } from '../../core/routing/navigation.js'
+import { appCourseHub, currentTermId, termExamCourses } from '../../core/routing/navigation.js'
+import { studyPath } from '../../core/routing/paths.js'
+import { termScope } from '../../core/routing/scope.js'
 import { APP_NAME } from '../../layouts/courseNav.js'
 
 /**
@@ -8,6 +10,8 @@ import { APP_NAME } from '../../layouts/courseNav.js'
  * Δεν διαβάζει πρόοδο ή storage· κανένα μάθημα στον κώδικα.
  */
 const hub = appCourseHub()
+const termId = currentTermId()
+const hasDailyPlan = Boolean(termId) && termExamCourses(termId).length > 0
 
 const SECTION_SUFFIX = { current: 'τρέχον εξάμηνο', upcoming: 'επόμενο εξάμηνο', past: 'προηγούμενο εξάμηνο' }
 const sectionTitle = (s) => (s.role === 'unassigned' ? 'Χωρίς εξάμηνο' : SECTION_SUFFIX[s.role] ? `${s.label} · ${SECTION_SUFFIX[s.role]}` : s.label)
@@ -28,6 +32,14 @@ export default function CourseHubPage() {
         </p>
         <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-4 max-w-lg mx-auto">Όχι επίσημο υλικό ιδρύματος, προσωπική μελέτη.</p>
       </div>
+
+      {hasDailyPlan ? (
+        <div className="flex justify-center">
+          <Link to={studyPath('today', termScope(termId))} className="touch-manipulation inline-flex items-center min-h-[48px] rounded-xl bg-teal-700 px-5 text-sm font-medium text-white hover:bg-teal-800">
+            Τι διαβάζω σήμερα
+          </Link>
+        </div>
+      ) : null}
 
       {hub.sections.map((s) => (
         <section key={s.termId ?? 'unassigned'} aria-label={sectionTitle(s)}>

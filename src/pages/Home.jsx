@@ -28,7 +28,7 @@ export default function Home({ courseId }) {
         </p>
       </div>
 
-      {courseId === 'psd200' ? (
+      {exam ? (
         <div className="flex justify-center">
           <Link to={termPath('2026F')} className="inline-flex items-center rounded-full border border-teal-200 dark:border-teal-800 px-4 py-2 text-sm font-medium text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/30">
             Fall 2026 · Ημερολόγιο εξαμήνου

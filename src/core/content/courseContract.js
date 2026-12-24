@@ -12,9 +12,10 @@
  *                   flashcards, lessonQuizIds, progressChecklist, traps, memoryHackLines,
  *                   examQuestions, pptRange, accent }
  *     docs:       [{ id, unit, kind, path, provenance }]  path σχετικό με το public/
- *     exam?:      { source, closedNotes, openQuestions, guidance: string[],
+ *     exam?:      { source, closedNotes, openQuestions, formatAnnounced?: boolean, guidance: string[],
  *                   units: { [unitId]: { scope: 'in', material: 'full' | 'partial', reading } | { scope: 'out' } } }
- *                 εξεταστέα ύλη και μορφή της τελικής εξέτασης· η ημερομηνία μένει στο academic registry
+ *                 εξεταστέα ύλη και μορφή της τελικής εξέτασης· η ημερομηνία μένει στο academic registry.
+ *                 formatAnnounced: false = η μορφή δεν έχει ανακοινωθεί· η προσομοίωση είναι δική μας επιλογή
  *     slides?:    { decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }
  *     provenance: { origin: 'original', license: 'own', author }
  *               | { origin: 'licensed', source, license | permission, attribution }
@@ -36,7 +37,7 @@ const LESSON_KEYS = ['intro', 'sections', 'focusAreas', 'keywords', 'sourceNote'
 const LESSON_SECTION_KEYS = ['id', 'title', 'body']
 const LESSON_TRAP_KEYS = ['id', 'wrong', 'correct']
 const LESSON_EXAM_KEYS = ['id', 'question', 'idealAnswer']
-const EXAM_KEYS = ['source', 'closedNotes', 'openQuestions', 'guidance', 'units']
+const EXAM_KEYS = ['source', 'closedNotes', 'openQuestions', 'formatAnnounced', 'guidance', 'units']
 const EXAM_UNIT_KEYS = { in: ['scope', 'material', 'reading'], out: ['scope'] }
 const TERM_KEYS = ['unit', 'units', 'unitShort']
 const QUESTION_TYPES = new Set(['mcq', 'tf'])
@@ -331,6 +332,7 @@ function checkExam(exam, unitIds, study, err, unknownKeys, texts) {
   unknownKeys(exam, EXAM_KEYS, 'exam')
   texts(exam, ['source'], 'exam')
   if (typeof exam.closedNotes !== 'boolean') err('exam: το closedNotes πρέπει να είναι true ή false')
+  if ('formatAnnounced' in exam && typeof exam.formatAnnounced !== 'boolean') err('exam: το formatAnnounced πρέπει να είναι true ή false')
   if (!Number.isInteger(exam.openQuestions) || exam.openQuestions < 1) err('exam: το openQuestions πρέπει να είναι θετικός ακέραιος')
   if (!Array.isArray(exam.guidance) || !exam.guidance.length || !exam.guidance.every(isText)) err('exam: το guidance πρέπει να είναι μη κενός πίνακας κειμένων')
   if (!isObj(exam.units)) return err('exam.units: αναμενόταν αντικείμενο')

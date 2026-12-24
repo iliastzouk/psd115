@@ -15,6 +15,9 @@ import { fileURLToPath } from 'node:url'
 import { COURSES } from '../content/courses/index.js'
 import { psd115 } from '../content/courses/psd115/index.js'
 import { psd200 } from '../content/courses/psd200/index.js'
+import { psd110 } from '../content/courses/psd110/index.js'
+import { course as psd110Course } from '../content/courses/psd110/course.js'
+import { study as psd110Study } from '../content/courses/psd110/study.js'
 import { course as psd200Course } from '../content/courses/psd200/course.js'
 import { study as psd200Study } from '../content/courses/psd200/study.js'
 import { course as psd115Course } from '../content/courses/psd115/course.js'
@@ -47,6 +50,7 @@ const EXPECTED_CATALOG = {
     topics: psd200.topics,
     docs: [],
   },
+  psd110: { course: psd110Course, topics: psd110.topics, docs: [] },
 }
 const EXPECTED_STUDY = {
   psd115: {
@@ -71,6 +75,16 @@ const EXPECTED_STUDY = {
       examQuestions: psd200Study.examQuestions[unit.id],
     }])),
   },
+  psd110: {
+    flashcards: psd110Study.flashcards,
+    quizQuestions: psd110Study.quizQuestions,
+    categories: psd110Study.categories,
+    getCategoryLabel: psd110Study.getCategoryLabel,
+    units: Object.fromEntries(psd110Course.units.map((unit) => [unit.id, {
+      categories: psd110Study.unitCategories[unit.id],
+      examQuestions: psd110Study.examQuestions[unit.id],
+    }])),
+  },
 }
 
 const catalog = deriveCatalog(COURSES)
@@ -78,9 +92,10 @@ const study = deriveStudyContent(COURSES)
 
 describe('content/courses/index.js: μόνο πραγματικά μαθήματα', () => {
   test('τα ενεργά manifests περνούν το συμβόλαιο περιεχομένου', () => {
-    assert.deepEqual(COURSES.map((m) => m.id), ['psd115', 'psd200'])
+    assert.deepEqual(COURSES.map((m) => m.id), ['psd115', 'psd200', 'psd110'])
     assert.equal(COURSES[0], psd115)
     assert.equal(COURSES[1], psd200)
+    assert.equal(COURSES[2], psd110)
     for (const m of COURSES) assert.deepEqual(checkCourseContent(m), [], m.id)
   })
   test('κάθε μάθημα υπάρχει στον ακαδημαϊκό κατάλογο· κανένα δοκιμαστικό', () => {

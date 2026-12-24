@@ -109,6 +109,8 @@ for (const d of sources) routes.push({ group: 'canonical', path: P.documentPath(
 routes.push({ group: 'canonical', path: P.termPath('2026F'), testid: 'term-page', link: '/psd200', appHeader: true })
 routes.push({ group: 'canonical', path: P.termPath('2026S'), testid: 'term-page', appHeader: true })
 routes.push({ group: 'canonical', path: '/psd200', title: 'Exam Prep System', link: '/terms/2026F', header: 'psd200' })
+routes.push({ group: 'canonical', path: '/psd110', title: 'Exam Prep System', text: 'Η μορφή δεν έχει ανακοινωθεί', link: '/study/today?scope=psd110', header: 'psd110' })
+routes.push({ group: 'canonical', path: '/psd110/units/w04', link: '/psd110/topics/ethics-psychological-egoism', header: 'psd110' })
 routes.push({ group: 'negative', path: '/psd200/units/k1', notFound: true, header: 'psd200' })
 routes.push({ group: 'negative', path: '/psd200/topics/pavlov', notFound: true, header: 'psd200' })
 routes.push({ group: 'canonical', path: P.studyPath('today', 'term:2026F'), testid: 'study-today' })
@@ -542,8 +544,21 @@ const beforeExam = failures.length
   if (events.length !== 29 || events.filter((e) => e.ok === 1).length !== 28 || !events.every((e) => e.item.startsWith('psd200/'))) fail('εξέταση: η πρόοδος δεν έγραψε 29 απαντήσεις του PSD200')
   await page.goto(BASE + '/study/review?scope=unit:psd200/w01', { waitUntil: 'networkidle' })
   if (!(await page.locator('main').textContent())?.includes(byId.get(names[0]).question)) fail('εξέταση: το λάθος δεν μπήκε στην επανάληψη λαθών')
+
+  // Δύο μαθήματα μαζί: η αρχική οδηγεί στη σημερινή μελέτη, και το PSD110 αφήνει ελεύθερες την παραμονή και την ημέρα του PSD200.
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+  await page.getByRole('link', { name: 'Τι διαβάζω σήμερα' }).click()
+  await page.getByTestId('study-today').waitFor({ timeout: 5000 }).catch(() => fail('εξέταση: δεν άνοιξε η σημερινή μελέτη'))
+  const todayIds = await page.locator('[data-testid^="today-psd"]').evaluateAll((els) => els.map((el) => el.dataset.testid))
+  if (JSON.stringify(todayIds) !== JSON.stringify(['today-psd200', 'today-psd110'])) fail(`εξέταση: λάθος μαθήματα στη σημερινή μελέτη (${todayIds})`)
+  await page.getByRole('link', { name: 'Όλο το πρόγραμμα του PSD110' }).click()
+  await page.getByTestId('study-plan').waitFor({ timeout: 5000 }).catch(() => fail('εξέταση: δεν άνοιξε το πρόγραμμα του PSD110'))
+  const ethicsDays = await page.getByTestId('plan-days').locator('li').allTextContents()
+  if (ethicsDays.length !== 28 || !ethicsDays.slice(-2).every((text) => /Προτεραιότητα στο PSD200/.test(text)) || !/Μόνο τα λάθη σου/.test(ethicsDays.at(-3))) fail('εξέταση: το πρόγραμμα του PSD110 δεν αφήνει ελεύθερες τις μέρες του PSD200')
+  await page.goto(BASE + '/study/exam?scope=psd110', { waitUntil: 'networkidle' })
+  if (!/δεν έχει ανακοινωθεί/.test((await page.locator('main').textContent()) ?? '')) fail('εξέταση: η προσομοίωση του PSD110 δεν λέει ότι η μορφή δεν έχει ανακοινωθεί')
   await context.close()
-  console.log(`${failures.length > beforeExam ? '✗' : '✓'} Προετοιμασία εξέτασης PSD200: πρόγραμμα 28 ημερών · προσομοίωση 30 κλειστών και 2 ανοιχτών · πρόοδος και λάθη`)
+  console.log(`${failures.length > beforeExam ? '✗' : '✓'} Προετοιμασία εξέτασης PSD200: πρόγραμμα 28 ημερών · προσομοίωση 30 κλειστών και 2 ανοιχτών · πρόοδος και λάθη · PSD110 και σημερινή μελέτη`)
 }
 
 await browser.close()
