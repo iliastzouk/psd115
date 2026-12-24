@@ -1,4 +1,5 @@
 import { put } from '@vercel/blob'
+import { privateDeckFor } from '../src/server/privateDecks.js'
 import { isSameOrigin, verifyPsd200Session } from '../src/server/psd200Auth.js'
 
 export const config = { api: { bodyParser: false } }
@@ -25,6 +26,8 @@ export default async function handler(req, res) {
   if (!isSameOrigin(req)) return res.status(403).json({ error: 'Cross-origin request rejected.' })
   const session = await verifyPsd200Session(req)
   if (!session.ok) return res.status(session.status).json({ error: session.error })
+  const deck = privateDeckFor(req)
+  if (!deck) return res.status(404).json({ error: 'Unknown slide deck.' })
 
   const contentType = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase()
   if (contentType !== 'application/pdf') return res.status(415).json({ error: 'Please upload a PDF file.' })
@@ -41,7 +44,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const blob = await put('psd200/week1/source.pdf', body, {
+    const blob = await put(deck.pathname, body, {
       access: 'private',
       addRandomSuffix: false,
       allowOverwrite: true,

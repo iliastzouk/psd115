@@ -1,21 +1,20 @@
+import { PSD110_DECKS } from './psd110/slides.js'
 import { PPT_DECK_REGISTRY as PSD115_DECKS } from './psd115/pptDeckRegistry.js'
 
 /**
  * Κοινό registry προβολής διαφανειών.
  * Κάθε μάθημα κρατά το δικό του deck configuration· ο renderer καταναλώνει μόνο αυτό το ενιαίο registry.
+ * `privateDeck`: το PDF έρχεται μόνο από ιδιωτικό χώρο μετά από σύνδεση (κλειδί του src/server/privateDecks.js).
  */
 export const PPT_DECK_REGISTRY = {
   ...PSD115_DECKS,
+  ...PSD110_DECKS,
   psd200Week1: {
     bodies: {},
     totalSlides: 41,
     deckToPdfPage: (n) => n,
-    pdfPath: 'psd200/week1/psd200-w01.pdf',
-    slidesDir: 'psd200/week1/slides',
-    headerTitle: 'Διαφάνειες εβδομάδας 1 · PSD200',
-    ariaLabel: 'Διαφάνειες διάλεξης PSD200 εβδομάδας 1',
-    codeLabel: 'PSD200 · Εβδομάδα 1',
-    buildImagesHint: 'npm run build:psd200-w01-images',
-    assetsAvailable: false,
+    headerTitle: 'Διαφάνειες 1ης εβδομάδας · PSD200',
+    ariaLabel: 'Ιδιωτικές διαφάνειες PSD200',
+    privateDeck: { key: 'psd200-w01', totalPages: 41, courseLabel: 'PSD200', fileHint: 'το tagged PDF της 1ης εβδομάδας' },
   },
 }

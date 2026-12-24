@@ -162,7 +162,7 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     assert.equal(Object.keys(slides).length, 9)
     assert.deepEqual(Object.values(slides).flat().sort((a, b) => a - b), Array.from({ length: 41 }, (_, index) => index + 1))
     assert.equal(PPT_DECK_REGISTRY.psd200Week1.totalSlides, 41)
-    assert.equal(PPT_DECK_REGISTRY.psd200Week1.assetsAvailable, false)
+    assert.equal(PPT_DECK_REGISTRY.psd200Week1.privateDeck.key, 'psd200-w01')
   })
 
   test('ο lesson validator απορρίπτει λανθασμένη σελίδα πηγής ή άγνωστα ids quiz', () => {

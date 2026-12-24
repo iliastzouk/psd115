@@ -4,7 +4,7 @@ import pdfWorkerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerSrc
 
-function Psd200PdfPage({ pdfDocument, pageNumber }) {
+function PdfPage({ pdfDocument, pageNumber }) {
   const frameRef = useRef(null)
   const canvasRef = useRef(null)
   const [frameWidth, setFrameWidth] = useState(0)
@@ -95,10 +95,26 @@ function Psd200PdfPage({ pdfDocument, pageNumber }) {
   )
 }
 
-function Psd200PrivateSlideDeck({ slideNumbers }) {
+async function pdfPageCount(file) {
+  const task = pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) })
+  try {
+    return (await task.promise).numPages
+  } catch {
+    throw new Error('Το αρχείο δεν ανοίγει ως PDF. Δοκίμασε να το κατεβάσεις ξανά.')
+  } finally {
+    task.destroy()
+  }
+}
+
+const wrongPages = (found, expected) => `Το PDF έχει ${found} σελίδες αντί για ${expected}. Διάλεξε το σωστό αρχείο.`
+
+/** Προβολή των διαφανειών ενός θέματος ή μιας εβδομάδας από το ιδιωτικό PDF του deck (`cfg.privateDeck`). */
+function PrivateSlideDeck({ cfg, slideNumbers }) {
+  const { key: deckKey, totalPages, courseLabel, fileHint } = cfg.privateDeck
+  const slideUrl = `/api/psd200-slide?deck=${deckKey}`
   const slides = useMemo(
-    () => (Array.isArray(slideNumbers) ? slideNumbers.filter((n) => Number.isInteger(n) && n >= 1 && n <= 41) : []),
-    [slideNumbers],
+    () => (Array.isArray(slideNumbers) ? slideNumbers.filter((n) => Number.isInteger(n) && n >= 1 && n <= cfg.totalSlides) : []),
+    [slideNumbers, cfg.totalSlides],
   )
   const [index, setIndex] = useState(0)
   const [available, setAvailable] = useState(false)
@@ -118,7 +134,7 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/api/psd200-slide', { method: 'HEAD', credentials: 'same-origin', cache: 'no-store' })
+    fetch(slideUrl, { method: 'HEAD', credentials: 'same-origin', cache: 'no-store' })
       .then((response) => {
         if (!cancelled) {
           setAvailable(response.ok)
@@ -132,7 +148,7 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
         }
       })
     return () => { cancelled = true }
-  }, [])
+  }, [slideUrl])
 
   useEffect(() => {
     if (!available) return undefined
@@ -144,7 +160,7 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
 
     const loadPdf = async () => {
       try {
-        const response = await fetch('/api/psd200-slide', {
+        const response = await fetch(slideUrl, {
           method: 'GET',
           credentials: 'same-origin',
           cache: 'no-store',
@@ -162,8 +178,11 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
           await document.destroy()
           return
         }
-        if (document.numPages !== 41) {
-          throw new Error(`Το PDF περιέχει ${document.numPages} σελίδες αντί για τις 41 που έχουν αντιστοιχιστεί στην εβδομάδα 1.`)
+        if (document.numPages !== totalPages) {
+          // Λάθος αρχείο στον ιδιωτικό χώρο: ξαναδείχνει τη φόρμα, ώστε να αντικατασταθεί.
+          setError(wrongPages(document.numPages, totalPages))
+          setAvailable(false)
+          return
         }
         setPdfDocument(document)
       } catch (loadError) {
@@ -178,14 +197,16 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
       cancelled = true
       loadingTask?.destroy()
     }
-  }, [available, reloadKey])
+  }, [available, reloadKey, slideUrl, totalPages])
 
   const upload = async () => {
     if (!file) return
     setUploading(true)
     setError('')
     try {
-      const response = await fetch('/api/psd200-upload', {
+      const pages = await pdfPageCount(file)
+      if (pages !== totalPages) throw new Error(wrongPages(pages, totalPages))
+      const response = await fetch(`/api/psd200-upload?deck=${deckKey}`, {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/pdf' },
@@ -210,10 +231,10 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
 
   if (!available) {
     return (
-      <section aria-label="Ιδιωτικές διαφάνειες PSD200" className="rounded-xl border border-dashed border-teal-300 dark:border-teal-800 bg-teal-50/60 dark:bg-teal-950/20 p-4 sm:p-5 space-y-3">
-        <h2 className="font-semibold text-slate-900 dark:text-white">Διαφάνειες 1ης εβδομάδας · PSD200</h2>
+      <section aria-label={cfg.ariaLabel} className="rounded-xl border border-dashed border-teal-300 dark:border-teal-800 bg-teal-50/60 dark:bg-teal-950/20 p-4 sm:p-5 space-y-3">
+        <h2 className="font-semibold text-slate-900 dark:text-white">{cfg.headerTitle}</h2>
         <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-          Το ιδιωτικό PDF δεν έχει αποθηκευτεί ακόμη. Επίλεξε το tagged PDF της 1ης εβδομάδας από τη συσκευή σου μία φορά. Θα αποθηκευτεί σε ιδιωτικό χώρο και θα είναι προσβάσιμο μόνο μετά από σύνδεση με τον εξουσιοδοτημένο λογαριασμό.
+          Το ιδιωτικό PDF δεν έχει αποθηκευτεί ακόμη. Επίλεξε μία φορά από τη συσκευή σου: {fileHint} ({totalPages} σελίδες). Θα αποθηκευτεί σε ιδιωτικό χώρο και θα είναι προσβάσιμο μόνο μετά από σύνδεση με τον εξουσιοδοτημένο λογαριασμό.
         </p>
         <label className="block text-sm font-medium text-slate-700 dark:text-slate-200">
           Αρχείο PDF
@@ -240,36 +261,36 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
 
   if (pdfError || !pdfDocument) {
     return (
-      <section role="alert" aria-label="Σφάλμα φόρτωσης διαφανειών PSD200" className="rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/20 p-4 space-y-3">
+      <section role="alert" aria-label={`Σφάλμα φόρτωσης διαφανειών ${courseLabel}`} className="rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/20 p-4 space-y-3">
         <p className="text-sm text-amber-950 dark:text-amber-100">{pdfError || 'Το PDF δεν είναι διαθέσιμο.'}</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => setReloadKey((value) => value + 1)} className="rounded-lg border border-amber-300 px-3 py-2 text-sm font-medium">Δοκιμή ξανά</button>
-          <a href="/api/psd200-slide" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white">Άνοιγμα πλήρους PDF</a>
+          <a href={slideUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white">Άνοιγμα πλήρους PDF</a>
         </div>
       </section>
     )
   }
 
   return (
-    <section aria-label="Ιδιωτικές διαφάνειες PSD200" className="rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900/50 shadow-sm overflow-hidden">
+    <section aria-label={cfg.ariaLabel} className="rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900/50 shadow-sm overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-200/80 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/80">
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Διαφάνειες 1ης εβδομάδας · PSD200</h2>
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{cfg.headerTitle}</h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-            Διαφάνεια {current} / {pdfDocument.numPages} · {index + 1} / {slides.length} για αυτή τη θεματική
+            Διαφάνεια {current} / {cfg.totalSlides} · {index + 1} / {slides.length} για αυτή τη σελίδα
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0} className="touch-manipulation min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-xs font-medium disabled:opacity-40">Προηγ.</button>
           <button type="button" onClick={() => setIndex((i) => Math.min(slides.length - 1, i + 1))} disabled={index >= slides.length - 1} className="touch-manipulation min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-xs font-medium disabled:opacity-40">Επόμ.</button>
-          <a href={`/api/psd200-slide#page=${current}`} target="_blank" rel="noopener noreferrer" className="touch-manipulation min-h-[44px] inline-flex items-center rounded-lg bg-teal-700 px-3 py-2 text-xs font-medium text-white">Άνοιγμα PDF</a>
+          <a href={`${slideUrl}#page=${cfg.deckToPdfPage(current)}`} target="_blank" rel="noopener noreferrer" className="touch-manipulation min-h-[44px] inline-flex items-center rounded-lg bg-teal-700 px-3 py-2 text-xs font-medium text-white">Άνοιγμα PDF</a>
         </div>
       </div>
       <div className="bg-slate-100 dark:bg-slate-950 p-2 sm:p-3">
-        <Psd200PdfPage pdfDocument={pdfDocument} pageNumber={current} />
+        <PdfPage pdfDocument={pdfDocument} pageNumber={cfg.deckToPdfPage(current)} />
       </div>
       {slides.length > 1 ? (
-        <div className="flex flex-wrap gap-1.5 px-3 py-3" role="group" aria-label="Επιλογή διαφάνειας θεματικής">
+        <div className="flex flex-wrap gap-1.5 px-3 py-3" role="group" aria-label="Επιλογή διαφάνειας">
           {slides.map((number, i) => (
             <button
               key={number}
@@ -291,4 +312,4 @@ function Psd200PrivateSlideDeck({ slideNumbers }) {
   )
 }
 
-export default Psd200PrivateSlideDeck
+export default PrivateSlideDeck
