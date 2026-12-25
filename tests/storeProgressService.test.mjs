@@ -20,7 +20,7 @@ describe('εκκίνηση: καμία εγγραφή', () => {
     const svc = service(s)
     const st = svc.getSnapshot()
     assert.equal(st.status, 'ready')
-    assert.deepEqual(Object.keys(st.courses).sort(), ['cybersec', 'demo-a', 'demo-b', 'psd110', 'psd115', 'psd200'])
+    assert.deepEqual(Object.keys(st.courses).sort(), ['cybersec', 'demo-a', 'demo-b', 'psd110', 'psd115', 'psd125', 'psd200', 'psd210', 'psd215'])
     for (const c of Object.values(st.courses)) assert.deepEqual([c.quizAnswered, c.flashcardSeenIds, c.wrongBook, c.checklists], [0, [], [], {}])
     assert.deepEqual(s.writes, [])
     assert.deepEqual(s.dump(), {})
@@ -186,11 +186,11 @@ describe('J4 · unavailable μόνο για ένα μάθημα', () => {
     assert.ok(st.warnings.some((w) => w.includes('orphan')))
   })
   test('events μαθήματος χωρίς adapter → opaque: κρατιούνται, προειδοποίηση, όλα τα μαθήματα ready', () => {
-    const s = storeWith({ events: [answer('psd210', 'x')], state: {} })
+    const s = storeWith({ events: [answer('psd999', 'x')], state: {} })
     const svc = service(s)
-    assert.ok(svc.getSnapshot().warnings.some((w) => w.startsWith('psd210')))
+    assert.ok(svc.getSnapshot().warnings.some((w) => w.startsWith('psd999')))
     svc.forCourse('demo-a').markCardSeen('a-c1')
-    assert.equal(readEvents(s)[0].item, 'psd210/x', 'κρατιέται στο log')
+    assert.equal(readEvents(s)[0].item, 'psd999/x', 'κρατιέται στο log')
   })
 })
 

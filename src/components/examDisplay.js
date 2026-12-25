@@ -8,6 +8,8 @@ const longDateFormat = new Intl.DateTimeFormat('el-GR', { weekday: 'long', day: 
 export const shortDate = (date) => dateFormat.format(new Date(`${date}T00:00:00Z`)).replace(',', '')
 export const longDate = (date) => longDateFormat.format(new Date(`${date}T00:00:00Z`)).replace(',', '')
 export const examTime = (time) => (time ? time.replace('-', '–') : null)
+/** Όσο η ημερομηνία δεν είναι γνωστή: ως πότε μετρά το πρόγραμμα. */
+export const unknownDateText = (exam, status) => `Η ημερομηνία της εξέτασης δεν έχει καταχωριστεί ακόμα.${status === 'plan' ? ` Το πρόγραμμα μετρά ως την πρώτη πιθανή μέρα, ${longDate(exam.earliestDate)}.` : ''}`
 export const daysText = (n) => (n === 1 ? '1 ημέρα' : `${n} ημέρες`)
 
 /** Κατάσταση υλικού μιας εβδομάδας. Χωρίς δηλωμένη εξεταστέα ύλη: «Διαθέσιμο», όπως πριν. */

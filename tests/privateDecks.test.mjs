@@ -86,6 +86,6 @@ describe('αντιστοίχιση διαφανειών', () => {
 
   test('τα αρχεία των μαθημάτων με ιδιωτικές διαφάνειες δεν υπάρχουν στο δημόσιο repo', () => {
     const files = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n')
-    assert.deepEqual(files.filter((file) => /psd(110|200).*\.(pdf|pptx?|mp4|m4a|docx?)$/i.test(file)), [])
+    assert.deepEqual(files.filter((file) => /psd(110|125|200|210|215).*\.(pdf|pptx?|mp4|m4a|docx?)$/i.test(file)), [])
   })
 })

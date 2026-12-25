@@ -174,9 +174,9 @@ describe('J6 · import: round-trip και συμβατότητα', () => {
     a.markCardSeen('a-c1')
     a.setChecklist('a-t1', [true, false])
     // orphan, self, άλλο ctx, μάθημα χωρίς adapter, opaque state
-    const extra = [answer('demo-a', 'removed-q', { t: T0 + 50 }), { ...answer('demo-a', 'a-q2', { t: T0 + 51 }), ctx: 'review' }, { id: uuid(), t: T0 + 52, item: 'demo-a/a-c2', kind: 'self', ctx: 'review' }, answer('psd210', 'x', { t: T0 })]
+    const extra = [answer('demo-a', 'removed-q', { t: T0 + 50 }), { ...answer('demo-a', 'a-q2', { t: T0 + 51 }), ctx: 'review' }, { id: uuid(), t: T0 + 52, item: 'demo-a/a-c2', kind: 'self', ctx: 'review' }, answer('psd999', 'x', { t: T0 })]
     s.setItem(EVENTS_KEY, JSON.stringify([...readEvents(s), ...extra]))
-    s.setItem(STATE_KEY, JSON.stringify({ ...readState(s), 'progress:wrongbook:psd210': { anything: 1 }, 'future-key': [1, 2] }))
+    s.setItem(STATE_KEY, JSON.stringify({ ...readState(s), 'progress:wrongbook:psd999': { anything: 1 }, 'future-key': [1, 2] }))
     return s
   }
   test('export → καθαρό storage → import: ίδια πρόοδος, ίδια events, μαζί με orphan / self / άλλο ctx / opaque', () => {
@@ -269,9 +269,9 @@ describe('J6 · import: απορρίψεις (όλο ή τίποτα)', () => {
       assert.deepEqual(s.dump(), before)
     }
   })
-  test('ΑΠΟΔΟΧΗ: orphan (υποστηριζόμενο μάθημα), μάθημα χωρίς adapter, μάθημα εκτός registry', () => {
+  test('ΑΠΟΔΟΧΗ: orphan (υποστηριζόμενο μάθημα), μαθήματα χωρίς adapter', () => {
     const s = fakeStorage()
-    const data = file([answer('demo-a', 'removed'), answer('psd210', 'x'), answer('no-such-course', 'y')])
+    const data = file([answer('demo-a', 'removed'), answer('psd999', 'x'), answer('no-such-course', 'y')])
     doImport(s, data)
     assert.equal(readEvents(s).length, 3)
   })
@@ -348,18 +348,18 @@ describe('J6 · preview ανά στοιχείο', () => {
   })
   test('review #18: orphan και opaque καταγραφές του αρχείου αναφέρονται ως προειδοποιήσεις, ακόμα κι όταν δεν αλλάζουν μετρητές', () => {
     const s = fakeStorage()
-    const plan = planImport(file([answer('demo-a', 'removed-q'), answer('psd210', 'x'), answer('psd210', 'y')]), { storage: s, adapters })
+    const plan = planImport(file([answer('demo-a', 'removed-q'), answer('psd999', 'x'), answer('psd999', 'y')]), { storage: s, adapters })
     assert.ok(plan.warnings.some((w) => w.startsWith('demo-a:') && w.includes('orphan')), JSON.stringify(plan.warnings))
-    assert.ok(plan.warnings.some((w) => w.startsWith('psd210: 2 καταγραφές')), JSON.stringify(plan.warnings))
+    assert.ok(plan.warnings.some((w) => w.startsWith('psd999: 2 καταγραφές')), JSON.stringify(plan.warnings))
     const text = describeImportPlan(plan)
     assert.ok(text.warnings.length >= 2)
     assert.ok(text.details.find((x) => x.courseId === 'demo-a').sections.some((x) => /Προειδοποιήσεις/.test(x.title)))
   })
   test('opaque καταγραφές που υπάρχουν ήδη τοπικά δεν ξαναναφέρονται ως νέες', () => {
-    const e = answer('psd210', 'x')
+    const e = answer('psd999', 'x')
     const s = storeWith({ events: [e], state: {} })
     const plan = planImport(file([e]), { storage: s, adapters })
-    assert.equal(plan.warnings.filter((w) => w.startsWith('psd210')).length, 0)
+    assert.equal(plan.warnings.filter((w) => w.startsWith('psd999')).length, 0)
   })
   test('η ΜΟΝΗ απώλεια είναι κρυμμένες απαντήσεις (καμία κάρτα / λάθος) → απαιτεί επιβεβαίωση', () => {
     const s = storeWith({ events: [answer('demo-a', 'a-q1', { t: T0 }), answer('demo-a', 'a-q2', { t: T0 })], state: {} })

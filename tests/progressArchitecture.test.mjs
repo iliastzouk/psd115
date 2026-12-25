@@ -56,7 +56,7 @@ describe('ο engine δεν ξέρει μάθημα, storage, React ή URLs', () 
   })
 
   test('namespaces: λογικά κλειδιά μέσα στο state, ανά μάθημα', () => {
-    assert.equal(wrongBookStateKey('psd125'), 'progress:wrongbook:psd125')
+    assert.equal(wrongBookStateKey('psd999'), 'progress:wrongbook:psd999')
     assert.equal(checklistsStateKey('psd115'), 'progress:checklists:psd115')
     assert.equal(resetStateKey('psd200'), 'progress:reset:psd200')
     for (const f of [wrongBookStateKey, checklistsStateKey, resetStateKey]) assert.throws(() => f('PSD115'))
@@ -70,12 +70,12 @@ describe('ο engine δεν ξέρει μάθημα, storage, React ή URLs', () 
 describe('contract του content adapter', () => {
   test('οι adapters του STUDY_CONTENT και ο unknown adapter τηρούν το contract', () => {
     for (const [courseId, a] of Object.entries(studyContentAdapters())) assert.deepEqual(checkContentAdapter(a, courseId), [], courseId)
-    assert.deepEqual(checkContentAdapter(unknownCourseAdapter('psd125'), 'psd125'), [])
-    assert.deepEqual(checkContentAdapter(unknownCourseAdapter('psd125')), [], 'χωρίς αναμενόμενο courseId')
+    assert.deepEqual(checkContentAdapter(unknownCourseAdapter('psd999'), 'psd999'), [])
+    assert.deepEqual(checkContentAdapter(unknownCourseAdapter('psd999')), [], 'χωρίς αναμενόμενο courseId')
   })
   test('παραβιάσεις → σφάλματα', () => {
     const a = studyContentAdapters().psd115
-    assert.match(checkContentAdapter(a, 'psd125').join(), /όχι για «psd125»/)
+    assert.match(checkContentAdapter(a, 'psd999').join(), /όχι για «psd999»/)
     assert.deepEqual(checkContentAdapter(null), ['content adapter: αναμενόταν αντικείμενο'])
     assert.match(checkContentAdapter({ ...a, courseId: 'PSD 115' }).join(), /άκυρο courseId/)
     const { isCard: _isCard, ...missing } = a
@@ -83,12 +83,12 @@ describe('contract του content adapter', () => {
   })
   test('Φάση 6b: κανένα legacy πεδίο στο contract — οι adapters δεν έχουν `legacy`, ο έλεγχος δεν το εξετάζει', () => {
     for (const a of Object.values(studyContentAdapters())) assert.equal('legacy' in a, false)
-    assert.equal('legacy' in unknownCourseAdapter('psd125'), false)
+    assert.equal('legacy' in unknownCourseAdapter('psd999'), false)
     assert.deepEqual(checkContentAdapter({ ...studyContentAdapters().psd115, legacy: {} }, 'psd115'), [])
     assert.doesNotMatch(fs.readFileSync(path.join(root, 'src/core/progress/contentAdapter.js'), 'utf8'), /legacy|LegacyCodec|decode\(|encode\(/i)
   })
   test('unknownCourseAdapter: δεν επινοεί τίποτα· άκυρο courseId → σφάλμα', () => {
-    const u = unknownCourseAdapter('psd210')
+    const u = unknownCourseAdapter('psd999')
     assert.ok(Object.isFrozen(u))
     for (const f of ['hasGroup', 'isQuestion', 'isCard', 'hasTopic']) assert.equal(u[f]('x'), false, f)
     assert.equal(u.groupOf('x'), null)

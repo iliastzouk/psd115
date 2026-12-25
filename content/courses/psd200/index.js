@@ -13,7 +13,7 @@ import { week1Lesson } from './units/w01.js'
 import { slideWeeks } from './units/slideWeeks.js'
 import { reviews } from './review/index.js'
 import { exam } from './exam.js'
-import { accentAt, topicLesson } from '../studyMaterial.js'
+import { accentAt, outlineLesson, topicLesson } from '../studyMaterial.js'
 
 const outlineByUnit = new Map(studyGuideOutline.map((entry) => [entry.unit, entry]))
 const unitById = new Map(course.units.map((unit) => [unit.id, unit]))
@@ -124,14 +124,7 @@ export const topics = Object.freeze(topicIdentities.map((topic) => {
   const slides = slideWeeks[topic.unit]
   if (slides) return Object.freeze({ ...topic, lesson: Object.freeze(slideLesson(slides, topic.id)) })
 
-  const lesson = {
-    intro: outline.summary,
-    focusAreas: outline.focus,
-    keywords: outline.keywords,
-    sourcePage: outline.sourcePage,
-    accent: accentAt(unit.order - 1),
-    sourceNote: [OUT_NOTE, outline.sourceNote].filter(Boolean).join(' '),
-  }
+  const lesson = outlineLesson(outline, unit.order - 1, OUT_NOTE)
   return Object.freeze({ ...topic, title: unit.title, lesson: Object.freeze(lesson) })
 }))
 
