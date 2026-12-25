@@ -165,7 +165,7 @@ export function courseNamespaces(courseId, state) {
 
 /**
  * Πρόοδος ΕΝΟΣ μαθήματος. `events` = τα events του μαθήματος (από parseStoreData), `state` = όλο το state.
- * @returns {{ status: 'ready', snapshot: object, resetAt: number, high: number, visible: object[], warnings: string[] }
+ * @returns {{ status: 'ready', snapshot: object, resetAt: number, high: number, visible: object[], checklistTimes: Record<string, number>, warnings: string[] }
  *         | { status: 'unavailable', issues: string[], invalid: string[], resetAt: number, high: number, warnings: string[] }}
  */
 export function courseProgress({ courseId, content, events = [], state = {} }) {
@@ -180,6 +180,7 @@ export function courseProgress({ courseId, content, events = [], state = {} }) {
   const R = ns.resetAt
 
   const out = emptySnapshot(courseId)
+  const checklistTimes = {}
   const seen = new Set()
   const visible = []
   for (const ev of events) {
@@ -227,6 +228,7 @@ export function courseProgress({ courseId, content, events = [], state = {} }) {
     if (entry.t < R) continue
     if (!content.hasTopic(topicId)) warnings.push(`checklist: άγνωστο θέμα «${topicId}» (orphan, διατηρείται)`)
     out.checklists[topicId] = { items: [...entry.items] }
+    checklistTimes[topicId] = entry.t
   }
-  return { status: 'ready', snapshot: out, resetAt: R, high, visible, warnings }
+  return { status: 'ready', snapshot: out, resetAt: R, high, visible, checklistTimes, warnings }
 }

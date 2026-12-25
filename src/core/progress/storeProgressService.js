@@ -81,7 +81,7 @@ export function createStoreProgressService({ adapters, storage, recovery = { sta
     /* χωρίς storage (π.χ. αποκλεισμένο localStorage): degraded, η μελέτη συνεχίζει χωρίς αποθήκευση */
   }
   const listeners = new Set()
-  /** Ανά μάθημα σε ready: { resetAt, high, visible } της τελευταίας ανάγνωσης (εσωτερικό· όχι στο state). */
+  /** Ανά μάθημα σε ready: { resetAt, high, visible, checklistTimes } της τελευταίας ανάγνωσης (εσωτερικό· όχι στο state). */
   let details = {}
   /** Αλλαγές που απέτυχαν (Φάση 2): `{ courseId, done(detail, snapshot) → boolean, failure }`. */
   let unsaved = []
@@ -124,7 +124,7 @@ export function createStoreProgressService({ adapters, storage, recovery = { sta
       warnings.push(...r.warnings.map((w) => `${courseId}: ${w}`))
       if (r.status === 'ready') {
         courses[courseId] = r.snapshot
-        nextDetails[courseId] = { resetAt: r.resetAt, high: r.high, visible: r.visible }
+        nextDetails[courseId] = { resetAt: r.resetAt, high: r.high, visible: r.visible, checklistTimes: r.checklistTimes }
       } else unavailable[courseId] = r.issues
     }
     for (const courseId of parsed.byCourse.keys()) {
@@ -306,6 +306,15 @@ export function createStoreProgressService({ adapters, storage, recovery = { sta
     /** Οι content adapters (για reset / import, που χρειάζονται τους ίδιους κανόνες). */
     adapters,
     supports,
+
+    /**
+     * Πότε έγινε ό,τι μετρά στο τρέχον snapshot ενός μαθήματος (κάρτες, απαντήσεις, λίστες ελέγχου). Μόνο ανάγνωση·
+     * null όταν η πρόοδος του μαθήματος δεν είναι διαθέσιμη.
+     */
+    history(courseId) {
+      const detail = details[courseId]
+      return detail ? { events: detail.visible.map(({ item, kind, t }) => ({ item, kind, t })), checklists: { ...detail.checklistTimes } } : null
+    },
 
     /**
      * J1: οι ενέργειες ΕΝΟΣ μαθήματος. Καμία ενέργεια δεν δέχεται courseId, άρα δεν μπορεί να γράψει σε άλλο μάθημα.
