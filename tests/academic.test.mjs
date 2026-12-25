@@ -239,7 +239,7 @@ describe('Registry data', () => {
     assert.equal(e['psd115@2026S'].status, UNKNOWN)
     assert.equal(e['psd115@2026S'].grade, UNKNOWN)
     assert.equal(e['psd125@2026F'].enrolledCode, UNKNOWN)
-    assert.equal(e['psd125@2026F'].exams, UNKNOWN)
+    assert.deepEqual([e['psd125@2026F'].exams[0].date, e['psd125@2026F'].exams[0].time], ['2027-01-28', '18:00-20:30'])
     for (const id of ['psd200@2026F', 'psd210@2026F', 'psd215@2026F']) assert.equal(e[id].instructor, UNKNOWN, id)
     for (const t of registry.terms) assert.deepEqual([t.start, t.end], [UNKNOWN, UNKNOWN], t.id)
     // Δεν υπάρχουν επινοημένες προηγούμενες προσπάθειες PSD110/PSD125.

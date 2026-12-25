@@ -36,12 +36,11 @@ describe('PSD125 · manifest', () => {
 
 describe('PSD125 · εξέταση', () => {
   test('άγνωστη ημερομηνία και μορφή, κλειστές σημειώσεις, όλη η ύλη μέσα', () => {
-    const { units, closedNotes, formatAnnounced, earliestDate, mock, guidance } = psd125.exam
+    const { units, closedNotes, formatAnnounced, mock, guidance } = psd125.exam
     assert.deepEqual(Object.keys(units), UNIT_IDS)
     assert.ok(UNIT_IDS.every((unit) => units[unit].scope === 'in' && units[unit].reading))
-    assert.deepEqual([closedNotes, formatAnnounced, earliestDate], [true, false, '2027-01-18'])
+    assert.deepEqual([closedNotes, formatAnnounced, 'earliestDate' in psd125.exam], [true, false, false], 'η ημερομηνία είναι πια στο registry')
     assert.ok(mock.mcq > 0 && mock.tf > 0 && !('minutes' in mock))
-    assert.ok(guidance.some((line) => line.includes('ανάμεσα στις 18 και 29 Ιανουαρίου')))
     assert.ok(guidance.some((line) => line.includes('Δεν έχουμε δει ανακοίνωση για εξαιρέσεις')))
   })
   test('μόνο η 3η εβδομάδα είναι μερική: χωρίς διαφάνειες, και το λέει σε κάθε θέμα της', () => {

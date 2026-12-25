@@ -11,7 +11,7 @@
 import { registry } from '../academic/data/index.js'
 import { getCurrentTerm, getEnrollments, getFinalExam } from '../academic/selectors.js'
 import { DEFAULT_TERMS, unitWords } from '../content/terms.js'
-import { addDays, localDate } from '../study/studyPlan.js'
+import { localDate } from '../study/studyPlan.js'
 import { getContentCourse, getCourseExam, getUnit } from './catalog.js'
 import { courseHub } from './courseHub.js'
 import { LEGACY_TOOLS, legacyKeyForTopic } from './legacy.js'
@@ -33,19 +33,6 @@ export const courseFinalExam = (courseId) => getFinalExam(registry, courseId)
  * (manifest `exam.earliestDate`)· null αν δεν ξέρουμε τίποτα από τα δύο.
  */
 export const coursePlanDate = (courseId) => courseFinalExam(courseId)?.date ?? getCourseExam(courseId)?.earliestDate ?? null
-
-/** Παραμονή και ημέρα κάθε τελικής εξέτασης που προηγείται του μαθήματος: τότε προτεραιότητα έχει το άλλο μάθημα. */
-export function reservedExamDays(courseId) {
-  const own = coursePlanDate(courseId)
-  if (!own) return []
-  const earlier = registry.courses
-    .map((course) => ({ courseId: course.id, date: courseFinalExam(course.id)?.date }))
-    .filter((exam) => exam.date && exam.date < own)
-    .sort((a, b) => a.date.localeCompare(b.date))
-  const days = new Map(earlier.map((exam) => [addDays(exam.date, -1), exam.courseId]))
-  for (const exam of earlier) days.set(exam.date, exam.courseId)
-  return [...days].map(([date, other]) => ({ date, courseId: other })).sort((a, b) => a.date.localeCompare(b.date))
-}
 
 /** Id του τρέχοντος εξαμήνου· null αν δεν έχει δηλωθεί. */
 export const currentTermId = () => getCurrentTerm(registry)?.id ?? null

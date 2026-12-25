@@ -45,6 +45,7 @@ const P = await imp('src/core/routing/paths.js')
 const NAV = await imp('src/core/routing/navigation.js')
 const STUDY = await imp('src/core/study/scope.js')
 const { APP_NAME } = await imp('src/layouts/courseNav.js')
+const { planUnits } = await imp('src/core/study/termCourses.js')
 const { appCourseHub } = NAV
 const { COURSE_STATUS_LABEL } = await imp('src/core/routing/courseHub.js')
 const { registry } = await imp('src/core/academic/data/index.js')
@@ -121,7 +122,7 @@ routes.push({ group: 'canonical', path: '/psd210/topics/per-kelly-constructs', h
 routes.push({ group: 'canonical', path: '/psd125', title: 'Exam Prep System', text: 'Η μορφή δεν έχει ανακοινωθεί', link: '/study/today?scope=psd125', header: 'psd125' })
 routes.push({ group: 'canonical', path: '/psd125/units/w06', link: '/psd125/topics/soc-asch-conformity', header: 'psd125' })
 routes.push({ group: 'canonical', path: '/psd125/topics/soc-social-identity', text: 'μόνο ως κείμενο', header: 'psd125' })
-routes.push({ group: 'canonical', path: '/study/today?scope=psd125', text: 'πρώτη πιθανή μέρα', header: 'psd125' })
+routes.push({ group: 'canonical', path: '/study/today?scope=psd125', text: 'Πέμπτη 28 Ιανουαρίου, 18:00–20:30', header: 'psd125' })
 routes.push({ group: 'canonical', path: '/cybersec', title: 'Exam Prep System', text: 'Πολλαπλής επιλογής και ανοιχτές ερωτήσεις, σε 90 λεπτά', link: '/study/today?scope=cybersec', header: 'cybersec' })
 routes.push({ group: 'canonical', path: '/cybersec/units/u02', link: '/cybersec/topics/cyber-subnetting', header: 'cybersec' })
 routes.push({ group: 'canonical', path: '/cybersec/topics/cyber-nis2-reporting', header: 'cybersec' })
@@ -534,7 +535,8 @@ const beforeExam = failures.length
   await page.getByTestId('study-plan').waitFor({ timeout: 5000 }).catch(() => fail('εξέταση: δεν άνοιξε το πρόγραμμα'))
   const planText = (await page.getByTestId('study-plan').textContent().catch(() => '')) ?? ''
   if (!/Απομένουν 28 ημέρες/.test(planText) || !/Διαβασμένες εβδομάδες: 0 από 11/.test(planText)) fail('εξέταση: λάθος ημέρες ή εβδομάδες στο πρόγραμμα')
-  if ((await page.getByTestId('plan-days').locator('li').count()) !== 27) fail('εξέταση: το πρόγραμμα δεν έχει και τις 28 ημέρες')
+  const psd200Days = await page.getByTestId('plan-days').locator('li').allTextContents()
+  if (!/Τρί 19 Ιαν.*Τα λάθη σου/.test(psd200Days.at(-1)) || !psd200Days.some((text) => /Προσομοίωση εξέτασης/.test(text))) fail(`εξέταση: το πρόγραμμα του PSD200 δεν τελειώνει με προσομοίωση και λάθη (${psd200Days.at(-1)})`)
   if (!/Μελέτη: 1η Εβδομάδα/.test((await page.getByTestId('plan-today').textContent()) ?? '')) fail('εξέταση: η πρώτη ημέρα δεν αρχίζει από την 1η εβδομάδα')
 
   await page.goto(BASE + '/study/exam?scope=psd200', { waitUntil: 'networkidle' })
@@ -559,23 +561,52 @@ const beforeExam = failures.length
   await page.goto(BASE + '/study/review?scope=unit:psd200/w01', { waitUntil: 'networkidle' })
   if (!(await page.locator('main').textContent())?.includes(byId.get(names[0]).question)) fail('εξέταση: το λάθος δεν μπήκε στην επανάληψη λαθών')
 
-  // Δύο μέρες πριν: η προσομοίωση συνοδεύεται από τη συνολική επανάληψη.
-  await context.clock.setFixedTime(new Date('2027-01-18T08:00:00Z'))
-  await page.goto(BASE + '/study/today?scope=psd200', { waitUntil: 'networkidle' })
-  await page.getByTestId('plan-today').getByRole('link', { name: 'Συνολική επανάληψη' }).click().catch(() => fail('εξέταση: το πρόγραμμα δεν δίνει τη συνολική επανάληψη'))
-  if (new URL(page.url()).pathname !== '/psd200/topics/total-review') fail(`εξέταση: η συνολική επανάληψη άνοιξε στο ${page.url()}`)
-  await context.clock.setFixedTime(new Date('2026-12-23T08:00:00Z'))
-
-  // Δύο μαθήματα μαζί: η αρχική οδηγεί στη σημερινή μελέτη, και το PSD110 αφήνει ελεύθερες την παραμονή και την ημέρα του PSD200.
+  // Κοινό πρόγραμμα: η αρχική οδηγεί στη σημερινή λίστα, με ως τρία μαθήματα, κάθε μέρα ως την τελευταία εξέταση.
   await page.goto(BASE + '/', { waitUntil: 'networkidle' })
   await page.getByRole('link', { name: 'Τι διαβάζω σήμερα' }).click()
   await page.getByTestId('study-today').waitFor({ timeout: 5000 }).catch(() => fail('εξέταση: δεν άνοιξε η σημερινή μελέτη'))
-  const todayIds = await page.locator('[data-testid^="today-"]').evaluateAll((els) => els.map((el) => el.dataset.testid))
-  if (JSON.stringify(todayIds) !== JSON.stringify(['today-cybersec', 'today-psd200', 'today-psd110', 'today-psd215', 'today-psd210', 'today-psd125'])) fail(`εξέταση: λάθος μαθήματα στη σημερινή μελέτη (${todayIds})`)
+  const todayIds = () => page.locator('[data-testid^="today-"]').evaluateAll((els) => els.map((el) => el.dataset.testid).join())
+  if ((await todayIds()) !== 'today-cybersec,today-psd200') fail(`εξέταση: λάθος μαθήματα στη σημερινή μελέτη (${await todayIds()})`)
+  if ((await page.getByTestId('term-day').count()) !== 37) fail(`εξέταση: το κοινό πρόγραμμα έχει ${await page.getByTestId('term-day').count()} επόμενες ημέρες αντί για 37`)
+  const examRows = (await page.getByTestId('term-exams').locator('li').allTextContents()).map((text) => text.split(' · ')[0]).join()
+  if (examRows !== 'CYBER,PSD200,PSD110,PSD215,PSD125,PSD210') fail(`εξέταση: λάθος σειρά εξετάσεων (${examRows})`)
+
+  // Ό,τι τελειώνει σήμερα τσεκάρεται χωρίς να αλλάξει η λίστα· την επομένη δεν ξαναζητείται.
+  const finish = async (courseId, count, time) => {
+    const units = planUnits(courseId).slice(0, count)
+    await page.evaluate(({ courseId, cards, topics, t }) => {
+      const events = JSON.parse(localStorage.getItem('study-progress-events-v1') ?? '[]')
+      const state = JSON.parse(localStorage.getItem('study-progress-state-v1') ?? '{}')
+      cards.forEach((id, i) => events.push({ id: crypto.randomUUID(), t: t + i, item: `${courseId}/${id}`, kind: 'flip', ctx: 'flash' }))
+      state[`progress:checklists:${courseId}`] = { version: 2, topics: Object.fromEntries(topics.map(({ id, items }) => [id, { items: Array(items).fill(true), t }])) }
+      localStorage.setItem('study-progress-events-v1', JSON.stringify(events))
+      localStorage.setItem('study-progress-state-v1', JSON.stringify(state))
+    }, { courseId, cards: units.flatMap((unit) => unit.cards), topics: units.flatMap((unit) => unit.topics), t: Date.parse(time) })
+  }
+  const cyberToday = async () => (await page.getByTestId('today-cybersec').textContent()) ?? ''
+  const taskNames = (text) => (text.match(/(Μελέτη|Επανάληψη): \d+η Ενότητα/g) ?? []).join()
+  const plannedCyber = taskNames(await cyberToday())
+  await finish('cybersec', 1, '2026-12-23T07:00:00Z')
+  await page.reload({ waitUntil: 'networkidle' })
+  if (!/Μελέτη: 1η Ενότητα✓ Έγινε/.test(await cyberToday()) || taskNames(await cyberToday()) !== plannedCyber) fail(`εξέταση: η σημερινή λίστα δεν έμεινε ίδια με τσεκαρισμένη την 1η Ενότητα («${plannedCyber}» → «${taskNames(await cyberToday())}»)`)
+  await context.clock.setFixedTime(new Date('2026-12-24T08:00:00Z'))
+  await page.reload({ waitUntil: 'networkidle' })
+  if (/Μελέτη: 1η Ενότητα/.test(await cyberToday()) || !/Μελέτη: 2η Ενότητα/.test(await cyberToday())) fail(`εξέταση: την επομένη το πρόγραμμα δεν συνεχίζει από τη 2η Ενότητα («${taskNames(await cyberToday())}»)`)
+
+  // Οι σελίδες των μαθημάτων δείχνουν τις ίδιες μέρες: το PSD110 δεν έχει τίποτα την παραμονή και την ημέρα του PSD200.
   await page.getByRole('link', { name: 'Όλο το πρόγραμμα του PSD110' }).click()
   await page.getByTestId('study-plan').waitFor({ timeout: 5000 }).catch(() => fail('εξέταση: δεν άνοιξε το πρόγραμμα του PSD110'))
   const ethicsDays = await page.getByTestId('plan-days').locator('li').allTextContents()
-  if (ethicsDays.length !== 28 || !ethicsDays.slice(-2).every((text) => /Προτεραιότητα στο PSD200/.test(text)) || !/Μόνο τα λάθη σου/.test(ethicsDays.at(-3))) fail('εξέταση: το πρόγραμμα του PSD110 δεν αφήνει ελεύθερες τις μέρες του PSD200')
+  if (ethicsDays.some((text) => /^(Τρί 19|Τετ 20) Ιαν/.test(text)) || !/^Πέμ 21 Ιαν.*Τα λάθη σου/.test(ethicsDays.at(-1))) fail('εξέταση: το πρόγραμμα του PSD110 δεν αφήνει ελεύθερες τις μέρες του PSD200')
+
+  // Δύο μέρες πριν, με όλη την ύλη διαβασμένη: η προσομοίωση συνοδεύεται από τη συνολική επανάληψη.
+  await finish('psd200', 11, '2027-01-10T08:00:00Z')
+  await context.clock.setFixedTime(new Date('2027-01-18T08:00:00Z'))
+  await page.goto(BASE + '/study/today?scope=psd200', { waitUntil: 'networkidle' })
+  if (!/Διαβασμένες εβδομάδες: 11 από 11/.test((await page.getByTestId('study-plan').textContent()) ?? '')) fail('εξέταση: το PSD200 δεν μετρά 11 διαβασμένες εβδομάδες')
+  await page.getByTestId('plan-today').getByRole('link', { name: 'Συνολική επανάληψη' }).click({ timeout: 5000 }).catch(() => fail('εξέταση: το πρόγραμμα δεν δίνει τη συνολική επανάληψη'))
+  if (new URL(page.url()).pathname !== '/psd200/topics/total-review') fail(`εξέταση: η συνολική επανάληψη άνοιξε στο ${page.url()}`)
+  await context.clock.setFixedTime(new Date('2026-12-23T08:00:00Z'))
   await page.goto(BASE + '/study/exam?scope=psd110', { waitUntil: 'networkidle' })
   if (!/δεν έχει ανακοινωθεί/.test((await page.locator('main').textContent()) ?? '')) fail('εξέταση: η προσομοίωση του PSD110 δεν λέει ότι η μορφή δεν έχει ανακοινωθεί')
 
@@ -594,7 +625,7 @@ const beforeExam = failures.length
     if ((await page.getByTestId('course-hub').locator('a[href="/cybersec"]').count()) !== shown) fail(`εξέταση: λάθος εμφάνιση της Ψηφιακής Ασφάλειας στην αρχική (${time})`)
   }
   await context.close()
-  console.log(`${failures.length > beforeExam ? '✗' : '✓'} Προετοιμασία εξέτασης PSD200: πρόγραμμα 28 ημερών · προσομοίωση 30 κλειστών και 2 ανοιχτών · πρόοδος και λάθη · PSD110 και σημερινή μελέτη · Ψηφιακή Ασφάλεια: ρολόι και απόσυρση`)
+  console.log(`${failures.length > beforeExam ? '✗' : '✓'} Προετοιμασία εξέτασης PSD200: πρόγραμμα · προσομοίωση 30 κλειστών και 2 ανοιχτών · πρόοδος και λάθη · κοινό πρόγραμμα έξι μαθημάτων, με σταθερή λίστα ημέρας · Ψηφιακή Ασφάλεια: ρολόι και απόσυρση`)
 }
 
 await browser.close()

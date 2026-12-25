@@ -1,5 +1,6 @@
 /**
- * Προετοιμασία εξέτασης: πεδίο `exam` του manifest, προσομοίωση (mockExam.js), πρόγραμμα ημερών (studyPlan.js).
+ * Προετοιμασία εξέτασης: πεδίο `exam` του manifest, προσομοίωση (mockExam.js), ημερομηνίες και διαβασμένες units
+ * (studyPlan.js). Το κοινό πρόγραμμα ημερών: termPlan.test.mjs.
  * Τα modules είναι pure και γενικά· `exam` δηλώνουν όλα τα μαθήματα εκτός από το PSD115.
  */
 import { describe, test } from 'node:test'
@@ -10,13 +11,13 @@ import { COURSES } from '../content/courses/index.js'
 import { checkCourseContent } from '../src/core/content/courseContract.js'
 import { deriveExams } from '../src/core/content/registry.js'
 import { getCourseExam } from '../src/core/routing/catalog.js'
-import { courseFinalExam, coursePlanDate, reservedExamDays, termExamCourses } from '../src/core/routing/navigation.js'
+import { courseFinalExam, coursePlanDate, termExamCourses } from '../src/core/routing/navigation.js'
 import { getFinalExam } from '../src/core/academic/selectors.js'
 import { clockNotice, clockText, examFormatText, longDate, mockIntroLines, shortDate, unitMaterialLabel } from '../src/components/examDisplay.js'
 import { STUDY_CONTENT } from '../src/core/study/content.js'
 import { courseTerms, unitWords } from '../src/core/content/terms.js'
 import { buildMockExam, gradeMockExam, mockCounts } from '../src/core/study/mockExam.js'
-import { addDays, buildStudyPlan, daysBetween, localDate, unitDone, unitRequirements } from '../src/core/study/studyPlan.js'
+import { addDays, daysBetween, localDate, unitDone, unitRequirements } from '../src/core/study/studyPlan.js'
 import { selectStudyMaterial } from '../src/core/study/scope.js'
 
 /** Ντετερμινιστική γεννήτρια για επαναλήψιμα tests. */
@@ -144,79 +145,11 @@ describe('προσομοίωση εξέτασης', () => {
   })
 })
 
-describe('πρόγραμμα ημερών', () => {
-  const units = (done = []) => inScope.map((id) => ({ id, done: done.includes(id) }))
-  const plan = (today, done) => buildStudyPlan({ today, examDate: '2027-01-20', units: units(done) })
-  const tasks = (p, type) => p.days.flatMap((d) => d.tasks.filter((t) => t.type === type).map((t) => ({ ...t, date: d.date, daysLeft: d.daysLeft })))
-
+describe('ημερομηνίες και διαβασμένες units', () => {
   test('ημερομηνίες χωρίς ζώνη ώρας', () => {
     assert.equal(daysBetween('2026-12-23', '2027-01-20'), 28)
     assert.equal(addDays('2026-12-31', 1), '2027-01-01')
     assert.equal(localDate(new Date(2026, 11, 3, 23, 59)), '2026-12-03')
-  })
-  test('από 23/12: κάθε εβδομάδα της ύλης μία φορά, στη σειρά, και καμία νέα στο τέλος', () => {
-    const p = plan('2026-12-23')
-    assert.equal(p.status, 'plan')
-    assert.equal(p.daysLeft, 28)
-    assert.equal(p.days.length, 28)
-    assert.deepEqual([p.days[0].date, p.days.at(-1).date], ['2026-12-23', '2027-01-19'])
-    assert.deepEqual(tasks(p, 'learn').map((t) => t.unitId), inScope)
-    assert.equal(tasks(p, 'learn')[0].date, '2026-12-23')
-    assert.ok(tasks(p, 'learn').at(-1).daysLeft > 8)
-  })
-  test('καμία μέρα κενή· τουλάχιστον δύο επαναλήψεις ανά εβδομάδα, ποτέ πριν μελετηθεί', () => {
-    const p = plan('2026-12-23')
-    assert.ok(p.days.every((d) => d.tasks.length > 0), p.days.filter((d) => !d.tasks.length).map((d) => d.date).join())
-    const learned = new Map(tasks(p, 'learn').map((t) => [t.unitId, t.date]))
-    const reviews = tasks(p, 'review')
-    for (const id of inScope) assert.ok(reviews.filter((t) => t.unitId === id).length >= 2, id)
-    assert.ok(reviews.every((t) => daysBetween(learned.get(t.unitId), t.date) >= 2))
-  })
-  test('προσομοιώσεις μόνο στην τελική ευθεία· την παραμονή μόνο τα λάθη', () => {
-    const p = plan('2026-12-23')
-    assert.deepEqual(tasks(p, 'mock').map((t) => t.daysLeft), [7, 4, 2])
-    assert.deepEqual(p.days.at(-1).tasks, [{ type: 'wrap-up' }])
-  })
-  test('χαμένες μέρες: ό,τι λείπει ξαναμοιράζεται, οι διαβασμένες εβδομάδες δεν ξαναμπαίνουν', () => {
-    const p = plan('2027-01-08', ['w01', 'w02'])
-    assert.deepEqual(tasks(p, 'learn').map((t) => t.unitId), inScope.slice(2))
-    assert.ok(tasks(p, 'review').some((t) => t.unitId === 'w01'))
-  })
-  test('όλα διαβασμένα: μόνο επαναλήψεις και προσομοιώσεις, με εναλλαγή από μέρα σε μέρα', () => {
-    const a = plan('2027-01-05', inScope)
-    const b = plan('2027-01-06', inScope)
-    assert.equal(tasks(a, 'learn').length, 0)
-    assert.ok(a.days.every((d) => d.tasks.length > 0))
-    assert.notDeepEqual(a.days[0].tasks, b.days[0].tasks)
-  })
-  test('λίγες μέρες: όλη η ύλη χωράει, ακόμα και την παραμονή', () => {
-    for (const today of ['2027-01-15', '2027-01-18', '2027-01-19']) {
-      const p = plan(today)
-      assert.deepEqual(tasks(p, 'learn').map((t) => t.unitId), inScope, today)
-      assert.ok(p.days.at(-1).tasks.some((t) => t.type === 'wrap-up'), today)
-    }
-    assert.deepEqual(tasks(plan('2027-01-15'), 'mock').map((t) => t.daysLeft), [2])
-  })
-  test('δεσμευμένες μέρες άλλης εξέτασης: κενές από ύλη, και το πρόγραμμα τελειώνει πριν από αυτές', () => {
-    const reserved = [{ date: '2027-01-19', courseId: 'psd200' }, { date: '2027-01-20', courseId: 'psd200' }]
-    const p = buildStudyPlan({ today: '2026-12-24', examDate: '2027-01-21', units: units(), reserved })
-    assert.deepEqual([p.daysLeft, p.days.length, p.days[0].daysLeft], [28, 28, 28])
-    assert.deepEqual(p.days.slice(-2).map((d) => [d.date, d.tasks]), reserved.map(({ date }) => [date, [{ type: 'other-exam', courseId: 'psd200' }]]))
-    assert.deepEqual(p.days.at(-3).tasks, [{ type: 'wrap-up' }])
-    assert.deepEqual(tasks(p, 'learn').map((t) => t.unitId), inScope)
-    const own = tasks(p, 'mock').map((t) => t.date)
-    assert.deepEqual(own, ['2027-01-12', '2027-01-15', '2027-01-17'])
-    assert.ok(tasks(plan('2026-12-24'), 'mock').every((t) => !own.includes(t.date)), 'δύο προσομοιώσεις δεν πέφτουν την ίδια μέρα')
-  })
-  test('μόνο δεσμευμένες μέρες: η ύλη δεν χάνεται', () => {
-    const reserved = [{ date: '2027-01-19', courseId: 'x' }]
-    const p = buildStudyPlan({ today: '2027-01-19', examDate: '2027-01-20', units: units(), reserved })
-    assert.deepEqual(tasks(p, 'learn').map((t) => t.unitId), inScope)
-  })
-  test('ημέρα εξέτασης, μετά, ή άγνωστη ημερομηνία: κανένα πρόγραμμα', () => {
-    assert.deepEqual(plan('2027-01-20'), { status: 'exam-day', daysLeft: 0, days: [] })
-    assert.deepEqual(plan('2027-01-21'), { status: 'past', daysLeft: -1, days: [] })
-    assert.deepEqual(buildStudyPlan({ today: '2026-12-23', examDate: null, units: units() }), { status: 'no-date', daysLeft: null, days: [] })
   })
   test('οι σελίδες επανάληψης δεν ζητούνται για να μετρήσει μια εβδομάδα ως διαβασμένη', () => {
     const requirements = (unitId, exam = psd200.exam) => unitRequirements({ exam, unitId, cards: selectStudyMaterial({ kind: 'unit', courseId: 'psd200', unitId }).flashcards, topics: psd200.topics })
@@ -247,21 +180,12 @@ describe('πρόγραμμα ημερών', () => {
 describe('ημερομηνία και κείμενα εξέτασης', () => {
   test('από το academic registry· null όταν δεν είναι γνωστή', () => {
     assert.deepEqual(courseFinalExam('psd200'), { date: '2027-01-20', time: '18:00-20:30' })
-    assert.equal(courseFinalExam('psd125'), null)
+    assert.equal(courseFinalExam('psd115'), null)
     assert.equal(courseFinalExam('nope'), null)
-    assert.deepEqual(['psd200', 'psd125', 'nope'].map(coursePlanDate), ['2027-01-20', '2027-01-18', null])
+    assert.deepEqual(['psd200', 'psd125', 'nope'].map(coursePlanDate), ['2027-01-20', '2027-01-28', null])
   })
-  test('προτεραιότητα έχει ό,τι εξετάζεται νωρίτερα: παραμονή και ημέρα εξέτασης', () => {
-    const cyber = [{ date: '2027-01-15', courseId: 'cybersec' }, { date: '2027-01-16', courseId: 'cybersec' }]
-    assert.deepEqual(reservedExamDays('cybersec'), [])
-    assert.deepEqual(reservedExamDays('psd200'), cyber)
-    assert.deepEqual(reservedExamDays('psd110'), [...cyber, { date: '2027-01-19', courseId: 'psd200' }, { date: '2027-01-20', courseId: 'psd200' }])
-    assert.deepEqual(reservedExamDays('psd215').map((d) => `${d.date} ${d.courseId}`), ['2027-01-15 cybersec', '2027-01-16 cybersec', '2027-01-19 psd200', '2027-01-20 psd200', '2027-01-21 psd110'])
-    assert.deepEqual(reservedExamDays('psd125'), cyber, 'άγνωστη ημερομηνία: μετρά η πρώτη πιθανή μέρα')
-    assert.deepEqual(reservedExamDays('nope'), [])
-  })
-  test('τα μαθήματα με πρόγραμμα ενός εξαμήνου, με τη σειρά που εξετάζονται, τελευταίο όποιο δεν έχει ημερομηνία', () => {
-    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['cybersec', 'psd200', 'psd110', 'psd215', 'psd210', 'psd125'])
+  test('τα μαθήματα με πρόγραμμα ενός εξαμήνου, με τη σειρά που εξετάζονται', () => {
+    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['cybersec', 'psd200', 'psd110', 'psd215', 'psd125', 'psd210'])
     assert.deepEqual(termExamCourses('2026S'), [])
   })
   test('με δύο εγγραφές μετρά η πιο πρόσφατη', () => {

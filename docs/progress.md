@@ -40,7 +40,7 @@ Guards:
 - **J1:** ένας service για όλα τα μαθήματα.
   - `supports(c)` και `forCourse(c)`. Το `forCourse(c)` επιστρέφει `{ answerQuestion, markCardSeen, removeWrong,
     clearWrongBook, setChecklist }`, δεμένα στο μάθημα.
-  - Ακόμη `getSnapshot`, `subscribe`, `refresh` (μόνο ανάγνωση), `resync` και `dismissWriteFailure`.
+  - Ακόμη `getSnapshot`, `subscribe`, `refresh` (μόνο ανάγνωση), `history(courseId)` (πότε έγινε ό,τι μετρά στο snapshot· μόνο ανάγνωση, για το κοινό πρόγραμμα), `resync` και `dismissWriteFailure`.
   - Δημιουργείται και εγκαθίσταται μία φορά (guard: `progressArchitecture`).
 - **J2:** κοινός σύγχρονος πυρήνας `createStoreCore` (`src/core/progress/progressStore.js`).
   - API: `readRaw`, `readSync`, `parseRaw`, `pending`, `readState`, `commitSync`, `exportSync`.
