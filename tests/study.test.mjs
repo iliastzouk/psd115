@@ -95,7 +95,7 @@ describe('studyScope(identity)', () => {
 
 describe('selectStudyMaterial(scope) και adapter', () => {
   test('τα κλειδιά units του STUDY_CONTENT ταυτίζονται με τα course manifests', () => {
-    assert.deepEqual(Object.keys(STUDY_CONTENT), ['psd115', 'psd200', 'psd110', 'psd215', 'psd210', 'cybersec'])
+    assert.deepEqual(Object.keys(STUDY_CONTENT), ['psd115', 'psd200', 'psd110', 'psd215', 'psd210', 'psd125', 'cybersec'])
     assert.deepEqual(Object.keys(STUDY_CONTENT.psd115.units), course.units.map((u) => u.id))
     assert.deepEqual(Object.keys(STUDY_CONTENT.psd200.units), psd200Course.units.map((u) => u.id))
   })

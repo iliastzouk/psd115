@@ -10,7 +10,7 @@ import { COURSES } from '../content/courses/index.js'
 import { checkCourseContent } from '../src/core/content/courseContract.js'
 import { deriveExams } from '../src/core/content/registry.js'
 import { getCourseExam } from '../src/core/routing/catalog.js'
-import { courseFinalExam, reservedExamDays, termExamCourses } from '../src/core/routing/navigation.js'
+import { courseFinalExam, coursePlanDate, reservedExamDays, termExamCourses } from '../src/core/routing/navigation.js'
 import { getFinalExam } from '../src/core/academic/selectors.js'
 import { clockNotice, clockText, examFormatText, longDate, mockIntroLines, shortDate, unitMaterialLabel } from '../src/components/examDisplay.js'
 import { STUDY_CONTENT } from '../src/core/study/content.js'
@@ -35,7 +35,7 @@ describe('συμβόλαιο: exam', () => {
     assert.equal(getCourseExam('άγνωστο'), null)
   })
   test('η παραγόμενη μορφή είναι ίδια με του manifest', () => {
-    assert.deepEqual(Object.keys(deriveExams(COURSES)), ['psd200', 'psd110', 'psd215', 'psd210', 'cybersec'])
+    assert.deepEqual(Object.keys(deriveExams(COURSES)), ['psd200', 'psd110', 'psd215', 'psd210', 'psd125', 'cybersec'])
     assert.deepEqual(getCourseExam('psd200'), psd200.exam)
   })
   test('απορρίπτει ελλιπή ή άγνωστα δεδομένα', () => {
@@ -249,6 +249,7 @@ describe('ημερομηνία και κείμενα εξέτασης', () => {
     assert.deepEqual(courseFinalExam('psd200'), { date: '2027-01-20', time: '18:00-20:30' })
     assert.equal(courseFinalExam('psd125'), null)
     assert.equal(courseFinalExam('nope'), null)
+    assert.deepEqual(['psd200', 'psd125', 'nope'].map(coursePlanDate), ['2027-01-20', '2027-01-18', null])
   })
   test('προτεραιότητα έχει ό,τι εξετάζεται νωρίτερα: παραμονή και ημέρα εξέτασης', () => {
     const cyber = [{ date: '2027-01-15', courseId: 'cybersec' }, { date: '2027-01-16', courseId: 'cybersec' }]
@@ -256,10 +257,11 @@ describe('ημερομηνία και κείμενα εξέτασης', () => {
     assert.deepEqual(reservedExamDays('psd200'), cyber)
     assert.deepEqual(reservedExamDays('psd110'), [...cyber, { date: '2027-01-19', courseId: 'psd200' }, { date: '2027-01-20', courseId: 'psd200' }])
     assert.deepEqual(reservedExamDays('psd215').map((d) => `${d.date} ${d.courseId}`), ['2027-01-15 cybersec', '2027-01-16 cybersec', '2027-01-19 psd200', '2027-01-20 psd200', '2027-01-21 psd110'])
-    assert.deepEqual(reservedExamDays('psd125'), [])
+    assert.deepEqual(reservedExamDays('psd125'), cyber, 'άγνωστη ημερομηνία: μετρά η πρώτη πιθανή μέρα')
+    assert.deepEqual(reservedExamDays('nope'), [])
   })
-  test('τα μαθήματα με πρόγραμμα ενός εξαμήνου, με τη σειρά που εξετάζονται', () => {
-    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['cybersec', 'psd200', 'psd110', 'psd215', 'psd210'])
+  test('τα μαθήματα με πρόγραμμα ενός εξαμήνου, με τη σειρά που εξετάζονται, τελευταίο όποιο δεν έχει ημερομηνία', () => {
+    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['cybersec', 'psd200', 'psd110', 'psd215', 'psd210', 'psd125'])
     assert.deepEqual(termExamCourses('2026S'), [])
   })
   test('με δύο εγγραφές μετρά η πιο πρόσφατη', () => {

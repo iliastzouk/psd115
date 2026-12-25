@@ -1,5 +1,6 @@
 import { PSD110_DECKS } from './psd110/slides.js'
 import { PPT_DECK_REGISTRY as PSD115_DECKS } from './psd115/pptDeckRegistry.js'
+import { PSD125_DECKS } from './psd125/slides.js'
 import { PSD210_DECKS } from './psd210/slides.js'
 import { PSD215_DECKS } from './psd215/slides.js'
 
@@ -13,6 +14,7 @@ export const PPT_DECK_REGISTRY = {
   ...PSD110_DECKS,
   ...PSD215_DECKS,
   ...PSD210_DECKS,
+  ...PSD125_DECKS,
   psd200Week1: {
     bodies: {},
     totalSlides: 41,

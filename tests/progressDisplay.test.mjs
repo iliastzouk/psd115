@@ -138,12 +138,12 @@ describe('review #16 · contract του scope: ορίζεται από το πε
   })
   test('progressScopeFor: άγνωστο μάθημα ή ενότητα → σφάλμα', async () => {
     const { progressScopeFor } = await load()
-    assert.throws(() => progressScopeFor('psd125', 'k1'), /άγνωστο μάθημα/)
+    assert.throws(() => progressScopeFor('psd999', 'k1'), /άγνωστο μάθημα/)
     assert.throws(() => progressScopeFor('psd115', 'k9'), /άγνωστη ενότητα/)
   })
   const INVALID = {
     'άγνωστο kind': (s) => ({ ...s, kind: 'topic' }),
-    'άγνωστο μάθημα': (s) => ({ ...s, courseId: 'psd125' }),
+    'άγνωστο μάθημα': (s) => ({ ...s, courseId: 'psd999' }),
     'άγνωστη κάρτα': (s) => ({ ...s, cardIds: [...s.cardIds, 'fc-gone-1'] }),
     'global id κάρτας αντί για local': (s) => ({ ...s, cardIds: [`psd115/${s.cardIds[0]}`] }),
     'άγνωστη ομάδα': (s) => ({ ...s, groupIds: [...s.groupIds, 'w9-nope'] }),

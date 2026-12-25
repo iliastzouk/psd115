@@ -143,7 +143,7 @@ describe('G2 · checklist στο hook (applyChecklistUpdate)', () => {
     const svc = tab(s)
     let refreshed = 0
     const spy = { ...svc, refresh: () => void refreshed++ }
-    assert.equal(applyChecklistUpdate({ service: spy, courseId: 'psd125', topicId: 'pavlov', length: 9, next: (p) => p }), false)
+    assert.equal(applyChecklistUpdate({ service: spy, courseId: 'psd999', topicId: 'pavlov', length: 9, next: (p) => p }), false)
     assert.deepEqual([refreshed, s.writes], [0, []])
   })
 })

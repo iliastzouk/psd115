@@ -20,6 +20,9 @@ import { cybersec } from '../content/courses/cybersec/index.js'
 import { psd215 } from '../content/courses/psd215/index.js'
 import { course as psd215Course } from '../content/courses/psd215/course.js'
 import { study as psd215Study } from '../content/courses/psd215/study.js'
+import { psd125 } from '../content/courses/psd125/index.js'
+import { course as psd125Course } from '../content/courses/psd125/course.js'
+import { study as psd125Study } from '../content/courses/psd125/study.js'
 import { psd210 } from '../content/courses/psd210/index.js'
 import { course as psd210Course } from '../content/courses/psd210/course.js'
 import { study as psd210Study } from '../content/courses/psd210/study.js'
@@ -80,6 +83,11 @@ const EXPECTED_CATALOG = {
     topics: psd210.topics,
     docs: [],
   },
+  psd125: {
+    course: { ...psd125Course, units: psd125Course.units.map((unit) => (unit.id === 'w03' ? unit : { ...unit, deck: `psd125-${unit.id}` })) },
+    topics: psd125.topics,
+    docs: [],
+  },
   cybersec: { course: cybersecCourse, topics: cybersec.topics, docs: [] },
 }
 const EXPECTED_STUDY = {
@@ -135,6 +143,16 @@ const EXPECTED_STUDY = {
       examQuestions: psd210Study.examQuestions[unit.id],
     }])),
   },
+  psd125: {
+    flashcards: psd125Study.flashcards,
+    quizQuestions: psd125Study.quizQuestions,
+    categories: psd125Study.categories,
+    getCategoryLabel: psd125Study.getCategoryLabel,
+    units: Object.fromEntries(psd125Course.units.map((unit) => [unit.id, {
+      categories: psd125Study.unitCategories[unit.id],
+      examQuestions: psd125Study.examQuestions[unit.id],
+    }])),
+  },
   cybersec: {
     flashcards: cybersecStudy.flashcards,
     quizQuestions: cybersecStudy.quizQuestions,
@@ -152,13 +170,14 @@ const study = deriveStudyContent(COURSES)
 
 describe('content/courses/index.js: μόνο πραγματικά μαθήματα', () => {
   test('τα ενεργά manifests περνούν το συμβόλαιο περιεχομένου', () => {
-    assert.deepEqual(COURSES.map((m) => m.id), ['psd115', 'psd200', 'psd110', 'psd215', 'psd210', 'cybersec'])
+    assert.deepEqual(COURSES.map((m) => m.id), ['psd115', 'psd200', 'psd110', 'psd215', 'psd210', 'psd125', 'cybersec'])
     assert.equal(COURSES[0], psd115)
     assert.equal(COURSES[1], psd200)
     assert.equal(COURSES[2], psd110)
     assert.equal(COURSES[3], psd215)
     assert.equal(COURSES[4], psd210)
-    assert.equal(COURSES[5], cybersec)
+    assert.equal(COURSES[5], psd125)
+    assert.equal(COURSES[6], cybersec)
     for (const m of COURSES) assert.deepEqual(checkCourseContent(m), [], m.id)
   })
   test('κάθε μάθημα υπάρχει στον ακαδημαϊκό κατάλογο· κανένα δοκιμαστικό', () => {

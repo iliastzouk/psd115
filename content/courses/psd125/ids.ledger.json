@@ -1,0 +1,4058 @@
+{
+  "courseId": "psd125",
+  "version": 1,
+  "ids": {
+    "soc-w01-field-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-field-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-field-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-field-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-field-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-field-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-field-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-roles-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-roles-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-roles-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-roles-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-roles-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-roles-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-roles-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-classics-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-classics-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-classics-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-classics-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-classics-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-classics-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-classics-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-process-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-process-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-process-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-process-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-process-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-process-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-process-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-qualitative-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-qualitative-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-qualitative-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-qualitative-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-qualitative-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-qualitative-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-qualitative-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-experiment-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-experiment-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-experiment-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-experiment-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-experiment-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-experiment-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-experiment-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-milgram-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-milgram-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-milgram-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-milgram-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-milgram-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-milgram-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-milgram-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-ethics-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-ethics-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-ethics-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-ethics-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-ethics-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-ethics-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w02-ethics-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-ecological-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-ecological-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-ecological-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-ecological-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-ecological-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-ecological-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-ecological-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-impressions-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-impressions-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-impressions-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-impressions-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-impressions-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-impressions-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-impressions-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-emotions-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-emotions-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-emotions-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-emotions-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-emotions-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-emotions-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-emotions-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-accuracy-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-accuracy-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-accuracy-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-accuracy-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-accuracy-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-accuracy-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-attitudes-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-attitudes-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-attitudes-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-attitudes-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-attitudes-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-attitudes-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-attitudes-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-formation-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-formation-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-formation-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-formation-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-formation-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-formation-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-formation-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-reasoned-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-reasoned-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-reasoned-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-reasoned-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-reasoned-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-reasoned-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-persuasion-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-persuasion-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-persuasion-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-persuasion-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-persuasion-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-persuasion-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-persuasion-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-dissonance-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-dissonance-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-dissonance-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-dissonance-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-dissonance-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-dissonance-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-dissonance-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w05-dissonance-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-kinds-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-kinds-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-kinds-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-kinds-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-kinds-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-kinds-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-sherif-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-sherif-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-sherif-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-sherif-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-sherif-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-sherif-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-asch-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-asch-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-asch-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-asch-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-asch-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-asch-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-asch-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-minority-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-minority-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-minority-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-minority-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-minority-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-minority-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-compliance-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-compliance-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-compliance-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-compliance-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-compliance-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-compliance-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-compliance-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-propaganda-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-propaganda-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-propaganda-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-propaganda-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-propaganda-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-propaganda-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w06-propaganda-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-heider-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-heider-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-heider-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-heider-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-heider-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-heider-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-theories-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-theories-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-theories-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-theories-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-theories-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-theories-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-theories-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-theories-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-weiner-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-weiner-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-weiner-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-weiner-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-weiner-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-weiner-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-weiner-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-errors-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-errors-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-errors-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-errors-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-errors-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-errors-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-errors-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-errors-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-schemas-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-schemas-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-schemas-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-schemas-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-schemas-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w07-schemas-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-definitions-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-definitions-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-definitions-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-definitions-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-definitions-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-definitions-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-definitions-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-frustration-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-frustration-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-frustration-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-frustration-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-frustration-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-frustration-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-frustration-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-learning-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-learning-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-learning-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-learning-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-learning-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-learning-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-learning-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-factors-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-factors-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-factors-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-factors-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-factors-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-factors-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-factors-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-online-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-online-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-online-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-online-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-online-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-online-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-online-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-bystander-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-bystander-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-bystander-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-bystander-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-bystander-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w08-bystander-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-kinds-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-kinds-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-kinds-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-kinds-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-kinds-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-kinds-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-theories-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-theories-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-theories-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-theories-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-theories-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-theories-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-theories-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-emergency-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-emergency-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-emergency-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-emergency-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-emergency-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-emergency-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-emergency-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-empathy-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-empathy-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-empathy-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-empathy-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-empathy-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-empathy-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-receiving-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-receiving-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-receiving-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-receiving-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-receiving-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w09-receiving-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-basics-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-basics-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-basics-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-basics-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-basics-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-basics-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-types-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-types-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-types-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-types-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-types-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-types-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-identity-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-identity-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-identity-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-identity-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-identity-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-identity-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-performance-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-performance-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-performance-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-performance-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-performance-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-performance-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-performance-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-performance-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-decisions-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-decisions-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-decisions-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-decisions-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-decisions-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-decisions-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-decisions-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-leadership-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-leadership-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-leadership-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-leadership-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-leadership-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w10-leadership-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-concepts-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-concepts-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-concepts-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-concepts-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-concepts-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-concepts-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-concepts-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-concepts-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-personality-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-personality-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-personality-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-personality-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-personality-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-personality-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-personality-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-sexism-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-sexism-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-sexism-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-sexism-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-sexism-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-sexism-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-sexism-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-power-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-power-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-power-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-power-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-power-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-power-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-power-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-reducing-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-reducing-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-reducing-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-reducing-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-reducing-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-reducing-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w11-reducing-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stress-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stress-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stress-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stress-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stress-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stress-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-support-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-support-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-support-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-support-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-support-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-support-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-beliefs-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-beliefs-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-beliefs-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-beliefs-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-beliefs-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-beliefs-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stigma-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stigma-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stigma-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stigma-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stigma-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-stigma-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-environment-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-environment-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-environment-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-environment-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-environment-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-environment-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-law-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-law-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-law-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-law-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-law-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w12-law-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-concepts-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-concepts-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-concepts-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-concepts-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-concepts-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-concepts-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-socialization-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-socialization-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-socialization-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-socialization-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-socialization-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-socialization-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-violence-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-violence-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-violence-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-violence-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-violence-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-violence-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-inclusion-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-inclusion-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-inclusion-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-inclusion-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-inclusion-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w13-inclusion-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w01-field-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-field-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-field-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-field-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-field-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-field-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-field-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-field-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-roles-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-roles-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-roles-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-roles-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-roles-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-roles-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-roles-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-roles-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-classics-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-classics-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-classics-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-classics-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-classics-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-classics-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-classics-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w01-classics-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-process-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-process-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-process-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-process-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-process-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-process-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-process-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-process-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-qualitative-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-qualitative-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-qualitative-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-qualitative-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-qualitative-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-qualitative-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-qualitative-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-qualitative-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-experiment-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-experiment-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-experiment-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-experiment-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-experiment-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-experiment-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-experiment-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-experiment-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-milgram-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-milgram-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-milgram-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-milgram-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-milgram-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-milgram-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-milgram-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-milgram-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-ethics-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-ethics-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-ethics-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-ethics-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-ethics-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-ethics-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-ethics-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w02-ethics-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-social-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-social-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-social-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-social-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-social-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-social-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-social-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-social-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-identity-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-identity-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-identity-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-identity-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-identity-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-identity-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-identity-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-identity-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-schemas-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-schemas-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-schemas-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-schemas-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-schemas-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-schemas-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-schemas-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-schemas-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-ecological-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-ecological-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-ecological-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-ecological-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-ecological-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-ecological-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-ecological-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-ecological-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-impressions-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-impressions-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-impressions-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-impressions-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-impressions-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-impressions-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-impressions-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-impressions-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-nonverbal-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-emotions-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-emotions-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-emotions-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-emotions-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-emotions-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-emotions-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-emotions-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-emotions-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-accuracy-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-accuracy-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-accuracy-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-accuracy-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-accuracy-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-accuracy-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-accuracy-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-accuracy-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w04-shortcuts-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-attitudes-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-attitudes-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-attitudes-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-attitudes-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-attitudes-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-attitudes-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-attitudes-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-attitudes-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-formation-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-formation-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-formation-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-formation-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-formation-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-formation-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-formation-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-formation-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-reasoned-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-reasoned-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-reasoned-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-reasoned-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-reasoned-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-reasoned-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-reasoned-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-reasoned-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-persuasion-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-persuasion-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-persuasion-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-persuasion-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-persuasion-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-persuasion-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-persuasion-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-persuasion-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-dissonance-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-dissonance-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-dissonance-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-dissonance-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-dissonance-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-dissonance-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-dissonance-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w05-dissonance-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-kinds-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-kinds-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-kinds-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-kinds-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-kinds-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-kinds-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-kinds-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-kinds-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-sherif-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-sherif-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-sherif-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-sherif-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-sherif-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-sherif-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-sherif-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-sherif-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-asch-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-asch-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-asch-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-asch-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-asch-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-asch-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-asch-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-asch-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-minority-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-minority-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-minority-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-minority-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-minority-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-minority-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-minority-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-minority-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-compliance-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-compliance-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-compliance-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-compliance-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-compliance-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-compliance-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-compliance-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-compliance-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-propaganda-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-propaganda-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-propaganda-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-propaganda-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-propaganda-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-propaganda-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-propaganda-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w06-propaganda-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-heider-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-heider-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-heider-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-heider-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-heider-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-heider-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-heider-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-heider-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-theories-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-theories-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-theories-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-theories-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-theories-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-theories-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-theories-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-theories-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-weiner-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-weiner-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-weiner-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-weiner-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-weiner-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-weiner-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-weiner-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-weiner-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-errors-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-errors-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-errors-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-errors-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-errors-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-errors-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-errors-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-errors-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-schemas-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-schemas-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-schemas-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-schemas-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-schemas-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-schemas-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-schemas-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w07-schemas-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-definitions-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-definitions-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-definitions-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-definitions-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-definitions-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-definitions-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-definitions-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-definitions-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-frustration-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-frustration-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-frustration-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-frustration-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-frustration-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-frustration-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-frustration-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-frustration-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-learning-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-learning-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-learning-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-learning-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-learning-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-learning-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-learning-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-learning-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-factors-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-factors-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-factors-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-factors-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-factors-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-factors-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-factors-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-factors-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-online-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-online-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-online-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-online-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-online-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-online-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-online-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-online-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-bystander-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-bystander-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-bystander-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-bystander-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-bystander-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-bystander-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-bystander-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w08-bystander-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-kinds-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-kinds-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-kinds-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-kinds-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-kinds-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-kinds-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-kinds-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-kinds-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-theories-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-theories-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-theories-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-theories-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-theories-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-theories-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-theories-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-theories-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-emergency-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-emergency-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-emergency-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-emergency-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-emergency-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-emergency-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-emergency-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-emergency-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-empathy-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-empathy-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-empathy-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-empathy-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-empathy-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-empathy-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-empathy-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-empathy-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-receiving-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-receiving-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-receiving-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-receiving-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-receiving-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-receiving-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-receiving-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w09-receiving-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-basics-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-basics-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-basics-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-basics-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-basics-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-basics-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-basics-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-basics-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-types-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-types-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-types-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-types-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-types-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-types-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-types-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-types-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-identity-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-identity-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-identity-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-identity-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-identity-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-identity-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-identity-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-identity-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-performance-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-performance-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-performance-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-performance-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-performance-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-performance-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-performance-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-performance-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-decisions-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-decisions-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-decisions-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-decisions-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-decisions-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-decisions-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-decisions-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-decisions-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-leadership-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-leadership-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-leadership-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-leadership-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-leadership-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-leadership-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-leadership-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w10-leadership-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-concepts-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-concepts-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-concepts-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-concepts-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-concepts-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-concepts-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-concepts-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-concepts-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-personality-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-personality-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-personality-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-personality-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-personality-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-personality-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-personality-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-personality-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-sexism-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-sexism-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-sexism-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-sexism-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-sexism-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-sexism-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-sexism-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-sexism-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-scapegoat-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-power-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-power-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-power-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-power-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-power-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-power-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-power-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-power-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-reducing-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-reducing-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-reducing-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-reducing-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-reducing-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-reducing-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-reducing-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w11-reducing-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stress-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stress-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stress-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stress-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stress-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stress-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stress-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stress-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-support-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-support-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-support-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-support-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-support-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-support-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-support-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-support-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-beliefs-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-beliefs-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-beliefs-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-beliefs-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-beliefs-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-beliefs-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-beliefs-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-beliefs-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stigma-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stigma-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stigma-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stigma-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stigma-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stigma-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stigma-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-stigma-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-environment-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-environment-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-environment-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-environment-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-environment-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-environment-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-environment-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-environment-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-law-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-law-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-law-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-law-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-law-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-law-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-law-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w12-law-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-concepts-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-concepts-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-concepts-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-concepts-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-concepts-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-concepts-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-concepts-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-concepts-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-stereotypes-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-socialization-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-socialization-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-socialization-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-socialization-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-socialization-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-socialization-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-socialization-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-socialization-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-violence-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-violence-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-violence-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-violence-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-violence-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-violence-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-violence-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-violence-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-inclusion-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-inclusion-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-inclusion-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-inclusion-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-inclusion-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-inclusion-tf1": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-inclusion-tf2": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w13-inclusion-tf3": {
+      "type": "question",
+      "status": "active"
+    }
+  }
+}
