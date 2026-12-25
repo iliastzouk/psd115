@@ -88,7 +88,7 @@ describe('contract του content adapter', () => {
     assert.doesNotMatch(fs.readFileSync(path.join(root, 'src/core/progress/contentAdapter.js'), 'utf8'), /legacy|LegacyCodec|decode\(|encode\(/i)
   })
   test('unknownCourseAdapter: δεν επινοεί τίποτα· άκυρο courseId → σφάλμα', () => {
-    const u = unknownCourseAdapter('psd210')
+    const u = unknownCourseAdapter('psd999')
     assert.ok(Object.isFrozen(u))
     for (const f of ['hasGroup', 'isQuestion', 'isCard', 'hasTopic']) assert.equal(u[f]('x'), false, f)
     assert.equal(u.groupOf('x'), null)

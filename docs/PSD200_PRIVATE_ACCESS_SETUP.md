@@ -1,4 +1,4 @@
-# Private slide access (PSD200, PSD110 and PSD215)
+# Private slide access (PSD200, PSD110, PSD215 and PSD210)
 
 The private slide viewer uses Google Identity Services and a server-verified, HttpOnly session cookie. Only `iliastzouk@gmail.com` is authorized.
 
@@ -16,6 +16,7 @@ The private Blob store is named `psd200-private-slides`. The source PDFs are sto
 | `psd200-w01` (default) | `psd200/week1/source.pdf` | PSD200 Week 1, 41 slides |
 | `psd110` | `psd110/slides/source.pdf` | PSD110: chapter 1 notes and the presentations of chapters 2, 4–10 and 12, 36 pages |
 | `psd215` | `psd215/slides/source.pdf` | PSD215: the presentations of weeks 2–6, 9, 10 and 13, 259 pages |
+| `psd210` | `psd210/slides/source.pdf` | PSD210: the presentations of all 13 weeks, 398 pages |
 
 The page mapping lives in `content/courses/slideDeckRegistry.js` (`privateDeck`) and in the `slides.js` of each course (`content/courses/weekDecks.js` turns page counts into offsets).
 
@@ -23,7 +24,7 @@ In Google Cloud Console, add `https://psd115.vercel.app` to Authorized JavaScrip
 
 ## First-time PDF upload
 
-After deploying, sign in with `iliastzouk@gmail.com`. On the slide panel of any week of the course, select its PDF and upload it once; for PSD110 and PSD215 one file covers all weeks. The browser checks the page count before sending, and a stored file with the wrong page count brings the upload form back. The upload endpoint:
+After deploying, sign in with `iliastzouk@gmail.com`. On the slide panel of any week of the course, select its PDF and upload it once; for PSD110, PSD215 and PSD210 one file covers all weeks. The browser checks the page count before sending, and a stored file with the wrong page count brings the upload form back. The upload endpoint:
 - validates the HttpOnly session cookie server-side;
 - rejects cross-origin requests;
 - accepts PDF content only and enforces an 8 MB size limit (Vercel itself rejects request bodies over 4.5 MB, so keep a merged PDF below that);
@@ -35,4 +36,4 @@ The viewer requests the PDF through `/api/psd200-slide`. The API route revalidat
 
 ## Scope
 
-The gate is applied only to the private slide panels (PSD200 Week 1, PSD110 and PSD215) and their PDF API. It does not gate the rest of the application or alter PSD115.
+The gate is applied only to the private slide panels (PSD200 Week 1, PSD110, PSD215 and PSD210) and their PDF API. It does not gate the rest of the application or alter PSD115.

@@ -8,6 +8,7 @@ export const PRIVATE_DECKS = Object.freeze({
   'psd200-w01': Object.freeze({ pathname: 'psd200/week1/source.pdf', filename: 'PSD200-Week-1.pdf' }),
   psd110: Object.freeze({ pathname: 'psd110/slides/source.pdf', filename: 'PSD110-slides.pdf' }),
   psd215: Object.freeze({ pathname: 'psd215/slides/source.pdf', filename: 'PSD215-slides.pdf' }),
+  psd210: Object.freeze({ pathname: 'psd210/slides/source.pdf', filename: 'PSD210-slides.pdf' }),
 })
 
 /** Το ιδιωτικό PDF ενός αιτήματος· null για άγνωστο κλειδί. */

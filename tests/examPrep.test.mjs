@@ -35,7 +35,7 @@ describe('συμβόλαιο: exam', () => {
     assert.equal(getCourseExam('άγνωστο'), null)
   })
   test('η παραγόμενη μορφή είναι ίδια με του manifest', () => {
-    assert.deepEqual(Object.keys(deriveExams(COURSES)), ['psd200', 'psd110', 'psd215', 'cybersec'])
+    assert.deepEqual(Object.keys(deriveExams(COURSES)), ['psd200', 'psd110', 'psd215', 'psd210', 'cybersec'])
     assert.deepEqual(getCourseExam('psd200'), psd200.exam)
   })
   test('απορρίπτει ελλιπή ή άγνωστα δεδομένα', () => {
@@ -255,7 +255,7 @@ describe('ημερομηνία και κείμενα εξέτασης', () => {
     assert.deepEqual(reservedExamDays('psd125'), [])
   })
   test('τα μαθήματα με πρόγραμμα ενός εξαμήνου, με τη σειρά που εξετάζονται', () => {
-    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['cybersec', 'psd200', 'psd110', 'psd215'])
+    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['cybersec', 'psd200', 'psd110', 'psd215', 'psd210'])
     assert.deepEqual(termExamCourses('2026S'), [])
   })
   test('με δύο εγγραφές μετρά η πιο πρόσφατη', () => {
