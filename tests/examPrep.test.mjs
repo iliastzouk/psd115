@@ -247,9 +247,9 @@ describe('πρόγραμμα ημερών', () => {
 describe('ημερομηνία και κείμενα εξέτασης', () => {
   test('από το academic registry· null όταν δεν είναι γνωστή', () => {
     assert.deepEqual(courseFinalExam('psd200'), { date: '2027-01-20', time: '18:00-20:30' })
-    assert.equal(courseFinalExam('psd125'), null)
+    assert.equal(courseFinalExam('psd115'), null)
     assert.equal(courseFinalExam('nope'), null)
-    assert.deepEqual(['psd200', 'psd125', 'nope'].map(coursePlanDate), ['2027-01-20', '2027-01-18', null])
+    assert.deepEqual(['psd200', 'psd125', 'nope'].map(coursePlanDate), ['2027-01-20', '2027-01-28', null])
   })
   test('προτεραιότητα έχει ό,τι εξετάζεται νωρίτερα: παραμονή και ημέρα εξέτασης', () => {
     const cyber = [{ date: '2027-01-15', courseId: 'cybersec' }, { date: '2027-01-16', courseId: 'cybersec' }]
@@ -257,11 +257,10 @@ describe('ημερομηνία και κείμενα εξέτασης', () => {
     assert.deepEqual(reservedExamDays('psd200'), cyber)
     assert.deepEqual(reservedExamDays('psd110'), [...cyber, { date: '2027-01-19', courseId: 'psd200' }, { date: '2027-01-20', courseId: 'psd200' }])
     assert.deepEqual(reservedExamDays('psd215').map((d) => `${d.date} ${d.courseId}`), ['2027-01-15 cybersec', '2027-01-16 cybersec', '2027-01-19 psd200', '2027-01-20 psd200', '2027-01-21 psd110'])
-    assert.deepEqual(reservedExamDays('psd125'), cyber, 'άγνωστη ημερομηνία: μετρά η πρώτη πιθανή μέρα')
     assert.deepEqual(reservedExamDays('nope'), [])
   })
-  test('τα μαθήματα με πρόγραμμα ενός εξαμήνου, με τη σειρά που εξετάζονται, τελευταίο όποιο δεν έχει ημερομηνία', () => {
-    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['cybersec', 'psd200', 'psd110', 'psd215', 'psd210', 'psd125'])
+  test('τα μαθήματα με πρόγραμμα ενός εξαμήνου, με τη σειρά που εξετάζονται', () => {
+    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['cybersec', 'psd200', 'psd110', 'psd215', 'psd125', 'psd210'])
     assert.deepEqual(termExamCourses('2026S'), [])
   })
   test('με δύο εγγραφές μετρά η πιο πρόσφατη', () => {

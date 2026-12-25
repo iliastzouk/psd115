@@ -78,8 +78,7 @@ export const enrollments = [
     // Εμφανίζεται ως PSD125/PSD124· ο κωδικός της εγγραφής του χρήστη δεν έχει επιβεβαιωθεί.
     enrolledCode: UNKNOWN,
     instructor: 'Antonis Katsouros',
-    // Ο τίτλος στο campus κόβεται πριν από την ημερομηνία εξέτασης.
-    exams: UNKNOWN,
+    exams: [final('2027-01-28')],
     status: 'in-progress',
     grade: null,
   },
