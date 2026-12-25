@@ -1,5 +1,6 @@
 import { PSD110_DECKS } from './psd110/slides.js'
 import { PPT_DECK_REGISTRY as PSD115_DECKS } from './psd115/pptDeckRegistry.js'
+import { PSD215_DECKS } from './psd215/slides.js'
 
 /**
  * Κοινό registry προβολής διαφανειών.
@@ -9,6 +10,7 @@ import { PPT_DECK_REGISTRY as PSD115_DECKS } from './psd115/pptDeckRegistry.js'
 export const PPT_DECK_REGISTRY = {
   ...PSD115_DECKS,
   ...PSD110_DECKS,
+  ...PSD215_DECKS,
   psd200Week1: {
     bodies: {},
     totalSlides: 41,

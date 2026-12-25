@@ -58,7 +58,7 @@ describe('adapter από το STUDY_CONTENT', () => {
     assert.equal(a.groupOf('q2'), 'g-stray')
   })
   test('ένας adapter ανά manifest με study content', () => {
-    assert.deepEqual(Object.keys(studyContentAdapters()), ['psd115', 'psd200', 'psd110', 'cybersec'])
+    assert.deepEqual(Object.keys(studyContentAdapters()), ['psd115', 'psd200', 'psd110', 'psd215', 'cybersec'])
   })
 })
 

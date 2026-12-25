@@ -261,6 +261,6 @@ describe('PSD200 · δομικό manifest και περιεχόμενο 1ης ε
     assert.equal(catalog.course.units.length, 13)
     assert.deepEqual(Object.keys(study.units), psd200.units.map((unit) => unit.id))
     assert.ok(COURSES.some((course) => course.id === 'psd200'))
-    assert.deepEqual(COURSES.map((course) => course.id), ['psd115', 'psd200', 'psd110', 'cybersec'])
+    assert.deepEqual(COURSES.map((course) => course.id), ['psd115', 'psd200', 'psd110', 'psd215', 'cybersec'])
   })
 })
