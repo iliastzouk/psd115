@@ -28,9 +28,15 @@ export function courseIdentity(courseId) {
 /** Ημερομηνία και ώρα της τελικής εξέτασης από το registry· null αν δεν είναι καταχωρισμένη. */
 export const courseFinalExam = (courseId) => getFinalExam(registry, courseId)
 
+/**
+ * Η μέρα ως την οποία μετρά το πρόγραμμα: η ημερομηνία της εξέτασης ή, όσο δεν είναι γνωστή, η πρώτη πιθανή
+ * (manifest `exam.earliestDate`)· null αν δεν ξέρουμε τίποτα από τα δύο.
+ */
+export const coursePlanDate = (courseId) => courseFinalExam(courseId)?.date ?? getCourseExam(courseId)?.earliestDate ?? null
+
 /** Παραμονή και ημέρα κάθε τελικής εξέτασης που προηγείται του μαθήματος: τότε προτεραιότητα έχει το άλλο μάθημα. */
 export function reservedExamDays(courseId) {
-  const own = courseFinalExam(courseId)?.date
+  const own = coursePlanDate(courseId)
   if (!own) return []
   const earlier = registry.courses
     .map((course) => ({ courseId: course.id, date: courseFinalExam(course.id)?.date }))
@@ -44,11 +50,11 @@ export function reservedExamDays(courseId) {
 /** Id του τρέχοντος εξαμήνου· null αν δεν έχει δηλωθεί. */
 export const currentTermId = () => getCurrentTerm(registry)?.id ?? null
 
-/** Μαθήματα ενός εξαμήνου που δηλώνουν την εξέτασή τους (manifest `exam`), με τη σειρά που εξετάζονται. */
+/** Μαθήματα ενός εξαμήνου που δηλώνουν την εξέτασή τους (manifest `exam`), με τη σειρά που εξετάζονται· τελευταία όσα δεν έχουν ακόμα ημερομηνία. */
 export const termExamCourses = (termId) => getEnrollments(registry, { termId })
-  .map(({ courseId }) => ({ courseId, date: courseFinalExam(courseId)?.date ?? null }))
+  .map(({ courseId }) => ({ courseId, date: coursePlanDate(courseId), known: Boolean(courseFinalExam(courseId)) }))
   .filter(({ courseId, date }) => date && getCourseExam(courseId))
-  .sort((a, b) => a.date.localeCompare(b.date))
+  .sort((a, b) => b.known - a.known || a.date.localeCompare(b.date))
 
 /**
  * Το ενεργό μάθημα μιας επιλυμένης διαδρομής (resolveLocation)· `null` όταν η διαδρομή δεν έχει μάθημα (αρχική

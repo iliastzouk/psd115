@@ -4,7 +4,7 @@ import { studyPath } from '../core/routing/paths.js'
 import { termScope } from '../core/routing/scope.js'
 import { localDate } from '../core/study/studyPlan.js'
 import { useCoursePlan } from '../hooks/useCoursePlan.js'
-import { daysText, examTime, longDate, shortDate } from '../components/examDisplay.js'
+import { daysText, examTime, longDate, shortDate, unknownDateText } from '../components/examDisplay.js'
 import PlanTasks, { taskTitle } from '../components/PlanTasks.jsx'
 import SectionCard from '../components/SectionCard.jsx'
 
@@ -28,7 +28,7 @@ export default function StudyPlan({ courseId, today = localDate(new Date()) }) {
             {plan.status === 'exam-day' ? '. Είναι σήμερα, καλή επιτυχία!' : null}
             {plan.status === 'past' ? '. Η εξέταση έχει γίνει.' : null}
           </p>
-        ) : <p className="text-sm text-slate-700 dark:text-slate-200 mt-1">Η ημερομηνία της εξέτασης δεν έχει καταχωριστεί ακόμα.</p>}
+        ) : <p className="text-sm text-slate-700 dark:text-slate-200 mt-1">{unknownDateText(exam, plan.status)}</p>}
         {together.length > 1 && together.some((course) => course.courseId === courseId) ? (
           <Link to={studyPath('today', termScope(termId))} className="mt-2 inline-flex items-center min-h-[44px] text-sm font-medium text-teal-800 dark:text-teal-200 underline underline-offset-4">
             Όλα τα μαθήματα σήμερα

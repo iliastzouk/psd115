@@ -54,6 +54,10 @@ describe('συμβόλαιο: exam', () => {
     assert.match(errorsWith({ units: { ...psd200.exam.units, w04: { scope: 'in', reading: 'x' } } }), /exam\.units «w04»: άκυρο material/)
     assert.match(errorsWith({ units: { ...psd200.exam.units, w04: { scope: 'in', material: 'full' } } }), /«w04»: λείπει ή είναι κενό το «reading»/)
   })
+  test('earliestDate: προαιρετική πρώτη πιθανή μέρα, όσο η ημερομηνία δεν είναι γνωστή', () => {
+    assert.equal(errorsWith({ earliestDate: '2027-01-18' }), '')
+    for (const wrong of ['18/1/2027', '2027-02-30', null]) assert.match(errorsWith({ earliestDate: wrong }), /exam: το earliestDate/)
+  })
   test('mock: προαιρετικά δικά μας πλήθη και χρόνος, όταν έχουν ανακοινωθεί μόνο τα είδη', () => {
     assert.equal(errorsWith({ mock: { mcq: 20, tf: 0, minutes: 90 } }), '')
     assert.equal(errorsWith({ mock: { mcq: 5, tf: 5 } }), '')

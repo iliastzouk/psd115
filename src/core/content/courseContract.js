@@ -12,7 +12,7 @@
  *                   flashcards, lessonQuizIds, progressChecklist, traps, memoryHackLines,
  *                   examQuestions, pptRange, accent }
  *     docs:       [{ id, unit, kind, path, provenance }]  path σχετικό με το public/
- *     exam?:      { source, closedNotes, openQuestions, formatAnnounced?: boolean, guidance: string[], finalReview?: topicId,
+ *     exam?:      { source, closedNotes, openQuestions, formatAnnounced?: boolean, earliestDate?: 'YYYY-MM-DD', guidance: string[], finalReview?: topicId,
  *                   units: { [unitId]: { scope: 'in', material: 'full' | 'partial', reading, reviewTopic?: topicId } | { scope: 'out' } } }
  *                 εξεταστέα ύλη και μορφή της τελικής εξέτασης· η ημερομηνία μένει στο academic registry.
  *                 formatAnnounced: false = η μορφή δεν έχει ανακοινωθεί· η προσομοίωση είναι δική μας επιλογή
@@ -39,7 +39,7 @@ const LESSON_KEYS = ['intro', 'sections', 'focusAreas', 'keywords', 'sourceNote'
 const LESSON_SECTION_KEYS = ['id', 'title', 'body']
 const LESSON_TRAP_KEYS = ['id', 'wrong', 'correct']
 const LESSON_EXAM_KEYS = ['id', 'question', 'idealAnswer']
-const EXAM_KEYS = ['source', 'closedNotes', 'openQuestions', 'formatAnnounced', 'mock', 'guidance', 'finalReview', 'units']
+const EXAM_KEYS = ['source', 'closedNotes', 'openQuestions', 'formatAnnounced', 'earliestDate', 'mock', 'guidance', 'finalReview', 'units']
 const EXAM_MOCK_KEYS = ['mcq', 'tf', 'minutes']
 const EXAM_UNIT_KEYS = { in: ['scope', 'material', 'reading', 'reviewTopic'], out: ['scope'] }
 const TERM_KEYS = ['unit', 'units', 'unitShort']
@@ -60,6 +60,7 @@ const LOCAL_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/
 const SLUG_RE = /^[a-z0-9][a-z0-9-]*$/
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
+const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(`${v}T00:00:00Z`).toJSON()?.slice(0, 10) === v
 const isText = (v) => typeof v === 'string' && v.trim().length > 0
 const list = (v) => (Array.isArray(v) ? v : [])
 
@@ -336,6 +337,7 @@ function checkExam(exam, unitIds, unitOfTopic, study, err, unknownKeys, texts) {
   texts(exam, ['source'], 'exam')
   if (typeof exam.closedNotes !== 'boolean') err('exam: το closedNotes πρέπει να είναι true ή false')
   if ('formatAnnounced' in exam && typeof exam.formatAnnounced !== 'boolean') err('exam: το formatAnnounced πρέπει να είναι true ή false')
+  if ('earliestDate' in exam && !isDate(exam.earliestDate)) err('exam: το earliestDate πρέπει να είναι ημερομηνία YYYY-MM-DD')
   if (!Number.isInteger(exam.openQuestions) || exam.openQuestions < 1) err('exam: το openQuestions πρέπει να είναι θετικός ακέραιος')
   if ('mock' in exam) {
     if (!isObj(exam.mock)) err('exam.mock: αναμενόταν αντικείμενο')

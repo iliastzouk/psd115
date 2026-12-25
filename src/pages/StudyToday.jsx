@@ -5,20 +5,21 @@ import { sessionProgress, studyCourse } from '../core/study/session.js'
 import { localDate } from '../core/study/studyPlan.js'
 import { getProgressService, useProgress } from '../hooks/useProgress.js'
 import { useCoursePlan } from '../hooks/useCoursePlan.js'
-import { daysText, longDate } from '../components/examDisplay.js'
+import { daysText, longDate, unknownDateText } from '../components/examDisplay.js'
 import PlanTasks from '../components/PlanTasks.jsx'
 import SectionCard from '../components/SectionCard.jsx'
 
 function CourseToday({ courseId, progress, today }) {
   const { exam, finalExam, units, plan, doneCount } = useCoursePlan(courseId, progress, today)
-  if (plan.status === 'past') return null
+  if (finalExam && plan.status === 'past') return null
   const course = courseIdentity(courseId)
   return (
     <SectionCard title={`${course.code} · ${course.title}`}>
       <div className="space-y-4" data-testid={`today-${courseId}`}>
         <p className="text-sm text-slate-700 dark:text-slate-200">
-          {longDate(finalExam.date)}
-          {plan.status === 'exam-day' ? '. Η εξέταση είναι σήμερα, καλή επιτυχία!' : `. Απομένουν ${daysText(plan.daysLeft)}. Διαβασμένες ${courseUnitWords(courseId).many}: ${doneCount} από ${units.length}.`}
+          {finalExam ? `${longDate(finalExam.date)}. ` : `${unknownDateText(exam, plan.status)} `}
+          {plan.status === 'exam-day' && finalExam ? 'Η εξέταση είναι σήμερα, καλή επιτυχία!' : null}
+          {plan.status === 'plan' ? `Απομένουν ${daysText(plan.daysLeft)}. Διαβασμένες ${courseUnitWords(courseId).many}: ${doneCount} από ${units.length}.` : null}
         </p>
         {plan.days.length ? <PlanTasks courseId={courseId} tasks={plan.days[0].tasks} units={units} exam={exam} /> : null}
         <Link to={studyPath('today', courseId)} className="inline-flex items-center min-h-[44px] text-sm font-medium text-teal-800 dark:text-teal-200 underline underline-offset-4">
