@@ -22,6 +22,16 @@ export const enrollments = [
     grade: UNKNOWN,
   },
   {
+    id: 'cybersec@2026F',
+    courseId: 'cybersec',
+    termId: '2026F',
+    enrolledCode: 'CYBER',
+    instructor: UNKNOWN,
+    exams: [{ kind: 'final', date: '2027-01-16', time: '11:45-13:15', scope: UNKNOWN }],
+    status: 'in-progress',
+    grade: null,
+  },
+  {
     id: 'psd200@2026F',
     courseId: 'psd200',
     termId: '2026F',

@@ -35,7 +35,7 @@ describe('συμβόλαιο: exam', () => {
     assert.equal(getCourseExam('άγνωστο'), null)
   })
   test('η παραγόμενη μορφή είναι ίδια με του manifest', () => {
-    assert.deepEqual(Object.keys(deriveExams(COURSES)), ['psd200', 'psd110'])
+    assert.deepEqual(Object.keys(deriveExams(COURSES)), ['psd200', 'psd110', 'cybersec'])
     assert.deepEqual(getCourseExam('psd200'), psd200.exam)
   })
   test('απορρίπτει ελλιπή ή άγνωστα δεδομένα', () => {
@@ -247,13 +247,15 @@ describe('ημερομηνία και κείμενα εξέτασης', () => {
     assert.equal(courseFinalExam('nope'), null)
   })
   test('προτεραιότητα έχει ό,τι εξετάζεται νωρίτερα: παραμονή και ημέρα εξέτασης', () => {
-    assert.deepEqual(reservedExamDays('psd200'), [])
-    assert.deepEqual(reservedExamDays('psd110'), [{ date: '2027-01-19', courseId: 'psd200' }, { date: '2027-01-20', courseId: 'psd200' }])
-    assert.deepEqual(reservedExamDays('psd215').map((d) => `${d.date} ${d.courseId}`), ['2027-01-19 psd200', '2027-01-20 psd200', '2027-01-21 psd110'])
+    const cyber = [{ date: '2027-01-15', courseId: 'cybersec' }, { date: '2027-01-16', courseId: 'cybersec' }]
+    assert.deepEqual(reservedExamDays('cybersec'), [])
+    assert.deepEqual(reservedExamDays('psd200'), cyber)
+    assert.deepEqual(reservedExamDays('psd110'), [...cyber, { date: '2027-01-19', courseId: 'psd200' }, { date: '2027-01-20', courseId: 'psd200' }])
+    assert.deepEqual(reservedExamDays('psd215').map((d) => `${d.date} ${d.courseId}`), ['2027-01-15 cybersec', '2027-01-16 cybersec', '2027-01-19 psd200', '2027-01-20 psd200', '2027-01-21 psd110'])
     assert.deepEqual(reservedExamDays('psd125'), [])
   })
   test('τα μαθήματα με πρόγραμμα ενός εξαμήνου, με τη σειρά που εξετάζονται', () => {
-    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['psd200', 'psd110'])
+    assert.deepEqual(termExamCourses('2026F').map((c) => c.courseId), ['cybersec', 'psd200', 'psd110'])
     assert.deepEqual(termExamCourses('2026S'), [])
   })
   test('με δύο εγγραφές μετρά η πιο πρόσφατη', () => {

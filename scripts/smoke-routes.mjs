@@ -45,7 +45,8 @@ const P = await imp('src/core/routing/paths.js')
 const NAV = await imp('src/core/routing/navigation.js')
 const STUDY = await imp('src/core/study/scope.js')
 const { APP_NAME } = await imp('src/layouts/courseNav.js')
-const { courseHub, COURSE_STATUS_LABEL } = await imp('src/core/routing/courseHub.js')
+const { appCourseHub } = NAV
+const { COURSE_STATUS_LABEL } = await imp('src/core/routing/courseHub.js')
 const { registry } = await imp('src/core/academic/data/index.js')
 const { getContentCourse } = await imp('src/core/routing/catalog.js')
 // Αναμενόμενο κείμενο εργαλείου = μέγεθος υλικού της unit (1D: ίδιο dataset legacy και canonical).
@@ -111,6 +112,9 @@ routes.push({ group: 'canonical', path: P.termPath('2026S'), testid: 'term-page'
 routes.push({ group: 'canonical', path: '/psd200', title: 'Exam Prep System', link: '/terms/2026F', header: 'psd200' })
 routes.push({ group: 'canonical', path: '/psd110', title: 'Exam Prep System', text: 'Η μορφή δεν έχει ανακοινωθεί', link: '/study/today?scope=psd110', header: 'psd110' })
 routes.push({ group: 'canonical', path: '/psd110/units/w04', link: '/psd110/topics/ethics-psychological-egoism', header: 'psd110' })
+routes.push({ group: 'canonical', path: '/cybersec', title: 'Exam Prep System', text: 'Πολλαπλής επιλογής και ανοιχτές ερωτήσεις, σε 90 λεπτά', link: '/study/today?scope=cybersec', header: 'cybersec' })
+routes.push({ group: 'canonical', path: '/cybersec/units/u02', link: '/cybersec/topics/cyber-subnetting', header: 'cybersec' })
+routes.push({ group: 'canonical', path: '/cybersec/topics/cyber-nis2-reporting', header: 'cybersec' })
 routes.push({ group: 'negative', path: '/psd200/units/k1', notFound: true, header: 'psd200' })
 routes.push({ group: 'negative', path: '/psd200/topics/pavlov', notFound: true, header: 'psd200' })
 routes.push({ group: 'canonical', path: P.studyPath('today', 'term:2026F'), testid: 'study-today' })
@@ -305,7 +309,7 @@ const browser = await launch()
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto(BASE + '/', { waitUntil: 'networkidle' })
   const hub = page.getByTestId('course-hub')
-  const expected = courseHub(registry, (id) => Boolean(getContentCourse(id))).sections.flatMap((s) => s.courses)
+  const expected = appCourseHub().sections.flatMap((s) => s.courses)
   if ((await hub.count()) === 0) fail('αρχική: η / δεν δείχνει την αρχική μαθημάτων (course-hub)')
   else {
   const cards = await hub.locator('[data-testid="course-card"]').evaluateAll((els) =>
@@ -556,16 +560,31 @@ const beforeExam = failures.length
   await page.goto(BASE + '/', { waitUntil: 'networkidle' })
   await page.getByRole('link', { name: 'Τι διαβάζω σήμερα' }).click()
   await page.getByTestId('study-today').waitFor({ timeout: 5000 }).catch(() => fail('εξέταση: δεν άνοιξε η σημερινή μελέτη'))
-  const todayIds = await page.locator('[data-testid^="today-psd"]').evaluateAll((els) => els.map((el) => el.dataset.testid))
-  if (JSON.stringify(todayIds) !== JSON.stringify(['today-psd200', 'today-psd110'])) fail(`εξέταση: λάθος μαθήματα στη σημερινή μελέτη (${todayIds})`)
+  const todayIds = await page.locator('[data-testid^="today-"]').evaluateAll((els) => els.map((el) => el.dataset.testid))
+  if (JSON.stringify(todayIds) !== JSON.stringify(['today-cybersec', 'today-psd200', 'today-psd110'])) fail(`εξέταση: λάθος μαθήματα στη σημερινή μελέτη (${todayIds})`)
   await page.getByRole('link', { name: 'Όλο το πρόγραμμα του PSD110' }).click()
   await page.getByTestId('study-plan').waitFor({ timeout: 5000 }).catch(() => fail('εξέταση: δεν άνοιξε το πρόγραμμα του PSD110'))
   const ethicsDays = await page.getByTestId('plan-days').locator('li').allTextContents()
   if (ethicsDays.length !== 28 || !ethicsDays.slice(-2).every((text) => /Προτεραιότητα στο PSD200/.test(text)) || !/Μόνο τα λάθη σου/.test(ethicsDays.at(-3))) fail('εξέταση: το πρόγραμμα του PSD110 δεν αφήνει ελεύθερες τις μέρες του PSD200')
   await page.goto(BASE + '/study/exam?scope=psd110', { waitUntil: 'networkidle' })
   if (!/δεν έχει ανακοινωθεί/.test((await page.locator('main').textContent()) ?? '')) fail('εξέταση: η προσομοίωση του PSD110 δεν λέει ότι η μορφή δεν έχει ανακοινωθεί')
+
+  // Εξέταση εκτός προγράμματος σπουδών: ρολόι 90 λεπτών, και απόσυρση από την αρχική την επομένη.
+  await page.goto(BASE + '/study/exam?scope=cybersec', { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Έναρξη προσομοίωσης' }).click()
+  const [closedCount, openCount] = [await page.locator('main fieldset').count(), await page.locator('main textarea').count()]
+  if (closedCount !== 20 || openCount !== 4) fail(`εξέταση: η Ψηφιακή Ασφάλεια έχει ${closedCount} κλειστές και ${openCount} ανοιχτές αντί για 20 και 4`)
+  for (const [time, text] of [['2026-12-23T08:00:00Z', '90:00'], ['2026-12-23T09:21:00Z', 'λιγότερα από 10 λεπτά'], ['2026-12-23T09:29:30Z', 'λιγότερο από 1 λεπτό'], ['2026-12-23T09:31:00Z', 'Ο χρόνος τελείωσε']]) {
+    await context.clock.setFixedTime(new Date(time))
+    await page.getByTestId('mock-clock').getByText(text).waitFor({ timeout: 4000 }).catch(() => fail(`εξέταση: το ρολόι δεν έδειξε «${text}»`))
+  }
+  for (const [time, shown] of [['2027-01-16T20:00:00Z', 1], ['2027-01-17T08:00:00Z', 0]]) {
+    await context.clock.setFixedTime(new Date(time))
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+    if ((await page.getByTestId('course-hub').locator('a[href="/cybersec"]').count()) !== shown) fail(`εξέταση: λάθος εμφάνιση της Ψηφιακής Ασφάλειας στην αρχική (${time})`)
+  }
   await context.close()
-  console.log(`${failures.length > beforeExam ? '✗' : '✓'} Προετοιμασία εξέτασης PSD200: πρόγραμμα 28 ημερών · προσομοίωση 30 κλειστών και 2 ανοιχτών · πρόοδος και λάθη · PSD110 και σημερινή μελέτη`)
+  console.log(`${failures.length > beforeExam ? '✗' : '✓'} Προετοιμασία εξέτασης PSD200: πρόγραμμα 28 ημερών · προσομοίωση 30 κλειστών και 2 ανοιχτών · πρόοδος και λάθη · PSD110 και σημερινή μελέτη · Ψηφιακή Ασφάλεια: ρολόι και απόσυρση`)
 }
 
 await browser.close()

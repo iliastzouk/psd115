@@ -2,8 +2,9 @@
  * Τα μαθήματα με περιεχόμενο: ένα manifest ανά μάθημα, με τη σειρά που εμφανίζονται στον κατάλογο.
  * Πόσο πλήρες είναι κάθε μάθημα το δηλώνει το ίδιο (manifest `exam.units[…].material` και `lesson.sourceNote`).
  */
+import { cybersec } from './cybersec/index.js'
 import { psd110 } from './psd110/index.js'
 import { psd115 } from './psd115/index.js'
 import { psd200 } from './psd200/index.js'
 
-export const COURSES = Object.freeze([psd115, psd200, psd110])
+export const COURSES = Object.freeze([psd115, psd200, psd110, cybersec])

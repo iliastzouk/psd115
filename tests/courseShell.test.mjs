@@ -86,7 +86,7 @@ describe('μενού (Δ4)', () => {
   test('«Μαθήματα» = τρέχον εξάμηνο· «Προηγούμενα» = παλαιότερα εξάμηνα', () => {
     const menu = courseMenu(hub)
     assert.deepEqual(menu.map((s) => s.title), ['Μαθήματα', 'Προηγούμενα'])
-    assert.deepEqual(menu[0].items.map((i) => i.to).sort(), ['/psd110', '/psd125', '/psd200', '/psd210', '/psd215'])
+    assert.deepEqual(menu[0].items.map((i) => i.to).sort(), ['/cybersec', '/psd110', '/psd125', '/psd200', '/psd210', '/psd215'])
     assert.deepEqual(menu[1].items, [{ to: '/psd115', courseId: 'psd115', label: 'PSD115 — Ψυχολογία ΙΙ' }])
   })
   test('επόμενα εξάμηνα και μαθήματα χωρίς εξάμηνο → στα «Μαθήματα»· άδειες ενότητες δεν εμφανίζονται', () => {

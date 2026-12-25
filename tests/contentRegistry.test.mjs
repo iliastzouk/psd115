@@ -16,6 +16,9 @@ import { COURSES } from '../content/courses/index.js'
 import { psd115 } from '../content/courses/psd115/index.js'
 import { psd200 } from '../content/courses/psd200/index.js'
 import { psd110 } from '../content/courses/psd110/index.js'
+import { cybersec } from '../content/courses/cybersec/index.js'
+import { course as cybersecCourse } from '../content/courses/cybersec/course.js'
+import { study as cybersecStudy } from '../content/courses/cybersec/study.js'
 import { course as psd110Course } from '../content/courses/psd110/course.js'
 import { study as psd110Study } from '../content/courses/psd110/study.js'
 import { course as psd200Course } from '../content/courses/psd200/course.js'
@@ -58,6 +61,7 @@ const EXPECTED_CATALOG = {
     topics: psd110.topics,
     docs: [],
   },
+  cybersec: { course: cybersecCourse, topics: cybersec.topics, docs: [] },
 }
 const EXPECTED_STUDY = {
   psd115: {
@@ -92,6 +96,16 @@ const EXPECTED_STUDY = {
       examQuestions: psd110Study.examQuestions[unit.id],
     }])),
   },
+  cybersec: {
+    flashcards: cybersecStudy.flashcards,
+    quizQuestions: cybersecStudy.quizQuestions,
+    categories: cybersecStudy.categories,
+    getCategoryLabel: cybersecStudy.getCategoryLabel,
+    units: Object.fromEntries(cybersecCourse.units.map((unit) => [unit.id, {
+      categories: cybersecStudy.unitCategories[unit.id],
+      examQuestions: cybersecStudy.examQuestions[unit.id],
+    }])),
+  },
 }
 
 const catalog = deriveCatalog(COURSES)
@@ -99,10 +113,11 @@ const study = deriveStudyContent(COURSES)
 
 describe('content/courses/index.js: μόνο πραγματικά μαθήματα', () => {
   test('τα ενεργά manifests περνούν το συμβόλαιο περιεχομένου', () => {
-    assert.deepEqual(COURSES.map((m) => m.id), ['psd115', 'psd200', 'psd110'])
+    assert.deepEqual(COURSES.map((m) => m.id), ['psd115', 'psd200', 'psd110', 'cybersec'])
     assert.equal(COURSES[0], psd115)
     assert.equal(COURSES[1], psd200)
     assert.equal(COURSES[2], psd110)
+    assert.equal(COURSES[3], cybersec)
     for (const m of COURSES) assert.deepEqual(checkCourseContent(m), [], m.id)
   })
   test('κάθε μάθημα υπάρχει στον ακαδημαϊκό κατάλογο· κανένα δοκιμαστικό', () => {

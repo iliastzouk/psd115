@@ -108,11 +108,15 @@ describe('courseHub · συνθετικό registry (κανένα πραγματ�
 
 describe('courseHub · πραγματικό registry', () => {
   const hub = courseHub(registry, (id) => Boolean(getContentCourse(id)))
-  test('Fall 2026 (τρέχον) πρώτα, με τα 5 μαθήματά του· μετά Spring 2026 (προηγούμενο) με το PSD115', () => {
+  test('Fall 2026 (τρέχον) πρώτα, με τα 5 μαθήματά του και την εξωτερική εξέταση· μετά Spring 2026 (προηγούμενο) με το PSD115', () => {
     assert.deepEqual(hub.sections.map((s) => [s.termId, s.role]), [['2026F', 'current'], ['2026S', 'past']])
-    assert.deepEqual(ids(hub.sections[0]).sort(), ['psd110', 'psd125', 'psd200', 'psd210', 'psd215'])
+    assert.deepEqual(ids(hub.sections[0]).sort(), ['cybersec', 'psd110', 'psd125', 'psd200', 'psd210', 'psd215'])
     assert.deepEqual(ids(hub.sections[1]), ['psd115'])
     assert.equal(hub.current.termId, '2026F')
+  })
+  test('η εξωτερική εξέταση φαίνεται ως και την ημέρα της και μετά φεύγει μόνη της', () => {
+    const on = (today) => courseHub(registry, () => true, { today }).sections.flatMap((s) => ids(s)).includes('cybersec')
+    assert.deepEqual(['2026-12-25', '2027-01-16', '2027-01-17'].map(on), [true, true, false])
   })
   test('κατάσταση: υλικό μόνο όπου υπάρχει περιεχόμενο στον κατάλογο (σήμερα μόνο το PSD115)', () => {
     for (const c of hub.sections.flatMap((s) => s.courses)) assert.equal(c.status, getContentCourse(c.courseId) ? 'has-content' : 'no-content', c.courseId)

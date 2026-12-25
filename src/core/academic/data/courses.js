@@ -25,4 +25,6 @@ export const courses = [
   { id: 'psd200', code: 'PSD200', title: 'Αναπτυξιακή Ψυχολογία Ι', curriculumSemester: 3, kind: UNKNOWN, status: 'active' },
   { id: 'psd210', code: 'PSD210', title: 'Θεωρίες Προσωπικότητας', curriculumSemester: 3, kind: UNKNOWN, status: 'active' },
   { id: 'psd215', code: 'PSD215', title: 'Εκπαιδευτική Ψυχολογία', curriculumSemester: 3, kind: UNKNOWN, status: 'active' },
+  // Εξέταση εκτός προγράμματος σπουδών. Φεύγει μόνη της από την αρχική την επομένη της εξέτασης.
+  { id: 'cybersec', code: 'CYBER', title: 'Ψηφιακή Ασφάλεια', curriculumSemester: null, kind: 'external', status: 'active' },
 ]
