@@ -2509,6 +2509,94 @@
     "edu-w13-programs-tf2": {
       "type": "question",
       "status": "active"
+    },
+    "edu-w07-attribution-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-attribution-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-goals-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-goals-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-goals-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-goals-c10": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-expectancy-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-expectancy-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-expectancy-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-worth-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-practice-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-practice-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "edu-w07-attribution-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "edu-w07-attribution-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "edu-w07-goals-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "edu-w07-goals-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "edu-w07-goals-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "edu-w07-expectancy-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "edu-w07-expectancy-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "edu-w07-expectancy-tf3": {
+      "type": "question",
+      "status": "active"
+    },
+    "edu-w07-worth-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "edu-w07-practice-q4": {
+      "type": "question",
+      "status": "active"
     }
   }
 }

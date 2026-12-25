@@ -14,7 +14,7 @@ const UNIT_IDS = Array.from({ length: 13 }, (_, i) => `w${String(i + 1).padStart
 const OUT = ['w01', 'w08', 'w11', 'w12']
 const IN = UNIT_IDS.filter((unit) => !OUT.includes(unit))
 /** Τι επιτρέπεται να στηρίζει μια απάντηση (docs/psd215-sources.md). */
-const SOURCE = /\((?:[^()]|\([^()]*\))*(?:Παρουσίαση \d+ης εβδομάδας, διαφ\. \d|Οδηγός Μελέτης, σελ\. \d|\d+η τηλεσυνάντηση|βασική θεωρία)(?:[^()]|\([^()]*\))*\)$/
+const SOURCE = /\((?:[^()]|\([^()]*\))*(?:Παρουσίαση \d+ης εβδομάδας, διαφ\. \d|Οδηγός Μελέτης, σελ\. \d|\d+η τηλεσυνάντηση|Ανοικτό μάθημα ΑΠΘ «Κίνητρα και Μάθηση», διαφ\. \d|βασική θεωρία)(?:[^()]|\([^()]*\))*\)$/
 const mcq = psd215.study.quizQuestions.filter((question) => question.type === 'mcq')
 
 describe('PSD215 · manifest', () => {
@@ -48,6 +48,13 @@ describe('PSD215 · εξεταστέα ύλη', () => {
   test('μόνο η 7η εβδομάδα είναι μερική, και το λέει σε κάθε θέμα της', () => {
     assert.deepEqual(IN.filter((unit) => psd215.exam.units[unit].material === 'partial'), ['w07'])
     for (const { unit, id, lesson } of psd215.topics) assert.equal((lesson.sourceNote ?? '').includes('Μέρος Β'), unit === 'w07', id)
+  })
+  test('η συμπληρωματική πηγή του ΑΠΘ στηρίζει μόνο την 7η εβδομάδα και το λέει η σημείωση', () => {
+    for (const { unit, id, lesson } of psd215.topics) {
+      const used = JSON.stringify([lesson, weeks[unit]?.topics[id]]).includes('ΑΠΘ')
+      assert.equal(used, unit === 'w07', id)
+      if (used) assert.match(lesson.sourceNote, /ανοικτό μάθημα του ΑΠΘ/)
+    }
   })
   test('εκτός ύλης: μόνο σύνοψη από τον Οδηγό, χωρίς κάρτες ή ερωτήσεις', () => {
     for (const unit of OUT) {
