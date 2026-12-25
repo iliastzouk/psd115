@@ -4,6 +4,9 @@
  * Εξάμηνα, μαθήματα και εγγραφές: από το registry. Διαθεσιμότητα: ΜΟΝΟ από τον κατάλογο περιεχομένου (`hasContent`).
  * `has-content` σημαίνει ότι έχει καταχωριστεί υλικό μελέτης — ΟΧΙ ότι είναι πλήρες ή έτοιμο για εξετάσεις.
  *
+ * Μάθημα εκτός προγράμματος σπουδών (`kind: 'external'`): εμφανίζεται ως και την ημέρα της εξέτασής του (`today`)· μετά η
+ * σελίδα του μένει στη διεύθυνσή της, αλλά φεύγει από την αρχική, το μενού και τη σελίδα του εξαμήνου.
+ *
  * Σειρά ενοτήτων: τρέχον εξάμηνο (`current: true`) → επόμενα (αύξουσα σειρά) → προηγούμενα (νεότερο πρώτο) → μαθήματα
  * χωρίς εγγραφή. Χωρίς τρέχον εξάμηνο: όλα τα εξάμηνα, νεότερο πρώτο. Εξάμηνο χωρίς εγγραφές δεν εμφανίζεται.
  */
@@ -25,9 +28,15 @@ function finalExamDate(exams) {
   return date && date !== UNKNOWN && isValidDate(date) ? date : null
 }
 
-function entry(reg, hasContent, e) {
+/** Μάθημα εκτός προγράμματος σπουδών που η εξέτασή του έχει περάσει. Χωρίς `today` ή γνωστή ημερομηνία: όχι. */
+export function isPastExternal(course, exams, today) {
+  const date = finalExamDate(exams)
+  return course?.kind === 'external' && Boolean(today) && date !== null && date < today
+}
+
+function entry(reg, hasContent, today, e) {
   const course = getCourseById(reg, e.courseId)
-  if (!course) return null
+  if (!course || isPastExternal(course, e.exams, today)) return null
   return Object.freeze({
     courseId: course.id,
     code: course.code,
@@ -41,11 +50,12 @@ function entry(reg, hasContent, e) {
 /**
  * @param {{ terms: object[], courses: object[], enrollments: object[] }} reg
  * @param {(courseId: string) => boolean} hasContent  από τον κατάλογο περιεχομένου
+ * @param {{ today?: string }} [options]  σημερινή ημερομηνία YYYY-MM-DD
  * @returns {{ current: { termId: string, label: string } | null,
  *   sections: { termId: string | null, label: string | null, role: 'current' | 'upcoming' | 'past' | 'term' | 'unassigned',
  *               courses: { courseId, code, title, status: CourseContentStatus, path, examDate: string | null }[] }[] }}
  */
-export function courseHub(reg, hasContent) {
+export function courseHub(reg, hasContent, { today } = {}) {
   const current = getCurrentTerm(reg)
   const at = current ? reg.terms.indexOf(current) : -1
   const indexed = reg.terms.map((t, i) => ({ t, i }))
@@ -58,14 +68,14 @@ export function courseHub(reg, hasContent) {
   const sections = ordered
     .map(({ t, i }) => {
       const courses = getEnrollments(reg, { termId: t.id })
-        .map((e) => entry(reg, hasContent, e))
+        .map((e) => entry(reg, hasContent, today, e))
         .filter(Boolean)
       return Object.freeze({ termId: t.id, label: t.label, role: role(i), courses: Object.freeze(courses) })
     })
     .filter((s) => s.courses.length)
 
   const enrolled = new Set(reg.enrollments.map((e) => e.courseId))
-  const unassigned = reg.courses.filter((c) => !enrolled.has(c.id)).map((c) => entry(reg, hasContent, { courseId: c.id, exams: UNKNOWN }))
+  const unassigned = reg.courses.filter((c) => !enrolled.has(c.id)).map((c) => entry(reg, hasContent, today, { courseId: c.id, exams: UNKNOWN }))
   if (unassigned.length) sections.push(Object.freeze({ termId: null, label: null, role: 'unassigned', courses: Object.freeze(unassigned) }))
 
   return Object.freeze({

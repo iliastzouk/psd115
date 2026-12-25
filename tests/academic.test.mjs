@@ -113,9 +113,10 @@ describe('Courses', () => {
   test('έγκυρο υποχρεωτικό / επιλογής / unknown εξάμηνο', () => {
     assert.deepEqual(validateCourses([course()]), [])
     assert.deepEqual(validateCourses([course({ kind: 'elective', curriculumSemester: null })]), [])
+    assert.deepEqual(validateCourses([course({ kind: 'external', curriculumSemester: null })]), [])
     assert.deepEqual(validateCourses([course({ kind: UNKNOWN, curriculumSemester: UNKNOWN })]), [])
   })
-  test('null εξάμηνο μόνο σε ρητά elective (null ≠ unknown)', () => {
+  test('null εξάμηνο μόνο σε ρητά elective ή external (null ≠ unknown)', () => {
     assert.ok(validateCourses([course({ kind: 'required', curriculumSemester: null })]).length > 0)
     assert.ok(validateCourses([course({ kind: UNKNOWN, curriculumSemester: null })]).length > 0)
   })
@@ -196,11 +197,11 @@ describe('Selectors', () => {
   })
   test('εγγραφές μαθήματος / term', () => {
     assert.deepEqual(sel.getEnrollmentsForCourse(registry, 'psd115').map((e) => e.id), ['psd115@2026S'])
-    assert.equal(sel.getEnrollments(registry, { termId: '2026F' }).length, 5)
+    assert.equal(sel.getEnrollments(registry, { termId: '2026F' }).length, 6)
   })
   test('ολοκληρωμένα vs εκκρεμή vs χωρίς επιβεβαίωση (τρέχοντα δεδομένα)', () => {
     assert.deepEqual(sel.getCompletedCourses(registry), [])
-    assert.deepEqual(sel.getOutstandingCourses(registry).map((c) => c.id).sort(), ['psd110', 'psd125', 'psd200', 'psd210', 'psd215'])
+    assert.deepEqual(sel.getOutstandingCourses(registry).map((c) => c.id).sort(), ['cybersec', 'psd110', 'psd125', 'psd200', 'psd210', 'psd215'])
     assert.deepEqual(sel.getUnconfirmedCourses(registry).map((c) => c.id), ['psd115'], 'PSD115: ούτε πέρασε ούτε χρωστιέται')
   })
   test('«υπάρχει στον κατάλογο» ≠ «εκκρεμεί»', () => {
@@ -231,7 +232,9 @@ describe('Registry data', () => {
   })
   test('καμία μαντεψιά: τα μη επιβεβαιωμένα είναι ρητά unknown', () => {
     assert.equal(registry.program.totalSemesters, UNKNOWN)
-    for (const c of registry.courses) assert.equal(c.kind, UNKNOWN, c.id)
+    // Εξαίρεση: η εξέταση εκτός προγράμματος σπουδών είναι γνωστό ότι δεν ανήκει σε αυτό.
+    assert.deepEqual(registry.courses.filter((c) => c.kind === 'external').map((c) => [c.id, c.curriculumSemester]), [['cybersec', null]])
+    for (const c of registry.courses.filter((x) => x.kind !== 'external')) assert.equal(c.kind, UNKNOWN, c.id)
     const e = Object.fromEntries(registry.enrollments.map((x) => [x.id, x]))
     assert.equal(e['psd115@2026S'].status, UNKNOWN)
     assert.equal(e['psd115@2026S'].grade, UNKNOWN)

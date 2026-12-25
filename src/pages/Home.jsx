@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { courseFinalExam, courseIdentity, courseUnits } from '../core/routing/navigation.js'
+import { courseFinalExam, courseIdentity, courseUnits, courseUnitWords } from '../core/routing/navigation.js'
 import { unitPresentation } from './routing/coursePresentation.js'
 import { getContentCourse, getCourseExam } from '../core/routing/catalog.js'
 import ExamPanel from '../components/ExamPanel.jsx'
@@ -21,7 +21,7 @@ export default function Home({ courseId }) {
           Exam Prep System
         </h1>
         <p className="text-slate-600 dark:text-slate-300 mt-3 max-w-lg mx-auto text-sm sm:text-base">
-          Θεωρία, κάρτες, κουίζ, λειτουργία εξέτασης και πρόοδος — δομημένο ανά εβδομάδα για εύκολη επέκταση.
+          Θεωρία, κάρτες, κουίζ, λειτουργία εξέτασης και πρόοδος — δομημένο ανά {courseUnitWords(courseId).one} για εύκολη επέκταση.
         </p>
         <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-4 max-w-lg mx-auto">
           {APP_NAME} · όχι επίσημο υλικό ιδρύματος, προσωπική μελέτη.

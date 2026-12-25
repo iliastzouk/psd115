@@ -1,0 +1,2414 @@
+{
+  "courseId": "cybersec",
+  "version": 1,
+  "ids": {
+    "cyb-u01-osi-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-osi-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-osi-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-osi-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-osi-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-osi-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-osi-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-osi-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-signal-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-signal-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-signal-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-signal-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-signal-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-signal-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-signal-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-lan-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-lan-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-lan-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-lan-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-lan-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-lan-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-lan-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-lan-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-routing-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-routing-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-routing-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-routing-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-routing-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-routing-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-routing-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-routing-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-transport-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-transport-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-transport-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-transport-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-transport-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-transport-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-transport-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-transport-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-transport-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-ip-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-ip-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-ip-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-ip-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-ip-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-ip-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-ip-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-ip-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-subnet-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-subnet-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-subnet-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-subnet-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-subnet-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-subnet-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-subnet-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-subnet-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-subnet-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-practice-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-practice-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-practice-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-practice-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-practice-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-practice-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u02-practice-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-fw-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-fw-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-fw-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-fw-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-fw-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-fw-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-fw-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-fw-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-ids-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-ids-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-ids-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-ids-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-ids-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-ids-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-ids-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-vpn-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-vpn-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-vpn-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-vpn-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-vpn-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-vpn-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-vpn-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-vpn-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-wifi-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-wifi-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-wifi-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-wifi-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-wifi-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-wifi-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-wifi-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-monitor-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-monitor-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-monitor-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-monitor-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-monitor-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-monitor-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-monitor-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-trouble-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-trouble-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-trouble-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-trouble-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-trouble-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-trouble-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u03-trouble-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-cia-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-cia-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-cia-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-cia-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-cia-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-cia-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-cia-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-mal-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-mal-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-mal-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-mal-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-mal-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-mal-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-mal-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-mal-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-att-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-att-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-att-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-att-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-att-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-att-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-att-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-att-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-risk-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-risk-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-risk-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-risk-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-risk-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-risk-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-risk-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u04-risk-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-acc-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-acc-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-acc-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-acc-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-acc-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-acc-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-acc-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-acc-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-crypto-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-crypto-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-crypto-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-crypto-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-crypto-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-crypto-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-crypto-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-crypto-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-hash-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-hash-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-hash-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-hash-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-hash-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-hash-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-hash-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-hash-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-pki-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-pki-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-pki-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-pki-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-pki-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-pki-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u05-pki-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-depth-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-depth-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-depth-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-depth-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-depth-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-depth-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-depth-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-bcp-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-bcp-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-bcp-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-bcp-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-bcp-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-bcp-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-bcp-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-bcp-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-zt-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-zt-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-zt-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-zt-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-zt-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-zt-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u06-zt-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-ir-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-ir-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-ir-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-ir-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-ir-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-ir-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-ir-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-ir-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-soc-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-soc-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-soc-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-soc-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-soc-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-soc-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-soc-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-for-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-for-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-for-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-for-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-for-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-for-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-for-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-evi-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-evi-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-evi-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-evi-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-evi-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-evi-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u07-evi-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-cti-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-cti-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-cti-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-cti-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-cti-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-cti-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-cti-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-cti-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-attck-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-attck-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-attck-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-attck-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-attck-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-attck-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-attck-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-static-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-static-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-static-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-static-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-static-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-static-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-static-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-plan-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-plan-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-plan-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-plan-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-plan-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-plan-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-plan-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-tech-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-tech-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-tech-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-tech-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-tech-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-tech-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-tech-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-tech-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-va-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-va-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-va-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-va-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-va-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-va-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-va-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-va-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-cvss-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-cvss-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-cvss-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-cvss-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-cvss-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-cvss-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-cvss-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u09-cvss-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-scope-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-scope-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-scope-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-scope-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-scope-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-scope-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-scope-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-scope-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-meas-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-meas-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-meas-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-meas-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-meas-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-meas-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-meas-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-meas-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-report-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-report-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-report-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-report-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-report-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-report-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-report-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-report-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-super-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-super-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-super-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-super-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-super-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-super-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-super-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-super-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-gov-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-gov-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-gov-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-gov-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-gov-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-gov-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u10-gov-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-frame-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-frame-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-frame-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-frame-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-frame-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-frame-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-frame-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-frame-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-cc-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-cc-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-cc-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-cc-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-cc-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-cc-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-cc-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-proc-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-proc-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-proc-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-proc-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-proc-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-proc-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-proc-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-maint-c1": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-maint-c2": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-maint-c3": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-maint-c4": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-maint-c5": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-maint-c6": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-maint-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u11-maint-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "cyb-u01-osi-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-osi-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-osi-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-osi-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-osi-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-signal-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-signal-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-signal-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-signal-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-signal-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-lan-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-lan-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-lan-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-lan-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-lan-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-routing-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-routing-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-routing-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-routing-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u01-routing-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-transport-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-transport-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-transport-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-transport-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-transport-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-transport-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-ip-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-ip-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-ip-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-ip-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-ip-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-subnet-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-subnet-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-subnet-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-subnet-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-subnet-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-subnet-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-practice-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-practice-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-practice-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-practice-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u02-practice-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-fw-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-fw-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-fw-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-fw-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-fw-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-ids-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-ids-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-ids-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-ids-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-ids-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-vpn-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-vpn-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-vpn-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-vpn-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-vpn-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-wifi-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-wifi-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-wifi-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-wifi-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-wifi-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-monitor-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-monitor-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-monitor-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-monitor-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-monitor-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-trouble-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-trouble-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-trouble-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-trouble-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u03-trouble-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-cia-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-cia-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-cia-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-cia-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-cia-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-mal-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-mal-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-mal-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-mal-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-mal-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-mal-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-att-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-att-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-att-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-att-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-att-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-risk-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-risk-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-risk-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-risk-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-risk-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u04-risk-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-acc-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-acc-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-acc-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-acc-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-acc-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-acc-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-crypto-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-crypto-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-crypto-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-crypto-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-crypto-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-hash-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-hash-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-hash-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-hash-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-hash-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-pki-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-pki-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-pki-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-pki-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u05-pki-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-depth-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-depth-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-depth-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-depth-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-depth-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-sdlc-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-bcp-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-bcp-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-bcp-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-bcp-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-bcp-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-zt-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-zt-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-zt-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-zt-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u06-zt-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-ir-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-ir-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-ir-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-ir-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-ir-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-ir-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-soc-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-soc-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-soc-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-soc-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-soc-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-for-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-for-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-for-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-for-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-for-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-evi-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-evi-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-evi-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-evi-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u07-evi-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-cti-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-cti-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-cti-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-cti-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-cti-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-attck-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-attck-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-attck-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-attck-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-attck-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-static-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-static-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-static-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-static-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-static-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u08-dynamic-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-plan-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-plan-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-plan-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-plan-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-plan-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-tech-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-tech-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-tech-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-tech-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-tech-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-tech-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-va-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-va-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-va-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-va-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-va-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-cvss-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-cvss-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-cvss-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-cvss-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u09-cvss-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-scope-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-scope-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-scope-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-scope-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-scope-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-meas-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-meas-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-meas-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-meas-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-meas-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-report-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-report-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-report-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-report-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-report-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-report-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-super-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-super-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-super-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-super-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-super-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-gov-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-gov-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-gov-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-gov-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u10-gov-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-frame-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-frame-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-frame-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-frame-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-frame-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-cc-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-cc-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-cc-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-cc-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-cc-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-proc-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-proc-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-proc-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-proc-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-proc-q5": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-maint-q1": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-maint-q2": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-maint-q3": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-maint-q4": {
+      "type": "question",
+      "status": "active"
+    },
+    "cyb-u11-maint-q5": {
+      "type": "question",
+      "status": "active"
+    }
+  }
+}

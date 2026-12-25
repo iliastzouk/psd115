@@ -6,8 +6,10 @@ import { Link, useOutletContext } from 'react-router-dom'
 import { registry } from '../../core/academic/data/index.js'
 import { getCourseById, getEnrollments } from '../../core/academic/selectors.js'
 import { UNKNOWN } from '../../core/academic/schema.js'
+import { isPastExternal } from '../../core/routing/courseHub.js'
 import { useRouteIdentity } from '../../core/routing/hooks.js'
 import { coursePath, termPath } from '../../core/routing/paths.js'
+import { localDate } from '../../core/study/studyPlan.js'
 import Progress from '../../components/Progress.jsx'
 import { progressPageView } from '../../components/progressDisplay.js'
 import Home from '../Home.jsx'
@@ -50,7 +52,8 @@ export function TermPage() {
   const id = useRouteIdentity()
   if (id.kind !== 'term') return <NotFound />
   const term = registry.terms.find((t) => t.id === id.termId)
-  const enrollments = getEnrollments(registry, { termId: id.termId })
+  const today = localDate(new Date())
+  const enrollments = getEnrollments(registry, { termId: id.termId }).filter((e) => !isPastExternal(getCourseById(registry, e.courseId), e.exams, today))
   return (
     <div className="space-y-4" data-testid="term-page">
       <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{term.label}</h1>

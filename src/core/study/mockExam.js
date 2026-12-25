@@ -7,6 +7,9 @@ import { optionShuffler, shuffle } from '../../utils/shuffle.js'
 /** Πλήθη της προσομοίωσης: επιλογή της εφαρμογής, όχι δεδομένο της εξέτασης. Οι ανοιχτές έρχονται από το `exam`. */
 export const MOCK_COUNTS = Object.freeze({ mcq: 20, tf: 10 })
 
+/** Τα πλήθη των κλειστών ερωτήσεων ενός μαθήματος: τα δικά του (`exam.mock`) ή της εφαρμογής. */
+export const mockCounts = (exam) => ({ mcq: exam.mock?.mcq ?? MOCK_COUNTS.mcq, tf: exam.mock?.tf ?? MOCK_COUNTS.tf })
+
 /** Μία ερώτηση από κάθε unit με τη σειρά, ώσπου να συμπληρωθούν `count` ή να τελειώσει το υλικό. */
 function pickAcrossUnits(pools, count, random) {
   const queues = shuffle(pools, random).map((pool) => shuffle(pool, random)).filter((queue) => queue.length)
@@ -21,7 +24,7 @@ function pickAcrossUnits(pools, count, random) {
  * @param {{ study: object, exam: object, random?: () => number, counts?: { mcq: number, tf: number } }} input
  * @returns {{ mcq: object[], tf: object[], open: object[] }}  κάθε ερώτηση έχει και `unitId`
  */
-export function buildMockExam({ study, exam, random = Math.random, counts = MOCK_COUNTS }) {
+export function buildMockExam({ study, exam, random = Math.random, counts = mockCounts(exam) }) {
   const units = Object.keys(study.units).filter((id) => exam.units[id]?.scope === 'in')
   const closed = (type) => units.map((unitId) => {
     const categories = new Set(study.units[unitId].categories.map((category) => category.id))
