@@ -3,6 +3,8 @@
  * των κεφ. 2, 4–10 και 12, με τη σειρά των εβδομάδων. Εδώ υπάρχει μόνο η αντιστοίχιση αριθμών· τα αρχεία
  * δεν μπαίνουν στο repo (docs/PSD200_PRIVATE_ACCESS_SETUP.md). Οι αριθμοί μετρούν μέσα στην κάθε παρουσίαση.
  */
+import { weekDecks } from '../weekDecks.js'
+
 const WEEKS = Object.freeze({
   w01: {
     count: 2,
@@ -80,35 +82,27 @@ const WEEKS = Object.freeze({
   },
 })
 
-const entries = Object.entries(WEEKS)
-const deckId = (week) => `psd110-${week}`
+const { decks, registry, totalPages } = weekDecks({
+  key: 'psd110',
+  courseLabel: 'PSD110',
+  fileHint: 'PSD110 - όλες οι διαφάνειες.pdf',
+  weeks: Object.entries(WEEKS).map(([week, { count, label }]) => ({ week, count, title: `${label} · ${Number(week.slice(1))}η εβδομάδα` })),
+})
 
-export const TOTAL_PAGES = entries.reduce((sum, [, week]) => sum + week.count, 0)
+export const TOTAL_PAGES = totalPages
+/** Οι εγγραφές για το κοινό slideDeckRegistry. */
+export const PSD110_DECKS = registry
 
 export const slides = {
-  decks: Object.fromEntries(entries.map(([week]) => [week, deckId(week)])),
-  byTopic: Object.assign({}, ...entries.map(([, week]) => week.topics)),
+  decks,
+  byTopic: Object.assign({}, ...Object.values(WEEKS).map((week) => week.topics)),
 }
 
 /** «διαφ. 2–4» για τη γραμμή πηγής ενός θέματος· κενό όταν το θέμα δεν έχει διαφάνεια. */
 export function slideRange(topicId) {
-  const week = entries.map(([, w]) => w).find((w) => Object.hasOwn(w.topics, topicId))
+  const week = Object.values(WEEKS).find((w) => Object.hasOwn(w.topics, topicId))
   if (!week) return ''
   const numbers = week.topics[topicId]
   const range = numbers.length > 1 ? `${numbers[0]}–${numbers.at(-1)}` : `${numbers[0]}`
   return `${week.page ?? 'διαφ.'} ${range}`
 }
-
-/** Οι εγγραφές για το κοινό slideDeckRegistry. */
-export const PSD110_DECKS = Object.fromEntries(entries.map(([week, { count, label }], index) => {
-  const offset = entries.slice(0, index).reduce((sum, [, previous]) => sum + previous.count, 0)
-  const headerTitle = `${label} · ${Number(week.slice(1))}η εβδομάδα`
-  return [deckId(week), {
-    bodies: {},
-    totalSlides: count,
-    deckToPdfPage: (n) => n + offset,
-    headerTitle,
-    ariaLabel: `Ιδιωτικές διαφάνειες PSD110: ${headerTitle}`,
-    privateDeck: { key: 'psd110', totalPages: TOTAL_PAGES, courseLabel: 'PSD110', fileHint: 'PSD110 - όλες οι διαφάνειες.pdf' },
-  }]
-}))
