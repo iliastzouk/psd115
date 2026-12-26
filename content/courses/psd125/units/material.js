@@ -18,10 +18,10 @@ const split = (source) => {
 
 /**
  * @param {string} week  π.χ. 'w05'
- * @param {{ deck: string, count: number, extra?: string, noSlides?: boolean }} config  deck / extra = πώς γράφονται οι δύο παρουσιάσεις,
- *  count = διαφάνειες της κύριας, noSlides = το αρχείο δεν υπάρχει στο ιδιωτικό PDF
+ * @param {{ deck: string, count: number, extra?: string }} config  deck / extra = πώς γράφονται οι δύο παρουσιάσεις,
+ *  count = διαφάνειες της κύριας
  */
-export function weekWriter(week, { deck, count, extra, noSlides = false }) {
+export function weekWriter(week, { deck, count, extra }) {
   const cite = (source) => {
     const parts = split(source)
     if (!parts) return source
@@ -30,7 +30,7 @@ export function weekWriter(week, { deck, count, extra, noSlides = false }) {
   }
   const write = topicWriter(`soc-${week}`, cite)
   return (key, label, source, parts) => {
-    const numbers = noSlides ? null : split(source)
+    const numbers = split(source)
     return { ...write(key, label, source, parts), slides: numbers ? [...slideNumbers(numbers.main), ...slideNumbers(numbers.extra).map((n) => n + count)] : [] }
   }
 }

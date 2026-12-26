@@ -14,7 +14,7 @@ const UNIT_IDS = Array.from({ length: 13 }, (_, i) => `w${String(i + 1).padStart
 const OUT = ['w01', 'w08', 'w11', 'w12']
 const IN = UNIT_IDS.filter((unit) => !OUT.includes(unit))
 /** Τι επιτρέπεται να στηρίζει μια απάντηση (docs/psd215-sources.md). */
-const SOURCE = /\((?:[^()]|\([^()]*\))*(?:Παρουσίαση \d+ης εβδομάδας, διαφ\. \d|Οδηγός Μελέτης, σελ\. \d|\d+η τηλεσυνάντηση|Ανοικτό μάθημα ΑΠΘ «Κίνητρα και Μάθηση», διαφ\. \d|βασική θεωρία)(?:[^()]|\([^()]*\))*\)$/
+const SOURCE = /\((?:[^()]|\([^()]*\))*(?:Παρουσίαση \d+ης εβδομάδας, διαφ\. \d|Οδηγός Μελέτης, σελ\. \d|\d+η τηλεσυνάντηση|βασική θεωρία)(?:[^()]|\([^()]*\))*\)$/
 const mcq = psd215.study.quizQuestions.filter((question) => question.type === 'mcq')
 
 describe('PSD215 · manifest', () => {
@@ -45,16 +45,13 @@ describe('PSD215 · εξεταστέα ύλη', () => {
     assert.ok(mock.mcq > 0 && mock.tf > 0 && !('minutes' in mock))
     assert.ok(guidance.some((line) => line.includes('Μέρος Γ ανάπτυξης')))
   })
-  test('μόνο η 7η εβδομάδα είναι μερική, και το λέει σε κάθε θέμα της', () => {
-    assert.deepEqual(IN.filter((unit) => psd215.exam.units[unit].material === 'partial'), ['w07'])
-    for (const { unit, id, lesson } of psd215.topics) assert.equal((lesson.sourceNote ?? '').includes('Μέρος Β'), unit === 'w07', id)
+  test('όλη η εξεταστέα ύλη έχει πλήρες υλικό, μόνο από πηγές του μαθήματος', () => {
+    assert.deepEqual(IN.filter((unit) => psd215.exam.units[unit].material !== 'full'), [])
+    assert.doesNotMatch(JSON.stringify([psd215, weeks]), /ΑΠΘ/)
   })
-  test('η συμπληρωματική πηγή του ΑΠΘ στηρίζει μόνο την 7η εβδομάδα και το λέει η σημείωση', () => {
-    for (const { unit, id, lesson } of psd215.topics) {
-      const used = JSON.stringify([lesson, weeks[unit]?.topics[id]]).includes('ΑΠΘ')
-      assert.equal(used, unit === 'w07', id)
-      if (used) assert.match(lesson.sourceNote, /ανοικτό μάθημα του ΑΠΘ/)
-    }
+  test('7η εβδομάδα: οι διαφάνειες 3–31 έχουν όλες θέμα', () => {
+    const used = new Set(Object.keys(weeks.w07.topics).flatMap((id) => psd215.slides.byTopic[id]))
+    assert.deepEqual([...used].sort((a, b) => a - b), Array.from({ length: 29 }, (_, i) => i + 3))
   })
   test('εκτός ύλης: μόνο σύνοψη από τον Οδηγό, χωρίς κάρτες ή ερωτήσεις', () => {
     for (const unit of OUT) {
@@ -97,11 +94,10 @@ describe('PSD215 · υλικό ανά εβδομάδα', () => {
   test('διαφάνειες: κάθε θέμα δείχνει σε υπαρκτές διαφάνειες της δικής του εβδομάδας', () => {
     for (const unit of IN) {
       const deck = PPT_DECK_REGISTRY[psd215.slides.decks[unit]]
-      assert.equal(Boolean(deck), unit !== 'w07', unit)
+      assert.ok(deck, unit)
       for (const id of Object.keys(weeks[unit].topics)) {
         const numbers = psd215.slides.byTopic[id]
-        assert.equal(Boolean(numbers?.length), unit !== 'w07', id)
-        if (deck) assert.ok(numbers.every((n) => n >= 1 && n <= deck.totalSlides), id)
+        assert.ok(numbers?.length && numbers.every((n) => n >= 1 && n <= deck.totalSlides), id)
       }
     }
   })

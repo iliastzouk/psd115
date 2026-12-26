@@ -43,10 +43,13 @@ describe('PSD125 · εξέταση', () => {
     assert.ok(mock.mcq > 0 && mock.tf > 0 && !('minutes' in mock))
     assert.ok(guidance.some((line) => line.includes('Δεν έχουμε δει ανακοίνωση για εξαιρέσεις')))
   })
-  test('μόνο η 3η εβδομάδα είναι μερική: χωρίς διαφάνειες, και το λέει σε κάθε θέμα της', () => {
-    assert.deepEqual(UNIT_IDS.filter((unit) => psd125.exam.units[unit].material === 'partial'), ['w03'])
-    assert.ok(!('w03' in psd125.slides.decks))
-    for (const { unit, id, lesson } of psd125.topics) assert.equal((lesson.sourceNote ?? '').includes('μόνο ως κείμενο'), unit === 'w03', id)
+  test('και οι 13 εβδομάδες έχουν πλήρες υλικό και διαφάνειες', () => {
+    assert.deepEqual(UNIT_IDS.filter((unit) => psd125.exam.units[unit].material !== 'full'), [])
+    assert.deepEqual(Object.keys(psd125.slides.decks).sort(), UNIT_IDS)
+  })
+  test('3η εβδομάδα: οι διαφάνειες 2–19 έχουν όλες θέμα', () => {
+    const used = new Set(Object.keys(weeks.w03.topics).flatMap((id) => psd125.slides.byTopic[id]))
+    assert.deepEqual([...used].sort((a, b) => a - b), Array.from({ length: 18 }, (_, i) => i + 2))
   })
 })
 
@@ -78,7 +81,7 @@ describe('PSD125 · υλικό ανά εβδομάδα', () => {
     assert.ok(longest.length / mcq.length <= 0.35, `${longest.length} από ${mcq.length}`)
   })
   test('διαφάνειες: κάθε θέμα δείχνει σε υπαρκτές διαφάνειες της δικής του εβδομάδας', () => {
-    for (const unit of UNIT_IDS.filter((id) => id !== 'w03')) {
+    for (const unit of UNIT_IDS) {
       const deck = PPT_DECK_REGISTRY[psd125.slides.decks[unit]]
       assert.ok(deck, unit)
       for (const id of Object.keys(weeks[unit].topics)) {

@@ -4053,6 +4053,114 @@
     "soc-w13-inclusion-tf3": {
       "type": "question",
       "status": "active"
+    },
+    "soc-w03-social-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-c10": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c10": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-identity-c11": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-schemas-c10": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c10": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c11": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-evaluation-c12": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c7": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c8": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c9": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-presentation-c10": {
+      "type": "card",
+      "status": "active"
+    },
+    "soc-w03-social-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-social-tf4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-identity-tf4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-schemas-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-evaluation-tf4": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-q6": {
+      "type": "question",
+      "status": "active"
+    },
+    "soc-w03-presentation-tf4": {
+      "type": "question",
+      "status": "active"
     }
   }
 }
