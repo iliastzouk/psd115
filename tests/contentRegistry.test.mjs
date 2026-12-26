@@ -73,7 +73,7 @@ const EXPECTED_CATALOG = {
   psd215: {
     course: {
       ...psd215Course,
-      units: psd215Course.units.map((unit) => ['w01', 'w07', 'w08', 'w11', 'w12'].includes(unit.id) ? unit : { ...unit, deck: `psd215-${unit.id}` }),
+      units: psd215Course.units.map((unit) => ['w01', 'w08', 'w11', 'w12'].includes(unit.id) ? unit : { ...unit, deck: `psd215-${unit.id}` }),
     },
     topics: psd215.topics,
     docs: [],
@@ -84,7 +84,7 @@ const EXPECTED_CATALOG = {
     docs: [],
   },
   psd125: {
-    course: { ...psd125Course, units: psd125Course.units.map((unit) => (unit.id === 'w03' ? unit : { ...unit, deck: `psd125-${unit.id}` })) },
+    course: { ...psd125Course, units: psd125Course.units.map((unit) => ({ ...unit, deck: `psd125-${unit.id}` })) },
     topics: psd125.topics,
     docs: [],
   },

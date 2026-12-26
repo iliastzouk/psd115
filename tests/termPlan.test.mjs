@@ -112,7 +112,8 @@ describe('κοινό πρόγραμμα: όταν αλλάζουν τα πράγ
     assert.equal(Object.keys(studied).length, ALL.length)
     assert.ok(Math.max(...budgets) <= budgets[0] + 10, budgets.join(' '))
     // Ό,τι δείχνει το πρόγραμμα από την πρώτη μέρα, γίνεται και στην πράξη.
-    assert.ok(Object.values(studied).every(([learned]) => learned <= '2027-01-14'))
+    // Η νέα ύλη τελειώνει στις 14/1 στο πρόγραμμα και στις 17/1 στην πράξη: οι 15 και 16/1 ανήκουν στην πρώτη εξέταση.
+    assert.ok(Object.values(studied).every(([learned]) => learned <= '2027-01-17'))
     assert.deepEqual(wrapUps, tasks(plan(START), 'wrap-up').map((task) => `${task.date} ${task.courseId}`))
     for (const { courseId, examDate: exam } of COURSES) assert.ok(mocks.some((mock) => mock.courseId === courseId && daysBetween(mock.date, exam) <= 7), courseId)
     assert.deepEqual(ALL.filter((key) => !reviewed.has(key)), [])

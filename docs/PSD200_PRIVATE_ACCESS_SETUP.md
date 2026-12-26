@@ -16,8 +16,10 @@ The private Blob store is named `psd200-private-slides`. The source PDFs are sto
 | `psd200-w01` (default) | `psd200/week1/source.pdf` | PSD200 Week 1, 41 slides |
 | `psd110` | `psd110/slides/source.pdf` | PSD110: chapter 1 notes and the presentations of chapters 2, 4–10 and 12, 36 pages |
 | `psd215` | `psd215/slides/source.pdf` | PSD215: the presentations of weeks 2–6, 9, 10 and 13, 259 pages |
+| `psd215-w07` | `psd215/week7/source.pdf` | PSD215: the presentation of week 7, 31 pages |
 | `psd210` | `psd210/slides/source.pdf` | PSD210: the presentations of all 13 weeks, 398 pages |
 | `psd125` | `psd125/slides/source.pdf` | PSD125: the main and extra presentations of weeks 1, 2 and 4–13, 306 pages |
+| `psd125-w03` | `psd125/week3/source.pdf` | PSD125: the presentation of week 3, 20 pages |
 
 The page mapping lives in `content/courses/slideDeckRegistry.js` (`privateDeck`) and in the `slides.js` of each course (`content/courses/weekDecks.js` turns page counts into offsets).
 
@@ -25,7 +27,7 @@ In Google Cloud Console, add `https://psd115.vercel.app` to Authorized JavaScrip
 
 ## First-time PDF upload
 
-After deploying, sign in with `iliastzouk@gmail.com`. On the slide panel of any week of the course, select its PDF and upload it once; for PSD110, PSD215, PSD210 and PSD125 one file covers all weeks. The browser checks the page count before sending, and a stored file with the wrong page count brings the upload form back. The upload endpoint:
+After deploying, sign in with `iliastzouk@gmail.com`. On the slide panel of any week of the course, select its PDF and upload it once; for PSD110, PSD215, PSD210 and PSD125 one file covers all weeks, except PSD215 week 7 and PSD125 week 3: they arrived later and have their own small PDF, so the merged files stay as they are. The browser checks the page count before sending, and a stored file with the wrong page count brings the upload form back. The upload endpoint:
 - validates the HttpOnly session cookie server-side;
 - rejects cross-origin requests;
 - accepts PDF content only and enforces an 8 MB size limit (Vercel itself rejects request bodies over 4.5 MB, so keep a merged PDF below that);

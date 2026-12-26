@@ -121,7 +121,7 @@ routes.push({ group: 'canonical', path: '/psd210/units/w11', link: '/psd210/topi
 routes.push({ group: 'canonical', path: '/psd210/topics/per-kelly-constructs', header: 'psd210' })
 routes.push({ group: 'canonical', path: '/psd125', title: 'Exam Prep System', text: 'Η μορφή δεν έχει ανακοινωθεί', link: '/study/today?scope=psd125', header: 'psd125' })
 routes.push({ group: 'canonical', path: '/psd125/units/w06', link: '/psd125/topics/soc-asch-conformity', header: 'psd125' })
-routes.push({ group: 'canonical', path: '/psd125/topics/soc-social-identity', text: 'μόνο ως κείμενο', header: 'psd125' })
+routes.push({ group: 'canonical', path: '/psd125/topics/soc-social-identity', text: 'Ευκρίνεια ταυτότητας', header: 'psd125' })
 routes.push({ group: 'canonical', path: '/study/today?scope=psd125', text: 'Πέμπτη 28 Ιανουαρίου, 18:00–20:30', header: 'psd125' })
 routes.push({ group: 'canonical', path: '/cybersec', title: 'Exam Prep System', text: 'Πολλαπλής επιλογής και ανοιχτές ερωτήσεις, σε 90 λεπτά', link: '/study/today?scope=cybersec', header: 'cybersec' })
 routes.push({ group: 'canonical', path: '/cybersec/units/u02', link: '/cybersec/topics/cyber-subnetting', header: 'cybersec' })
