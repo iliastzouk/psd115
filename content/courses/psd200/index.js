@@ -13,6 +13,7 @@ import { week1Lesson } from './units/w01.js'
 import { slideWeeks } from './units/slideWeeks.js'
 import { reviews } from './review/index.js'
 import { exam } from './exam.js'
+import { slidesWith } from './slides.js'
 import { accentAt, outlineLesson, topicLesson } from '../studyMaterial.js'
 
 const outlineByUnit = new Map(studyGuideOutline.map((entry) => [entry.unit, entry]))
@@ -136,11 +137,6 @@ export const psd200 = {
   study,
   exam,
   docs: [],
-  slides: {
-    decks: { w01: 'psd200Week1' },
-    byTopic: Object.fromEntries(
-      Object.entries(week1TopicConfig).map(([topicId, config]) => [topicId, config.slides]),
-    ),
-  },
+  slides: slidesWith(Object.fromEntries(Object.entries(week1TopicConfig).map(([topicId, config]) => [topicId, config.slides]))),
   provenance: course.provenance,
 }

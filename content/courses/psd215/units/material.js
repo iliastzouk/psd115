@@ -2,7 +2,7 @@
  * Βοηθοί για το υλικό του PSD215. Μια πηγή γραμμένη ως αριθμοί («7–11») σημαίνει διαφάνειες της παρουσίασης της εβδομάδας·
  * οποιαδήποτε άλλη πηγή γράφεται ολόκληρη (docs/psd215-sources.md).
  */
-import { slideNumbers, topicWriter } from '../../studyMaterial.js'
+import { deckSlideNumbers, slideNumbers, topicWriter } from '../../studyMaterial.js'
 
 export { studyWeek } from '../../studyMaterial.js'
 
@@ -12,4 +12,7 @@ export const live = (n) => `${n}η τηλεσυνάντηση`
 export const BASIC = 'βασική θεωρία'
 
 /** @returns {Function} γραφή θεμάτων για την εβδομάδα `week` με παρουσίαση `deck`, π.χ. ('w02', 'Παρουσίαση 2ης εβδομάδας') */
-export const weekWriter = (week, deck) => topicWriter(`edu-${week}`, (source) => (slideNumbers(source).length ? `${deck}, διαφ. ${source}` : source))
+export const weekWriter = (week, deck) => {
+  const cite = (source) => (slideNumbers(source).length ? `${deck}, διαφ. ${source}` : source)
+  return topicWriter(`edu-${week}`, cite, cite, deckSlideNumbers(deck))
+}
