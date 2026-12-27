@@ -3,7 +3,7 @@
  * έγγραφα υπάρχουν. Όλα προκύπτουν από ρητά δεδομένα του content/ — ποτέ από pathname.
  * Φάση 6d-α: από τα manifests των μαθημάτων (src/core/content/index.js), όχι από ρητή λίστα εδώ.
  */
-import { CONTENT_CATALOG as CONTENT_COURSES, COURSE_EXAMS, TOPIC_SLIDES } from '../content/index.js'
+import { CONTENT_CATALOG as CONTENT_COURSES, COURSE_EXAMS, TOPIC_DECKS, TOPIC_SLIDES } from '../content/index.js'
 
 export const contentCourseIds = () => Object.keys(CONTENT_COURSES)
 export const getContentCourse = (courseId) => (Object.hasOwn(CONTENT_COURSES, courseId) ? CONTENT_COURSES[courseId] : null)
@@ -11,8 +11,12 @@ export const getUnit = (courseId, unitId) => getContentCourse(courseId)?.course.
 export const getTopic = (courseId, topicId) => getContentCourse(courseId)?.topics.find((t) => t.id === topicId) ?? null
 export const getDoc = (courseId, docId) => getContentCourse(courseId)?.docs.find((d) => d.id === docId) ?? null
 export const getUnitTopics = (courseId, unitId) => getContentCourse(courseId)?.topics.filter((t) => t.unit === unitId) ?? []
-/** Διαφάνειες ενός θέματος (αριθμοί του deck της unit του)· null όταν δεν υπάρχουν (Φάση 6d-α: ανά topicId). */
+/** Διαφάνειες ενός θέματος (αριθμοί του deck του, getTopicDeck)· null όταν δεν υπάρχουν (Φάση 6d-α: ανά topicId). */
 export const getTopicSlides = (courseId, topicId) => (Object.hasOwn(TOPIC_SLIDES, courseId) && Object.hasOwn(TOPIC_SLIDES[courseId], topicId) ? TOPIC_SLIDES[courseId][topicId] : null)
+/** Το deck ενός θέματος: το δικό του όπου δηλώνεται, αλλιώς της unit του· null όταν δεν υπάρχει. */
+export const getTopicDeck = (courseId, topicId) => (Object.hasOwn(TOPIC_DECKS, courseId) && Object.hasOwn(TOPIC_DECKS[courseId], topicId)
+  ? TOPIC_DECKS[courseId][topicId]
+  : getUnit(courseId, getTopic(courseId, topicId)?.unit)?.deck ?? null)
 /** Εξεταστέα ύλη και μορφή της τελικής εξέτασης· null όταν το μάθημα δεν τη δηλώνει. */
 export const getCourseExam = (courseId) => (Object.hasOwn(COURSE_EXAMS, courseId) ? COURSE_EXAMS[courseId] : null)
 

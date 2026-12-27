@@ -28,9 +28,9 @@ export function weekWriter(week, { deck, count, extra }) {
     if (parts.extra && !extra) throw new Error(`${week}: δεν έχει συμπληρωματική παρουσίαση («${source}»)`)
     return [parts.main && `${deck}, διαφ. ${parts.main}`, parts.extra && `${extra}, διαφ. ${parts.extra}`].filter(Boolean).join('· ')
   }
-  const write = topicWriter(`soc-${week}`, cite)
-  return (key, label, source, parts) => {
-    const numbers = split(source)
-    return { ...write(key, label, source, parts), slides: numbers ? [...slideNumbers(numbers.main), ...slideNumbers(numbers.extra).map((n) => n + count)] : [] }
+  const numbersOf = (source) => {
+    const parts = split(source)
+    return parts ? [...slideNumbers(parts.main), ...slideNumbers(parts.extra).map((n) => n + count)] : []
   }
+  return topicWriter(`soc-${week}`, cite, cite, numbersOf)
 }

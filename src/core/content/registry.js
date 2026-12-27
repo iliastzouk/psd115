@@ -50,6 +50,11 @@ export function deriveTopicSlides(manifests) {
   return Object.freeze(Object.fromEntries(indexById(manifests).map((m) => [m.id, Object.freeze({ ...(m.slides?.byTopic ?? {}) })])))
 }
 
+/** Το deck ενός θέματος, μόνο όπου διαφέρει από το deck της unit του (από το `slides.topicDecks`). */
+export function deriveTopicDecks(manifests) {
+  return Object.freeze(Object.fromEntries(indexById(manifests).map((m) => [m.id, Object.freeze({ ...(m.slides?.topicDecks ?? {}) })])))
+}
+
 /**
  * @param {readonly object[]} manifests
  * @returns {Readonly<Record<string, { flashcards, quizQuestions, categories, getCategoryLabel,

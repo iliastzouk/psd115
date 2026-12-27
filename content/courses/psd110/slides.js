@@ -90,12 +90,31 @@ const { decks, registry, totalPages } = weekDecks({
 })
 
 export const TOTAL_PAGES = totalPages
+
+/** Ο Κώδικας Δεοντολογίας του ΣΨΚ, δικό του PDF: σε ποιες σελίδες είναι τα άρθρα κάθε θέματος. */
+const code = weekDecks({
+  key: 'psd110-code',
+  idPrefix: 'psd110',
+  courseLabel: 'PSD110 · Κώδικας ΣΨΚ',
+  fileHint: 'PSD110 - Κώδικας Δεοντολογίας ΣΨΚ.pdf',
+  weeks: [{ week: 'code', count: 17, title: 'Κώδικας Δεοντολογίας ΣΨΚ · PSD110' }],
+})
+const CODE_PAGES = {
+  'ethics-code-duties': [3, 4, 5],
+  'ethics-code-sanctions': [16, 17],
+  'ethics-confidentiality': [5, 6],
+  'ethics-client-welfare': [6, 7],
+  'ethics-professional-practice': [8, 9, 10, 11, 12, 15, 16],
+  'ethics-research-tests': [12, 13, 14, 15],
+}
+
 /** Οι εγγραφές για το κοινό slideDeckRegistry. */
-export const PSD110_DECKS = registry
+export const PSD110_DECKS = { ...registry, ...code.registry }
 
 export const slides = {
   decks,
-  byTopic: Object.assign({}, ...Object.values(WEEKS).map((week) => week.topics)),
+  byTopic: Object.assign({}, ...Object.values(WEEKS).map((week) => week.topics), CODE_PAGES),
+  topicDecks: Object.fromEntries(Object.keys(CODE_PAGES).map((topicId) => [topicId, code.decks.code])),
 }
 
 /** «διαφ. 2–4» για τη γραμμή πηγής ενός θέματος· κενό όταν το θέμα δεν έχει διαφάνεια. */

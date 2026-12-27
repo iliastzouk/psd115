@@ -25,10 +25,23 @@ const late = weekDecks({
 })
 const decks = { ...main.decks, ...late.decks }
 
+/** Το θέμα της 1ης εβδομάδας που στηρίζεται μόνο στον Οδηγό Μελέτης δείχνει τις σελίδες του Οδηγού. */
+const guide = weekDecks({
+  key: 'psd125-guide',
+  idPrefix: 'psd125',
+  courseLabel: 'PSD125 · Οδηγός Μελέτης',
+  fileHint: 'ο Οδηγός Μελέτης του PSD125',
+  weeks: [{ week: 'guide', count: 57, title: 'Οδηγός Μελέτης · PSD125' }],
+})
+
 /** Οι εγγραφές για το κοινό slideDeckRegistry. */
-export const PSD125_DECKS = { ...main.registry, ...late.registry }
+export const PSD125_DECKS = { ...main.registry, ...late.registry, ...guide.registry }
 
 export const slides = {
   decks,
-  byTopic: Object.fromEntries(Object.values(weeks).flatMap(({ topics }) => Object.entries(topics).filter(([, { slides: numbers }]) => numbers.length).map(([id, { slides: numbers }]) => [id, numbers]))),
+  byTopic: {
+    ...Object.fromEntries(Object.values(weeks).flatMap(({ topics }) => Object.entries(topics).filter(([, { slides: numbers }]) => numbers.length).map(([id, { slides: numbers }]) => [id, numbers]))),
+    'soc-roles-theory': [7, 8],
+  },
+  topicDecks: { 'soc-roles-theory': guide.decks.guide },
 }

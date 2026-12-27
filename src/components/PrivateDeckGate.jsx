@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 const ALLOWED_EMAIL = 'iliastzouk@gmail.com'
 const GOOGLE_SCRIPT = 'https://accounts.google.com/gsi/client'
+/** Μια σελίδα μπορεί να έχει δύο αρχεία: η σύνδεση στο ένα παράθυρο ξεκλειδώνει και τα υπόλοιπα. */
+const SIGNED_IN_EVENT = 'private-deck-signed-in'
 
 export default function PrivateDeckGate({ courseLabel, children }) {
   const buttonRef = useRef(null)
@@ -40,6 +42,7 @@ export default function PrivateDeckGate({ courseLabel, children }) {
       }
       setStatus('authorized')
       setMessage('')
+      window.dispatchEvent(new Event(SIGNED_IN_EVENT))
     } catch {
       setStatus('denied')
       setMessage('Δεν ήταν δυνατή η επαλήθευση του λογαριασμού.')
@@ -48,6 +51,8 @@ export default function PrivateDeckGate({ courseLabel, children }) {
 
   useEffect(() => {
     checkSession()
+    window.addEventListener(SIGNED_IN_EVENT, checkSession)
+    return () => window.removeEventListener(SIGNED_IN_EVENT, checkSession)
   }, [checkSession])
 
   useEffect(() => {

@@ -76,6 +76,17 @@ export default function GenericTopicLesson({ topic, topicFlashcards = [], onMark
         {topic.sourcePage ? <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Οδηγός Μελέτης · σελ. {topic.sourcePage}</p> : null}
       </div>
 
+      {topic.sourceLinks?.length ? (
+        <SectionCard title="Πρωτότυπα έγγραφα">
+          <ul className="space-y-2">
+            {topic.sourceLinks.map(({ label, url }) => (
+              <li key={url}>
+                <a href={url} target="_blank" rel="noopener noreferrer" className="touch-manipulation inline-flex min-h-[44px] items-center text-sm font-medium text-teal-800 dark:text-teal-300 underline underline-offset-2">{label}</a>
+              </li>
+            ))}
+          </ul>
+        </SectionCard>
+      ) : null}
       {topic.sourceNote ? <div role="note" className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/60 dark:bg-amber-950/20 p-3 text-sm text-amber-950 dark:text-amber-100">{topic.sourceNote}</div> : null}
       {topic.intro ? <SectionCard title="Εισαγωγή"><p className="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">{topic.intro}</p></SectionCard> : null}
       {slideSectionBody ? <SectionCard title={slideSectionTitle}><p className="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-line leading-relaxed font-medium">{slideSectionBody}</p></SectionCard> : null}

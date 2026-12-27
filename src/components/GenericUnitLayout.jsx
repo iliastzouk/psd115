@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Outlet, useOutletContext } from 'react-router-dom'
 import { useRouteIdentity } from '../core/routing/hooks.js'
-import { getTopicSlides, getUnit } from '../core/routing/catalog.js'
+import { getTopicDeck, getTopicSlides } from '../core/routing/catalog.js'
 import { STUDY_CONTENT } from '../core/study/content.js'
 import { getUnitStudyView } from '../core/content/unitStudyView.js'
 import UnitSubNav from './UnitSubNav.jsx'
@@ -38,7 +38,7 @@ export default function GenericUnitLayout({ courseId, unitId, slideRenderer }) {
   const progressExpandedByDefault = onUnitHome || onToolPage
   const showProgress = !(onToolPage && HIDE_PROGRESS_TOOLS.has(id.tool))
   const slideNumbers = id.kind === 'topic' ? getTopicSlides(courseId, id.topicId) : null
-  const deckId = getUnit(courseId, unitId)?.deck
+  const deckId = id.kind === 'topic' ? getTopicDeck(courseId, id.topicId) : null
 
   return (
     <div className="space-y-5">

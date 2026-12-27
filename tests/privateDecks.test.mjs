@@ -75,8 +75,10 @@ describe('αντιστοίχιση διαφανειών', () => {
       assert.equal(Boolean(unit.deck), fromSlides.length > 0, unit.id)
       for (const topic of topics) {
         const numbers = psd110.slides.byTopic[topic.id]
-        assert.equal(Boolean(numbers), fromSlides.includes(topic), topic.id)
-        if (numbers) assert.match(topic.lesson.pptRange, / · (διαφ\.|σελ\.) \d(–\d)?$/)
+        const fromCode = Object.hasOwn(psd110.slides.topicDecks, topic.id)
+        assert.equal(fromCode, /^Κώδικας ΣΨΚ/.test(topic.lesson.pptRange), topic.id)
+        assert.equal(Boolean(numbers), fromCode || fromSlides.includes(topic), topic.id)
+        if (numbers && !fromCode) assert.match(topic.lesson.pptRange, / · (διαφ\.|σελ\.) \d(–\d)?$/)
       }
       if (!unit.deck) continue
       const used = [...new Set(topics.flatMap((topic) => psd110.slides.byTopic[topic.id] ?? []))].sort()

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useRouteIdentity } from '../core/routing/hooks.js'
-import { getContentCourse, getCourseExam, getTopicSlides, getUnit } from '../core/routing/catalog.js'
+import { getContentCourse, getCourseExam, getTopicDeck, getTopicSlides, getUnit } from '../core/routing/catalog.js'
 import { courseUnitWords, unitTopics } from '../core/routing/navigation.js'
 import { unitMaterialLabel } from './examDisplay.js'
 import PptSlideDeck from './PptSlideDeck.jsx'
@@ -18,7 +18,13 @@ export default function GenericUnitHome() {
   const examUnit = getCourseExam(courseId)?.units[unitId]
   const topics = unitTopics(courseId, unitId)
   const lessons = new Map(content.topics.map((topic) => [topic.id, topic.lesson]))
-  const slideNumbers = [...new Set(topics.flatMap((topic) => getTopicSlides(courseId, topic.topicId) ?? []))].sort((a, b) => a - b)
+  // Μια unit μπορεί να έχει και δεύτερο αρχείο (π.χ. σημειώσεις επανάληψης): ένα παράθυρο ανά αρχείο.
+  const decks = new Map()
+  for (const { topicId } of topics) {
+    const deckId = getTopicDeck(courseId, topicId)
+    const numbers = getTopicSlides(courseId, topicId)
+    if (deckId && numbers) decks.set(deckId, [...(decks.get(deckId) ?? []), ...numbers])
+  }
 
   return (
     <section className="space-y-4 animate-[fadeIn_0.35s_ease-out]">
@@ -28,7 +34,9 @@ export default function GenericUnitHome() {
         {examUnit ? <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{unitMaterialLabel(examUnit)}</p> : null}
       </div>
       <UnitTheory key={unitId} words={courseUnitWords(courseId)} topics={topics.map((topic) => ({ ...topic, lesson: lessons.get(topic.topicId) }))} />
-      {unit.deck && slideNumbers.length ? <PptSlideDeck slideNumbers={slideNumbers} routeKey={unitId} deckId={unit.deck} /> : null}
+      {[...decks].map(([deckId, numbers]) => (
+        <PptSlideDeck key={deckId} slideNumbers={[...new Set(numbers)].sort((a, b) => a - b)} routeKey={unitId} deckId={deckId} />
+      ))}
       <div className="grid gap-3 sm:grid-cols-2">
         {topics.map((topic) => {
           const intro = lessons.get(topic.topicId)?.intro

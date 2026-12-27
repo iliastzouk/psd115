@@ -53,23 +53,34 @@ export const slideNumbers = (source) => (/^\d+(?:[–, ]+\d+)*$/.test(String(sou
   })
   : [])
 
+/** Σαν το slideNumbers, και για σύνθετη πηγή που γράφει ολόκληρη την παρουσίαση `deck`: «<deck>, διαφ. 2, και 1η τηλεσυνάντηση» → [2]. */
+export const deckSlideNumbers = (deck) => (source) => {
+  const own = slideNumbers(source)
+  // «και 2η τηλεσυνάντηση» δεν είναι διαφάνεια: γι' αυτό ο αριθμός δεν πρέπει να συνεχίζει με «η».
+  return own.length ? own : String(source).toLowerCase().split(`${deck.toLowerCase()}, διαφ. `).slice(1)
+    .flatMap((rest) => slideNumbers((/^\d+(?:(?:–|, | και )\d+(?![\dη]))*/.exec(rest)?.[0] ?? '').replaceAll(' και ', ', ')))
+}
+
 /**
  * Σύντομη γραφή ενός θέματος. Κάθε θέμα έχει μία προεπιλεγμένη πηγή· όποιο στοιχείο στηρίζεται αλλού τη γράφει στο τέλος του.
  * Οι αριθμοί των στοιχείων γράφονται ρητά: δίνουν σταθερά ids (`<idPrefix>-<key>-c1`), όποια σειρά κι αν έχουν.
  *
  * sections [αριθμός, τίτλος, κείμενο, πηγή?] · cards [αριθμός, ερώτηση, απάντηση, πηγή?] · quiz [αριθμός, ερώτηση, σωστό, [λάθος ×3],
  * εξήγηση, πηγή?] · tf [αριθμός, πρόταση, ισχύει;, εξήγηση, πηγή?] · open [αριθμός, ερώτηση, απάντηση, πηγή?] · traps [αριθμός, λάθος, σωστό].
+ * slides = οι διαφάνειες της πηγής του θέματος μαζί με όσες επικαλείται η θεωρία, μια κάρτα ή μια ερώτηση κουίζ (`numbersOf`: πηγή → διαφάνειες).
+ * Οι ερωτήσεις ανάπτυξης δεν μετρούν: συχνά απλώνονται σε όλη την εβδομάδα, που έχει τη δική της προβολή.
  */
-export function topicWriter(idPrefix, cite, sourceLine = cite) {
+export function topicWriter(idPrefix, cite, sourceLine = cite, numbersOf = slideNumbers) {
   const build = materialFor((source) => `(${cite(source)})`)
   return (key, label, source, { sections, cards, quiz, tf = [], open, traps, memory, checklist, note }) => {
     const prefix = `${idPrefix}-${key}`
     const category = { id: prefix, label }
     const make = build(category)
+    const cited = [[sections, 3], [cards, 3], [quiz, 5], [tf, 4]].flatMap(([items, at]) => items.map((item) => item[at]).filter(Boolean))
     return {
       category,
       source: sourceLine(source),
-      slides: slideNumbers(source),
+      slides: [...new Set([source, ...cited].flatMap(numbersOf))].sort((a, b) => a - b),
       sections: sections.map(([n, title, body, from = source]) => ({ id: `${prefix}-s${n}`, title, body: `${body.trim()}\n\n(${cite(from)})` })),
       flashcards: cards.map(([n, front, back, from = source]) => make.card(`${prefix}-c${n}`, front, back, from)),
       quizQuestions: [

@@ -10,7 +10,7 @@
  *                   getCategoryLabel, examQuestions: { [unitId]: () => examQuestion[] } }
  *     lesson?:    { intro, sections, focusAreas, keywords, sourceNote, sourcePage, categoryId,
  *                   flashcards, lessonQuizIds, progressChecklist, traps, memoryHackLines,
- *                   examQuestions, pptRange, accent }
+ *                   examQuestions, pptRange, sourceLinks, accent }
  *     docs:       [{ id, unit, kind, path, provenance }]  path σχετικό με το public/
  *     exam?:      { source, closedNotes, openQuestions, formatAnnounced?: boolean, earliestDate?: 'YYYY-MM-DD', guidance: string[], finalReview?: topicId,
  *                   units: { [unitId]: { scope: 'in', material: 'full' | 'partial', reading, reviewTopic?: topicId } | { scope: 'out' } } }
@@ -18,7 +18,8 @@
  *                 formatAnnounced: false = η μορφή δεν έχει ανακοινωθεί· η προσομοίωση είναι δική μας επιλογή
  *                 reviewTopic / finalReview = σελίδα επανάληψης της unit / όλης της ύλης: δίνεται τις μέρες επανάληψης /
  *                 προσομοίωσης και δεν μετρά στο «διαβασμένη εβδομάδα»
- *     slides?:    { decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] } }
+ *     slides?:    { decks: { [unitId]: deckId }, byTopic: { [topicId]: number[] }, topicDecks?: { [topicId]: deckId } }
+ *                 topicDecks: θέμα που δείχνει άλλο αρχείο από το deck της unit του
  *     provenance: { origin: 'original', license: 'own', author }
  *               | { origin: 'licensed', source, license | permission, attribution }
  *               | { origin: 'legacy', reviewed: boolean }
@@ -35,7 +36,7 @@ const UNIT_KEYS = ['id', 'order', 'label', 'title', 'kind', 'legacy']
 const TOPIC_KEYS = ['id', 'unit', 'legacySlug', 'title', 'lesson']
 const STUDY_KEYS = ['categories', 'unitCategories', 'flashcards', 'quizQuestions', 'getCategoryLabel', 'examQuestions']
 const DOC_KEYS = ['id', 'unit', 'kind', 'path', 'provenance']
-const LESSON_KEYS = ['intro', 'sections', 'focusAreas', 'keywords', 'sourceNote', 'sourcePage', 'categoryId', 'flashcards', 'lessonQuizIds', 'progressChecklist', 'traps', 'memoryHackLines', 'examQuestions', 'pptRange', 'accent']
+const LESSON_KEYS = ['intro', 'sections', 'focusAreas', 'keywords', 'sourceNote', 'sourcePage', 'categoryId', 'flashcards', 'lessonQuizIds', 'progressChecklist', 'traps', 'memoryHackLines', 'examQuestions', 'pptRange', 'sourceLinks', 'accent']
 const LESSON_SECTION_KEYS = ['id', 'title', 'body']
 const LESSON_TRAP_KEYS = ['id', 'wrong', 'correct']
 const LESSON_EXAM_KEYS = ['id', 'question', 'idealAnswer']
@@ -215,7 +216,13 @@ export function checkCourseContent(m) {
     const sl = m.slides
     if (!isObj(sl) || !isObj(sl.decks) || !isObj(sl.byTopic)) err('slides: αναμενόταν { decks: {}, byTopic: {} }')
     else {
-      unknownKeys(sl, ['decks', 'byTopic'], 'slides')
+      unknownKeys(sl, ['decks', 'byTopic', 'topicDecks'], 'slides')
+      const topicDecks = isObj(sl.topicDecks) ? sl.topicDecks : {}
+      if ('topicDecks' in sl && !isObj(sl.topicDecks)) err('slides.topicDecks: αναμενόταν αντικείμενο')
+      for (const [t, deck] of Object.entries(topicDecks)) {
+        if (!Object.hasOwn(sl.byTopic, t)) err(`slides.topicDecks «${t}»: το θέμα δεν έχει διαφάνειες στο byTopic`)
+        if (!isText(deck)) err(`slides.topicDecks «${t}»: κενό deck`)
+      }
       for (const [u, deck] of Object.entries(sl.decks)) {
         if (!unitIds.has(u)) err(`slides.decks: άγνωστη unit «${u}»`)
         if (!isText(deck)) err(`slides.decks «${u}»: κενό deck`)
@@ -229,7 +236,7 @@ export function checkCourseContent(m) {
           err(`slides.byTopic «${t}»: αναμενόταν μη κενός πίνακας θετικών ακεραίων`)
         }
         const u = topicUnit.get(t)
-        if (u && !Object.hasOwn(sl.decks, u)) err(`slides.byTopic «${t}»: η unit «${u}» δεν έχει deck`)
+        if (u && !Object.hasOwn(sl.decks, u) && !Object.hasOwn(topicDecks, t)) err(`slides.byTopic «${t}»: η unit «${u}» δεν έχει deck`)
       }
     }
   }
@@ -248,6 +255,12 @@ function checkTopicLesson(lesson, where, study, err, unknownKeys, texts) {
   unknownKeys(lesson, LESSON_KEYS, where + ' lesson')
   if ('intro' in lesson && !isText(lesson.intro)) err(where + ' lesson: το intro πρέπει να είναι μη κενό κείμενο')
   if ('pptRange' in lesson && typeof lesson.pptRange !== 'string') err(where + ' lesson: το pptRange πρέπει να είναι κείμενο')
+  if ('sourceLinks' in lesson) {
+    const links = lesson.sourceLinks
+    if (!Array.isArray(links) || !links.length || !links.every((link) => isObj(link) && isText(link.label) && /^https:\/\/[^\s]+$/.test(link.url))) {
+      err(where + ' lesson.sourceLinks: αναμενόταν μη κενός πίνακας { label, url } με https')
+    }
+  }
   if ('accent' in lesson && !['sky', 'emerald', 'violet'].includes(lesson.accent)) err(where + ' lesson: άκυρο accent')
   if ('sourcePage' in lesson && (!Number.isInteger(lesson.sourcePage) || lesson.sourcePage < 1)) err(where + ' lesson: το sourcePage πρέπει να είναι θετικός ακέραιος')
   if ('categoryId' in lesson && !list(study?.categories).some((item) => item?.id === lesson.categoryId)) err(where + ' lesson: άγνωστη κατηγορία «' + lesson.categoryId + '»')
