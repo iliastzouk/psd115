@@ -106,6 +106,9 @@ async function pdfPageCount(file) {
   }
 }
 
+/** Το όριο του Vercel για το σώμα ενός αιτήματος είναι 4,5 MB· λίγο κάτω, για να μην κοπεί στη μέση. */
+const MAX_UPLOAD_BYTES = 4.4 * 1024 * 1024
+
 const wrongPages = (found, expected) => `Το PDF έχει ${found} σελίδες αντί για ${expected}. Διάλεξε το σωστό αρχείο.`
 
 /** Προβολή των διαφανειών ενός θέματος ή μιας εβδομάδας από το ιδιωτικό PDF του deck (`cfg.privateDeck`). */
@@ -204,6 +207,7 @@ function PrivateSlideDeck({ cfg, slideNumbers }) {
     setUploading(true)
     setError('')
     try {
+      if (file.size > MAX_UPLOAD_BYTES) throw new Error(`Το αρχείο είναι ${(file.size / 1024 / 1024).toFixed(1)} MB. Χωρούν ως 4,4 MB: χρειάζεται πρώτα συμπίεση.`)
       const pages = await pdfPageCount(file)
       if (pages !== totalPages) throw new Error(wrongPages(pages, totalPages))
       const response = await fetch(`/api/psd200-upload?deck=${deckKey}`, {
@@ -250,7 +254,7 @@ function PrivateSlideDeck({ cfg, slideNumbers }) {
         <button type="button" onClick={upload} disabled={!file || uploading} className="rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50">
           {uploading ? 'Αποθήκευση σε ιδιωτικό χώρο…' : 'Αποθήκευση ιδιωτικού PDF'}
         </button>
-        <p className="text-xs text-slate-500 dark:text-slate-400">Μέγιστο μέγεθος: 8 MB. Το αρχείο δεν αποθηκεύεται στο δημόσιο repository ή στον δημόσιο φάκελο της εφαρμογής.</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Μέγιστο μέγεθος: 4,4 MB. Το αρχείο δεν αποθηκεύεται στο δημόσιο repository ή στον δημόσιο φάκελο της εφαρμογής.</p>
       </section>
     )
   }
